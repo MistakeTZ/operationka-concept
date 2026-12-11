@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОперационкаОК — вариант Б по комментариям</title>
+<meta name="claude:search" content="Концепт главной страницы ОперационкаОК, вариант Б по комментариям клиента: светлый фон с полупрозрачными синими и зелёными пятнами, стеклянные карточки, заголовок антиквой про аутсорсинг кадров и бухгалтерии, фото девушки с книгой, бегущая лента партнёров и стеклянный личный кабинет. Glassmorphism, hero section, landing page mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: спокойный консалтинг, воздух, полупрозрачность — без агрессии
+     IDEA: матовое стекло поверх цветов логотипа: видно, что под ним всё в порядке
+     PICTURE: девушка с книгой на стеклянной плашке, стеклянные карточки зарплаты и отчётности
+     COLOUR/TYPE: белый, полупрозрачные синий #0078E4 и зелёный #00CC72; Lora + Onest
+     LAYOUT: оффер слева, фото справа; лента партнёров; стеклянный кабинет клиента */
+  :root{
+    --blue:#0078E4; --blue-dk:#0067C4; --green:#00CC72; --ink:#06214A; --text:#2D3F5E; --muted:#5A6B86; --bg:#F4F8FE;
+    --glass:rgba(255,255,255,.62); --edge:rgba(255,255,255,.92);
+    --serif:"Lora", Georgia, serif; --sans:"Onest", system-ui, sans-serif; --hand:"Caveat", cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html,body{font:400 16px/1.5 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  body{overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .glass{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--edge)}
+
+  /* ── Первый экран ───────────────── */
+  .hero{position:relative;overflow:hidden;padding:15px 15px 0;min-height:calc(100vh - 84px);display:flex;flex-direction:column;
+    background:
+      radial-gradient(620px 460px at 76% 42%, rgba(0,120,228,.26), transparent 70%),
+      radial-gradient(520px 380px at 97% 96%, rgba(0,204,114,.22), transparent 70%),
+      radial-gradient(520px 420px at 52% 100%, rgba(0,120,228,.10), transparent 70%),
+      radial-gradient(700px 520px at -6% -12%, rgba(0,120,228,.12), transparent 70%),
+      linear-gradient(180deg,#F9FBFF 0%,#EAF2FD 100%)}
+
+  .nav{position:relative;z-index:5;height:66px;border-radius:14px;display:flex;align-items:center;padding:0 12px 0 20px;box-shadow:0 8px 30px rgba(6,33,74,.06)}
+  .logo img{height:28px;display:block}
+  .menu{display:flex;gap:24px;margin-left:40px;font-size:14.4px;color:var(--ink)}
+  .menu a,.menu button{display:flex;align-items:center;gap:6px}
+  .menu a:hover,.menu button:hover{color:var(--blue)}
+  .menu svg{width:10px;height:10px}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .phone{font-weight:500;font-size:15px;margin-right:8px;white-space:nowrap}
+  .pill{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border-radius:80px;font-weight:600;font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
+  .pill-line{border:1.5px solid rgba(0,120,228,.45);color:var(--blue);background:rgba(255,255,255,.5)}
+  .pill-line:hover{background:#fff}
+  .pill-blue{background:var(--blue);color:#fff}
+  .pill-blue:hover{background:var(--blue-dk)}
+  .burger{display:none;width:42px;height:42px;place-items:center}
+
+  .main{flex:1;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:center;width:100%;max-width:1320px;margin:0 auto;padding:36px 24px 56px}
+  .proof{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text);flex-wrap:wrap}
+  .boxes{display:flex;gap:2px}
+  .boxes svg{width:18px;height:18px}
+  .proof b{color:var(--ink)}
+  h1{margin-top:18px;font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.3vw,62px);line-height:1.06;letter-spacing:-.015em;color:var(--ink)}
+  .u{position:relative;white-space:nowrap;display:inline-block;font-style:italic;color:var(--blue)}
+  .u svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.34em;overflow:visible}
+  .lead{max-width:530px;margin-top:20px;font-size:18px;line-height:1.5;color:var(--text)}
+  .lead b{color:var(--ink)}
+  .ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:80px;font-weight:600;font-size:17px;transition:background .2s,color .2s}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 14px 34px rgba(0,120,228,.30)}
+  .btn-blue:hover{background:var(--blue-dk)}
+  .btn-glass{color:var(--ink)}
+  .btn-glass:hover{background:#fff}
+  .assure{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-size:14px;color:var(--text)}
+  .assure span{display:flex;align-items:center;gap:8px}
+  .assure svg{width:18px;height:18px;flex:none}
+
+  .visual{position:relative;aspect-ratio:1.22}
+  .slab{position:absolute;left:9%;right:3%;top:15%;bottom:9%;border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.16));box-shadow:0 30px 80px rgba(6,33,74,.10)}
+  .photo{position:absolute;z-index:2;left:-3%;width:105%;top:13%}
+  .photo img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 30px rgba(6,33,74,.22))}
+  .frame{position:absolute;left:8.6%;top:19%;width:15.4%;height:63%;transform:rotate(-2deg);overflow:visible}
+  .card{position:absolute;z-index:3;display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:18px;box-shadow:0 18px 40px rgba(6,33,74,.12);font-size:14px;color:var(--text)}
+  .card b{display:block;font-size:15px;color:var(--ink)}
+  .card .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,204,114,.16);flex:none}
+  .card .li{display:flex;justify-content:space-between;gap:18px;font-size:13px;padding-top:4px}
+  .card .ok{color:#00A35B;font-weight:600}
+  .card .due{color:#C2410C;font-weight:600}
+  .c1{left:0;top:2%}
+  .c2{right:0;bottom:0;display:block;width:270px}
+  .note{position:absolute;z-index:4;right:1%;top:0;font-family:var(--hand);font-weight:500;font-size:27px;line-height:1.02;transform:rotate(6deg);text-align:center;color:var(--ink)}
+  .note svg{display:block;margin:4px 0 0 18px}
+  .star{position:absolute;z-index:4;color:var(--blue)}
+  .star.g{color:var(--green)}
+  .star use{fill:currentColor}
+  .star.o use{fill:none;stroke:currentColor;stroke-width:1.3}
+
+  /* ── Лента партнёров ───────────────── */
+  .partners{display:flex;align-items:center;gap:40px;padding:24px 0 24px max(5vw,24px);background:rgba(255,255,255,.75);border-block:1px solid rgba(6,33,74,.06)}
+  .partners p{flex:none;font-size:15px;line-height:1.3;color:var(--muted)}
+  .marquee{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .track{display:flex;width:max-content;animation:run 46s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .set{display:flex;align-items:center;gap:72px;padding-right:72px}
+  .set img{height:28px;width:auto;opacity:.7}
+  .set img.s{height:17px}
+  @keyframes run{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){ .track{animation:none} }
+
+  /* ── Личный кабинет (из варианта 2), в стекле ───────────────── */
+  .cab{padding:clamp(56px,7vw,96px) 0 clamp(56px,7vw,96px) max(5vw,24px);display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:56px;align-items:center;overflow:hidden;
+    background:radial-gradient(620px 420px at 84% 30%, rgba(0,120,228,.16), transparent 70%),radial-gradient(520px 380px at 58% 100%, rgba(0,204,114,.14), transparent 70%),var(--bg)}
+  .soon{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--blue);border-radius:40px;padding:6px 14px}
+  .soon i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .cab h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.2vw,46px);line-height:1.08;margin-top:16px;letter-spacing:-.01em;text-wrap:balance}
+  .cab p{margin-top:14px;font-size:17px;color:var(--text)}
+  .cab .btn{margin-top:28px}
+  .cab .sample{margin-top:10px;font-size:13px;color:var(--muted)}
+
+  .dash{width:860px;height:500px;border-radius:16px 0 0 16px;box-shadow:0 30px 70px rgba(6,33,74,.12);display:grid;grid-template-columns:150px 1fr;grid-template-rows:44px 1fr;overflow:hidden;font-size:12px;color:#2B2F38}
+  .dash .bar{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid rgba(6,33,74,.07)}
+  .dash .bar img{height:15px}
+  .dash .bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center;color:#7A8090}
+  .dash .bar .dot{width:18px;height:18px;border-radius:50%;background:rgba(6,33,74,.07)}
+  .dash .bar .co{border:1px solid rgba(6,33,74,.1);border-radius:6px;padding:2px 8px;background:rgba(255,255,255,.6)}
+  .dash nav{border-right:1px solid rgba(6,33,74,.07);padding:10px 8px}
+  .dash nav a{display:block;padding:5px 8px;border-radius:6px;color:#4B5160}
+  .dash nav a.new{color:var(--blue);font-weight:600}
+  .dash nav a.on{background:rgba(0,120,228,.12);color:var(--blue);font-weight:600}
+  .dash .body{padding:16px 20px;overflow:hidden}
+  .hello{font-family:var(--serif);font-size:26px;color:#1A1C22}
+  .chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .chips span{border:1px solid rgba(6,33,74,.1);border-radius:8px;padding:4px 10px;font-weight:500;background:rgba(255,255,255,.7)}
+  .chips span:before{content:"+";color:var(--blue);margin-right:6px;font-weight:700}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .row h5{font-family:var(--serif);font-size:16px;font-weight:500}
+  .row .b{border:1px solid rgba(6,33,74,.1);border-radius:6px;padding:2px 8px;color:var(--blue);font-size:11px;background:rgba(255,255,255,.7)}
+  .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:8px}
+  .box{border:1px solid rgba(255,255,255,.95);border-radius:12px;padding:12px;background:rgba(255,255,255,.72)}
+  .box .t{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+  .box .t span{font-weight:400;color:var(--blue);font-size:11px;border:1px solid rgba(6,33,74,.1);border-radius:4px;padding:1px 6px}
+  .donut{display:flex;align-items:center;gap:14px;margin-top:10px}
+  .legend div{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.7;color:#4B5160}
+  .legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+  .bars{display:flex;align-items:flex-end;gap:9px;height:132px;margin-top:12px;padding-left:4px;border-left:1px solid rgba(6,33,74,.1);border-bottom:1px solid rgba(6,33,74,.1)}
+  .bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+  .bars b{display:block;background:linear-gradient(180deg,#00CC72,rgba(0,204,114,.55));border-radius:3px 3px 0 0}
+  .bars s{display:block;background:rgba(6,33,74,.05);border:1px dashed rgba(6,33,74,.25);border-radius:3px;text-decoration:none}
+  .months{display:flex;gap:9px;padding-left:4px;margin-top:4px;color:#8A90A0;font-size:10px}
+  .months span{flex:1;text-align:center}
+  .grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:12px}
+  .box .li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(6,33,74,.06);font-size:11.5px}
+  .box .ok{color:#00A35B;font-weight:600}
+  .box .due{color:#C2410C;font-weight:600}
+
+  @media (max-width:1240px){ .menu{gap:16px;margin-left:26px} .phone{display:none} }
+  @media (max-width:1060px){
+    .menu{display:none} .burger{display:grid}
+    .main{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:28px}
+    .visual{max-width:720px;width:100%;margin:0 auto}
+    .cab{grid-template-columns:minmax(0,1fr);padding-right:max(5vw,24px)}
+    .dash{width:100%;border-radius:16px}
+  }
+  @media (max-width:640px){
+    .hero{padding:10px 10px 0}
+    .nav{height:58px;padding:0 8px 0 14px}
+    .logo img{height:22px}
+    .nav .pill-line{display:none}
+    .pill{height:38px;padding:0 14px;font-size:14px}
+    .main{padding:24px 8px 36px}
+    .proof{font-size:14px}
+    .lead{font-size:16px}
+    .ctas .btn{width:100%;height:52px}
+    .assure{flex-direction:column;gap:6px}
+    .visual{aspect-ratio:1.08}
+    .card{padding:10px 12px;font-size:12px;border-radius:14px;gap:8px}
+    .card b{font-size:13px}
+    .card .ic{width:28px;height:28px}
+    .c2{width:200px}
+    .card .li{font-size:11.5px;gap:10px}
+    .note,.star.hide-m{display:none}
+    .partners{flex-direction:column;align-items:flex-start;gap:14px;padding:22px 0}
+    .partners p{padding-left:20px}
+    .marquee{width:100%}
+    .set{gap:44px;padding-right:44px}
+    .set img{height:21px} .set img.s{height:13px}
+    .dash{height:430px;grid-template-columns:1fr}
+    .dash nav,.dash .bar .co{display:none}
+    .grid,.grid2{grid-template-columns:1fr}
+    .grid .box:last-child,.grid2 .box:last-child{display:none}
+  }
+
+  .concept-tag{position:fixed;right:0;top:50%;z-index:60;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;background:rgba(20,20,22,.74);color:#fff;font:500 11px/1 system-ui,sans-serif;letter-spacing:.02em;padding:12px 6px;border-radius:0 6px 6px 0;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="concept-tag">Концепт дизайна · не действующий сайт</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1C12.8 7.7 16.3 11.2 23 12C16.3 12.8 12.8 16.3 12 23C11.2 16.3 7.7 12.8 1 12C7.7 11.2 11.2 7.7 12 1Z"/></symbol>
+  <symbol id="chk" viewBox="0 0 20 20"><rect width="20" height="20" rx="3" fill="#00CC72"/><path d="M5 10.3l3.2 3.2L15 6.7" stroke="#fff" stroke-width="2.2" fill="none"/></symbol>
+  <symbol id="dot" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#00CC72"/><path d="M6 11.4l3.4 3.4L16 8" stroke="#fff" stroke-width="2.2" fill="none"/></symbol>
+</svg>
+
+<section class="hero">
+  <header class="nav glass">
+    <a class="logo" href="#"><img src="img/logo.png" alt="ОперационкаОК"></a>
+    <nav class="menu">
+      <button>Услуги <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5L5 6.5l3-3"/></svg></button>
+      <button>Тарифы <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5L5 6.5l3-3"/></svg></button>
+      <button>Для кого <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5L5 6.5l3-3"/></svg></button>
+      <a href="#">Кейсы</a>
+      <a href="#">Партнёры</a>
+      <button>Помощь <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5L5 6.5l3-3"/></svg></button>
+    </nav>
+    <div class="nav-right">
+      <a class="phone" href="tel:+74999191204">+7 (499) 919-12-04</a>
+      <a class="pill pill-line" href="#">Консультация</a>
+      <a class="pill pill-blue" href="#">Получить аудит</a>
+      <button class="burger" aria-label="Меню"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="copy">
+      <div class="proof">
+        <span class="boxes"><svg><use href="#chk"/></svg><svg><use href="#chk"/></svg><svg><use href="#chk"/></svg><svg><use href="#chk"/></svg><svg><use href="#chk"/></svg></span>
+        <span><b>50+</b> компаний навели порядок с нами</span>
+      </div>
+
+      <h1>Аутсорсинг кадров и бухгалтерии.<br>
+        Порядок <span class="u">за 5 дней<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 13 C 40 5, 90 4, 130 8 S 185 14, 197 6" fill="none" stroke="#00CC72" stroke-width="3.4" stroke-linecap="round"/></svg></span></h1>
+
+      <p class="lead">Ведём кадровое делопроизводство, ЛНА, расчёт зарплаты и бухгалтерскую отчётность — по подписке. Над вашим проектом работает команда из <b>6 экспертов</b>; e-commerce-клиенту сократили затраты на HR <b>на 42,5%</b>.</p>
+
+      <div class="ctas">
+        <a class="btn btn-blue" href="#">Получить бесплатный аудит <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+        <a class="btn btn-glass glass" href="#">Консультация</a>
+      </div>
+
+      <div class="assure">
+        <span><svg><use href="#dot"/></svg>Соответствие ТК РФ</span>
+        <span><svg><use href="#dot"/></svg>В вашей учётной системе</span>
+        <span><svg><use href="#dot"/></svg>NDA</span>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="slab glass" aria-hidden="true"></div>
+      <div class="photo">
+        <img src="img/reader.webp" width="1800" height="1195" alt="Девушка лежит на подушке и читает книгу, вид сверху">
+        <svg class="frame" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#0078E4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M6 4 C 34 2, 66 5, 95 3 C 97 34, 94 68, 96 97 C 66 95, 33 98, 4 96 C 6 66, 3 33, 7 2 L 30 3"/></svg>
+      </div>
+
+      <div class="card c1 glass" aria-hidden="true">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span>
+        <span><b>Зарплата за декабрь</b>Рассчитана · 42 сотрудника</span>
+      </div>
+      <div class="card c2 glass" aria-hidden="true">
+        <b>Отчётность</b>
+        <div class="li"><span>ЕФС-1 · ноябрь</span><span class="ok">Сдано</span></div>
+        <div class="li"><span>РСВ · 2026 год</span><span class="due">До 25 января</span></div>
+      </div>
+
+      <div class="note" aria-hidden="true">
+        Отдыхайте —<br>мы всё сделаем
+        <svg width="70" height="56" viewBox="0 0 70 56" fill="none" stroke="#06214A" stroke-width="2.2" stroke-linecap="round"><path d="M60 4 C 50 30, 30 44, 6 48"/><path d="M16 39 L5 48 L18 54"/></svg>
+      </div>
+
+      <svg class="star hide-m" aria-hidden="true" style="left:62%;top:6%" width="30" height="30"><use href="#star"/></svg>
+      <svg class="star g o hide-m" aria-hidden="true" style="left:54%;top:15%" width="18" height="18"><use href="#star"/></svg>
+      <svg class="star g hide-m" aria-hidden="true" style="left:4%;top:80%" width="34" height="34"><use href="#star"/></svg>
+      <svg class="star o hide-m" aria-hidden="true" style="left:12%;top:92%" width="18" height="18"><use href="#star"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="partners" aria-label="Партнёры">
+  <p>Работаем вместе<br>с партнёрами</p>
+  <div class="marquee">
+    <div class="track">
+      <div class="set">
+        <img class="s" src="img/partners/tbank-g.png" alt="Т-Банк"><img src="img/partners/kontur-g.png" alt="Контур"><img src="img/partners/koderline-g.png" alt="KoderLine"><img src="img/partners/enigma-g.png" alt="Enigma"><img src="img/partners/ceritas-g.png" alt="Церитас">
+        <img class="s" src="img/partners/tbank-g.png" alt=""><img src="img/partners/kontur-g.png" alt=""><img src="img/partners/koderline-g.png" alt=""><img src="img/partners/enigma-g.png" alt=""><img src="img/partners/ceritas-g.png" alt="">
+      </div>
+      <div class="set" aria-hidden="true">
+        <img class="s" src="img/partners/tbank-g.png" alt=""><img src="img/partners/kontur-g.png" alt=""><img src="img/partners/koderline-g.png" alt=""><img src="img/partners/enigma-g.png" alt=""><img src="img/partners/ceritas-g.png" alt="">
+        <img class="s" src="img/partners/tbank-g.png" alt=""><img src="img/partners/kontur-g.png" alt=""><img src="img/partners/koderline-g.png" alt=""><img src="img/partners/enigma-g.png" alt=""><img src="img/partners/ceritas-g.png" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cab">
+  <div>
+    <span class="soon glass"><i></i>Скоро · личный кабинет клиента</span>
+    <h2>Кадры и учёт — в одном окне</h2>
+    <p>Сотрудники, зарплата, кадровые документы и сроки отчётности будут видны в реальном времени. Вы ставите задачу — команда ОперационкаОК её закрывает.</p>
+    <a class="btn btn-blue" href="#">Получить бесплатный аудит</a>
+  </div>
+
+  <div>
+    <div class="dash glass" aria-hidden="true">
+      <div class="bar">
+        <img src="img/logo.png" alt="">
+        <div class="sp"><span class="dot"></span><span class="co">ООО «Ваша компания» ▾</span><span class="dot"></span></div>
+      </div>
+      <nav>
+        <a class="new">+ Создать</a><a class="on">Обзор</a><a>Сотрудники</a><a>Зарплата</a><a>Кадровые документы</a><a>Бухгалтерия</a><a>Отчётность</a><a>ЛНА</a><a>Задачи</a><a>Ваша команда</a>
+      </nav>
+      <div class="body">
+        <div class="hello">Добрый день, Алексей</div>
+        <div class="chips"><span>Принять сотрудника</span><span>Запросить документ</span><span>Загрузить первичку</span></div>
+        <div class="row"><h5>Сводка для вас</h5><span class="b">Настроить</span></div>
+        <div class="grid">
+          <div class="box">
+            <div class="t">Фонд оплаты труда <span>Отчёт</span></div>
+            <div class="donut">
+              <svg width="112" height="112" viewBox="0 0 42 42">
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#0078E4" stroke-width="7" stroke-dasharray="52 48" stroke-dashoffset="25"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#00CC72" stroke-width="7" stroke-dasharray="18 82" stroke-dashoffset="73"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#7CC4FF" stroke-width="7" stroke-dasharray="17 83" stroke-dashoffset="55"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#06214A" stroke-width="7" stroke-dasharray="8 92" stroke-dashoffset="38"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#B7EED3" stroke-width="7" stroke-dasharray="5 95" stroke-dashoffset="30"/>
+              </svg>
+              <div class="legend">
+                <div><i style="background:#0078E4"></i>52% Оклады</div>
+                <div><i style="background:#00CC72"></i>18% Налоги и взносы</div>
+                <div><i style="background:#7CC4FF"></i>17% Премии</div>
+                <div><i style="background:#06214A"></i>8% Отпускные</div>
+                <div><i style="background:#B7EED3"></i>5% Больничные</div>
+              </div>
+            </div>
+          </div>
+          <div class="box">
+            <div class="t">Штат <span>12 мес.</span></div>
+            <div class="bars">
+              <div><s style="height:10px"></s><b style="height:52px"></b></div>
+              <div><s style="height:6px"></s><b style="height:60px"></b></div>
+              <div><s style="height:14px"></s><b style="height:64px"></b></div>
+              <div><s style="height:8px"></s><b style="height:78px"></b></div>
+              <div><s style="height:12px"></s><b style="height:84px"></b></div>
+              <div><s style="height:5px"></s><b style="height:96px"></b></div>
+              <div><s style="height:9px"></s><b style="height:104px"></b></div>
+            </div>
+            <div class="months"><span>Июн</span><span>Июл</span><span>Авг</span><span>Сен</span><span>Окт</span><span>Ноя</span><span>Дек</span></div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="box">
+            <div class="t">Отчётность <span>Все</span></div>
+            <div class="li"><span>ЕФС-1 · ноябрь</span><span class="ok">Сдано</span></div>
+            <div class="li"><span>6-НДФЛ · 9 месяцев</span><span class="ok">Сдано</span></div>
+            <div class="li"><span>РСВ · 2026 год</span><span class="due">До 25 января</span></div>
+          </div>
+          <div class="box">
+            <div class="t">Кадровые документы <span>Все</span></div>
+            <div class="li"><span>ЛНА актуальны</span><span class="ok">14 из 14</span></div>
+            <div class="li"><span>Трудовые договоры</span><span class="ok">42 из 42</span></div>
+            <div class="li"><span>График отпусков 2027</span><span class="due">Утвердить</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="sample">Макет будущего кабинета, данные условные.</p>
+  </div>
+</section>
+
+</body>
+</html>

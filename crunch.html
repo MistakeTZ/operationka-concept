@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОперационкаОК — первый экран в стиле Crunch</title>
+<meta name="claude:search" content="Концепт первого экрана сайта ОперационкаОК в стиле Crunch, в синих и зелёных цветах логотипа: белая плавающая шапка, крупный заголовок, вырезанное фото девушки с книгой на подушке, рукописная пометка и полоса гарантий. Hero section, landing page mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0078E4; --green:#00CC72; --green-dk:#00B865; --ink:#06214A; --night:#061A40;
+    --sans:"Onest", system-ui, sans-serif; --hand:"Caveat", cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font:400 16px/1.5 var(--sans);color:#fff;background:var(--night);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  .hero{position:relative;overflow:hidden;padding:15px 15px 0;min-height:calc(100vh - 64px);display:flex;flex-direction:column;
+    background:linear-gradient(90deg,#071C4A 0%,#0A2C72 34%,#0A48AA 68%,#0867D6 100%)}
+
+  /* ── Плавающая белая шапка ───────────────── */
+  .nav{position:relative;z-index:5;height:66px;background:#fff;color:#222;border-radius:12px;display:flex;align-items:center;padding:0 16px 0 20px}
+  .logo img{height:28px;display:block}
+  .menu{display:flex;gap:26px;margin-left:44px;font-size:14.4px}
+  .menu a,.menu button{display:flex;align-items:center;gap:6px;color:#222}
+  .menu a:hover,.menu button:hover{color:var(--blue)}
+  .menu svg{width:10px;height:10px}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:14.4px}
+  .talk{color:#222}
+  .talk a{color:var(--blue);font-weight:500}
+  .search{width:34px;height:34px;display:grid;place-items:center;color:#222}
+  .quote{background:var(--green);color:var(--ink);font-weight:600;border-radius:80px;padding:6px 24px;font-size:16px;transition:background .2s}
+  .quote:hover{background:var(--green-dk)}
+  .burger{display:none;width:38px;height:38px;place-items:center;color:#222}
+
+  /* ── Текст ───────────────── */
+  .copy{position:relative;z-index:4;text-align:center;padding-top:38px;margin-bottom:6px}
+  .proof{display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px}
+  .boxes{display:flex;gap:2px}
+  .boxes svg{width:20px;height:20px}
+  .proof b{font-weight:700}
+  .proof i{width:1px;height:16px;background:rgba(255,255,255,.5)}
+  h1{margin:16px auto 0;max-width:1240px;font-weight:700;font-size:clamp(30px,3.3vw,47px);line-height:1.14;letter-spacing:-.01em}
+  .u{position:relative;white-space:nowrap;display:inline-block}
+  .u svg{position:absolute;left:-2%;bottom:-.22em;width:104%;height:.36em;overflow:visible}
+  .lead{max-width:860px;margin:18px auto 0;font-size:18px;line-height:1.5;color:rgba(255,255,255,.92)}
+  .lead b{color:#fff}
+  .ctas{display:flex;gap:16px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+  .btn{border-radius:80px;padding:9px 30px 10px;font-weight:500;font-size:16px;letter-spacing:-.01em;transition:all .2s}
+  .btn-white{background:#fff;color:var(--ink)}
+  .btn-white:hover{background:var(--green);color:var(--ink)}
+  .btn-line{border:3px solid #fff;padding:6px 27px 7px}
+  .btn-line:hover{background:#fff;color:var(--ink)}
+
+  /* ── Фото, как у Crunch: вырезка поперёк кадра + рукописные пометки ───────────────── */
+  .scene{position:relative;z-index:3;width:100%;max-width:1120px;margin:auto auto 0;--w:min(780px,64vw);height:calc(var(--w) * .62)}
+  .photo{position:absolute;left:50%;top:0;width:var(--w);transform:translateX(-44%)}
+  .photo img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 36px rgba(2,10,40,.35))}
+  .frame{position:absolute;left:8.6%;top:19%;width:15.4%;height:63%;transform:rotate(-2deg);overflow:visible}
+  .note{position:absolute;z-index:4;left:2%;top:6%;font-family:var(--hand);font-weight:500;font-size:28px;line-height:1.02;transform:rotate(-8deg);text-align:center}
+  .note svg{display:block;margin:6px 0 0 104px}
+  .doodle{position:absolute;z-index:4;color:#fff;opacity:.95}
+
+  /* ── Нижняя полоса с галочками ───────────────── */
+  .ticks{position:relative;z-index:5;background:var(--night);display:flex;justify-content:space-between;gap:24px;padding:20px 141px;font-weight:500}
+  .ticks span{display:flex;align-items:center;gap:10px}
+  .ticks svg{width:22px;height:22px;flex:none}
+
+  @media (max-width:1240px){ .menu{gap:18px;margin-left:28px} .talk{display:none} .ticks{padding:20px 40px} }
+  @media (max-width:980px){
+    .menu,.search{display:none} .burger{display:grid}
+    .note{left:0;top:0;font-size:24px}
+    .note svg{margin-left:80px;width:86px}
+  }
+  @media (max-width:640px){
+    .hero{padding:10px 10px 0}
+    h1 br{display:none}
+    .nav{height:58px;padding:0 10px 0 14px}
+    .logo img{height:22px}
+    .quote{padding:6px 14px;font-size:14px}
+    .copy{padding-top:26px}
+    .proof{flex-direction:column;gap:4px;font-size:14px}
+    .proof i{display:none}
+    .lead{font-size:16px;padding:0 6px}
+    .ctas .btn{width:100%;max-width:340px}
+    .scene{--w:116vw}
+    .copy{margin-bottom:14px}
+    .photo{transform:translateX(-43%)}
+    .note,.doodle{display:none}
+    .ticks{flex-direction:column;gap:10px;padding:18px 22px;font-size:15px}
+  }
+
+  .concept-tag{position:fixed;right:0;top:50%;z-index:60;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;background:rgba(20,20,22,.74);color:#fff;font:500 11px/1 system-ui,sans-serif;letter-spacing:.02em;padding:12px 6px;border-radius:0 6px 6px 0;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="concept-tag">Концепт дизайна · не действующий сайт</div>
+
+
+<section class="hero">
+  <header class="nav">
+    <a class="logo" href="#"><img src="img/logo.png" alt="ОперационкаОК"></a>
+    <nav class="menu">
+      <button>Услуги <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5L5 6.5l3-3"/></svg></button>
+      <button>Тарифы <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5L5 6.5l3-3"/></svg></button>
+      <button>Для кого <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5L5 6.5l3-3"/></svg></button>
+      <a href="#">Кейсы</a>
+      <button>Помощь <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5L5 6.5l3-3"/></svg></button>
+      <a href="#">Партнёры</a>
+    </nav>
+    <div class="nav-right">
+      <span class="talk">Звоните: <a href="tel:+74999191204">+7 (499) 919-12-04</a></span>
+      <button class="search" aria-label="Поиск"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <a class="quote" href="#">Получить аудит</a>
+      <button class="burger" aria-label="Меню"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
+    </div>
+  </header>
+
+  <div class="copy">
+    <div class="proof">
+      <span class="boxes">
+        <svg viewBox="0 0 20 20"><rect width="20" height="20" rx="3" fill="#00CC72"/><path d="M5 10.3l3.2 3.2L15 6.7" stroke="#fff" stroke-width="2.2" fill="none"/></svg>
+        <svg viewBox="0 0 20 20"><rect width="20" height="20" rx="3" fill="#00CC72"/><path d="M5 10.3l3.2 3.2L15 6.7" stroke="#fff" stroke-width="2.2" fill="none"/></svg>
+        <svg viewBox="0 0 20 20"><rect width="20" height="20" rx="3" fill="#00CC72"/><path d="M5 10.3l3.2 3.2L15 6.7" stroke="#fff" stroke-width="2.2" fill="none"/></svg>
+        <svg viewBox="0 0 20 20"><rect width="20" height="20" rx="3" fill="#00CC72"/><path d="M5 10.3l3.2 3.2L15 6.7" stroke="#fff" stroke-width="2.2" fill="none"/></svg>
+        <svg viewBox="0 0 20 20"><rect width="20" height="20" rx="3" fill="#00CC72"/><path d="M5 10.3l3.2 3.2L15 6.7" stroke="#fff" stroke-width="2.2" fill="none"/></svg>
+      </span>
+      <span><b>50+</b> компаний навели порядок с нами</span>
+      <i></i>
+      <span>Команда из <b>6 экспертов</b> на каждый проект</span>
+    </div>
+
+    <h1>HR-департамент и бухгалтерия по подписке.<br>
+      Порядок <span class="u">за 5 дней<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 13 C 40 5, 90 4, 130 8 S 185 14, 197 6" fill="none" stroke="#00CC72" stroke-width="3.4" stroke-linecap="round"/></svg></span></h1>
+
+    <p class="lead">Берём на себя всё — от кадровых документов и ЛНА до расчёта зарплаты и бухгалтерской отчётности. Например, e-commerce-клиенту сократили затраты на HR <b>на 42,5%.</b></p>
+
+    <div class="ctas">
+      <a class="btn btn-white" href="#">Рассчитать стоимость</a>
+      <a class="btn btn-line" href="#">Узнать больше</a>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="photo">
+      <img src="img/reader.webp" width="1800" height="1195" alt="Девушка лежит на подушке и читает книгу, вид сверху">
+      <svg class="frame" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M6 4 C 34 2, 66 5, 95 3 C 97 34, 94 68, 96 97 C 66 95, 33 98, 4 96 C 6 66, 3 33, 7 2 L 30 3"/></svg>
+    </div>
+
+    <div class="note" aria-hidden="true">
+      Отдыхайте —<br>кадры и учёт<br>мы берём на себя!
+      <svg width="110" height="70" viewBox="0 0 110 70" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 6 C 20 40, 60 58, 100 52"/><path d="M88 42 L101 52 L87 61"/></svg>
+    </div>
+
+    <svg class="doodle" aria-hidden="true" style="left:87%;top:8%" width="46" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M23 36 C 4 22, 2 8, 12 5 C 18 3, 22 8, 23 12 C 24 8, 28 3, 34 5 C 44 8, 42 22, 23 36Z"/></svg>
+    <svg class="doodle" aria-hidden="true" style="left:91.5%;top:20%" width="30" height="26" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M23 36 C 4 22, 2 8, 12 5 C 18 3, 22 8, 23 12 C 24 8, 28 3, 34 5 C 44 8, 42 22, 23 36Z"/></svg>
+    <svg class="doodle" aria-hidden="true" style="left:13%;top:74%" width="38" height="34" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M23 36 C 4 22, 2 8, 12 5 C 18 3, 22 8, 23 12 C 24 8, 28 3, 34 5 C 44 8, 42 22, 23 36Z"/></svg>
+    <svg class="doodle" aria-hidden="true" style="left:86%;top:62%" width="44" height="34" viewBox="0 0 44 34" fill="none" stroke="#00CC72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 L16 29 L40 4"/></svg>
+  </div>
+</section>
+
+<div class="ticks">
+  <span><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#00CC72"/><path d="M6 11.4l3.4 3.4L16 8" stroke="#fff" stroke-width="2.2" fill="none"/></svg>Соответствие ТК РФ</span>
+  <span><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#00CC72"/><path d="M6 11.4l3.4 3.4L16 8" stroke="#fff" stroke-width="2.2" fill="none"/></svg>Работаем в вашей учётной системе</span>
+  <span><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#00CC72"/><path d="M6 11.4l3.4 3.4L16 8" stroke="#fff" stroke-width="2.2" fill="none"/></svg>NDA и конфиденциальность данных</span>
+</div>
+
+</body>
+</html>

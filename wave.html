@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОперационкаОК — первый экран в стиле Wave</title>
+<meta name="claude:search" content="Концепт первого экрана сайта ОперационкаОК в стиле Wave: кремовый фон, тёмно-синий заголовок антиквой, синяя промо-полоса, справа макет личного кабинета с фондом оплаты труда, штатом и отчётностью. Hero section, dashboard mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#001B66; --blue:#0040FF; --sky:#328FF8; --cream:#F9F6F3; --cream-2:#F9F4F1;
+    --slate:#47545C; --line:#E3E6EE; --green:#2F9E5B;
+    --serif:"STIX Two Text", Georgia, serif;
+    --sans:"Onest", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--cream);color:#232426;font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  /* ── Промо-полоса ───────────────── */
+  .promo{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 80px 16px 80px;
+    background-color:var(--sky);
+    background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);
+    background-size:28px 28px}
+  .promo small{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.03em;color:var(--navy)}
+  .promo small b{font-weight:700}
+  .promo p{font-size:24px;line-height:1.2;font-weight:700;color:var(--navy)}
+  .promo p span{color:#fff;font-weight:500}
+  .pill{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 32px;border-radius:32px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+  .pill-blue{background:var(--blue);color:#fff}
+  .pill-blue:hover{background:#0033cc}
+  .pill-line{border:2px solid var(--blue);color:var(--blue);padding:0 24px}
+  .pill-line:hover{background:var(--blue);color:#fff}
+
+  /* ── Шапка ───────────────── */
+  .nav{height:96px;display:flex;align-items:center;padding:0 80px;background:var(--cream-2)}
+  .logo img{height:30px;display:block}
+  .menu{display:flex;margin-left:40px}
+  .menu a,.menu button{display:flex;align-items:center;gap:8px;padding:16px 22px;font-weight:600;color:var(--navy)}
+  .menu a:hover,.menu button:hover{color:var(--blue)}
+  .menu svg{width:12px;height:12px}
+  .nav-right{margin-left:auto;display:flex;gap:16px}
+  .burger{display:none;width:44px;height:44px;place-items:center;color:var(--navy);margin-left:12px}
+
+  /* ── Hero ───────────────── */
+  .hero{position:relative;display:grid;grid-template-columns:minmax(0,690px) minmax(0,1fr);gap:48px;padding:34px 0 64px 80px;overflow:hidden;min-height:560px}
+  .rating{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--slate)}
+  .rating b{font-weight:700}
+  .rating i{display:inline-block;width:1px;height:14px;background:#B9C0C6}
+  .ticks{display:flex;gap:2px}
+  .ticks svg{width:14px;height:14px}
+  .eyebrow{margin-top:14px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4A3AFF}
+  h1{margin-top:6px;font-family:var(--serif);font-weight:400;font-size:clamp(42px,5vw,70px);line-height:1.05;letter-spacing:-1.2px;color:var(--navy)}
+  .lead{margin-top:22px;max-width:608px;font-size:20px;line-height:28px;color:var(--navy)}
+  .hero .pill-blue{margin-top:32px}
+  .note{margin-top:16px;font-size:14px;color:var(--slate)}
+
+  /* ── Дашборд ───────────────── */
+  .dash{position:relative;align-self:start;margin-top:2px;width:860px;max-width:none;height:500px;background:#fff;border:1px solid var(--line);
+    border-radius:10px 0 0 10px;box-shadow:0 2px 0 rgba(0,27,102,.03),0 30px 60px rgba(0,27,102,.08);display:grid;grid-template-columns:150px 1fr;grid-template-rows:44px 1fr;overflow:hidden;font-size:12px;color:#2B2F38}
+  .dash .bar{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line)}
+  .dash .bar img{height:15px}
+  .dash .bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center;color:#7A8090}
+  .dash .bar .dot{width:18px;height:18px;border-radius:50%;background:#EEF1F7}
+  .dash .bar .co{border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+  .dash nav{border-right:1px solid var(--line);padding:10px 8px}
+  .dash nav a{display:block;padding:5px 8px;border-radius:5px;color:#4B5160}
+  .dash nav a.new{color:var(--blue);font-weight:600}
+  .dash nav a.on{background:#E9EEFF;color:var(--blue);font-weight:600}
+  .dash .body{padding:16px 20px;overflow:hidden}
+  .hello{font-family:var(--serif);font-size:26px;color:#1A1C22}
+  .chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .chips span{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-weight:500;color:#2B2F38;background:#fff}
+  .chips span:before{content:"+";color:var(--blue);margin-right:6px;font-weight:700}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .row h5{font-family:var(--serif);font-size:16px;font-weight:500}
+  .row .btn{border:1px solid var(--line);border-radius:5px;padding:2px 8px;color:var(--blue);font-size:11px}
+  .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:8px}
+  .box{border:1px solid var(--line);border-radius:8px;padding:12px}
+  .box .t{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+  .box .t span{font-weight:400;color:var(--blue);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+  .donut{display:flex;align-items:center;gap:14px;margin-top:10px}
+  .legend div{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.7;color:#4B5160}
+  .legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+  .bars{display:flex;align-items:flex-end;gap:9px;height:132px;margin-top:12px;padding-left:4px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+  .bars b{display:block;background:var(--green);border-radius:2px 2px 0 0}
+  .bars s{display:block;background:#E7EBF2;border:1px dashed #A8B0BF;border-radius:2px;text-decoration:none}
+  .months{display:flex;gap:9px;padding-left:4px;margin-top:4px;color:#8A90A0;font-size:10px}
+  .months span{flex:1;text-align:center}
+  .grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:12px}
+  .li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F0F2F6;font-size:11.5px}
+  .ok{color:var(--green);font-weight:600}
+  .due{color:#C2410C;font-weight:600}
+
+  /* ── Следующая секция (заглядывает в экран) ───────────────── */
+  .next{background:#D9E7FB;padding:72px 24px 40px;text-align:center}
+  .next h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.4vw,48px);color:var(--navy);letter-spacing:-.5px}
+  .next p{margin-top:10px;font-size:18px;color:var(--navy)}
+
+  @media (max-width:1240px){ .menu a,.menu button{padding:16px 14px} .nav,.promo{padding-left:40px;padding-right:40px} .hero{padding-left:40px} }
+  @media (max-width:1100px){
+    .menu{display:none} .burger{display:grid}
+    .hero{grid-template-columns:minmax(0,1fr);padding:32px 40px 48px}
+    .dash{width:100%;border-radius:10px}
+  }
+  @media (max-width:640px){
+    .promo{flex-direction:column;align-items:flex-start;padding:14px 20px;gap:10px}
+    .promo p{font-size:18px}
+    .promo .pill{height:40px;padding:0 20px;font-size:14px}
+    .nav{height:72px;padding:0 20px}
+    .logo img{height:24px}
+    .nav-right .pill-line{display:none}
+    .nav-right .pill{height:40px;padding:0 18px;font-size:14px}
+    .hero{padding:24px 20px 40px;gap:32px}
+    .lead{font-size:17px;line-height:25px}
+    .hero .pill-blue{width:100%}
+    .dash{height:420px;grid-template-columns:1fr}
+    .dash nav{display:none}
+    .dash .bar .co{display:none}
+    .grid,.grid2{grid-template-columns:1fr}
+    .grid .box:last-child,.grid2{display:none}
+  }
+
+  .concept-tag{position:fixed;right:0;top:50%;z-index:60;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;background:rgba(20,20,22,.74);color:#fff;font:500 11px/1 system-ui,sans-serif;letter-spacing:.02em;padding:12px 6px;border-radius:0 6px 6px 0;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="concept-tag">Концепт дизайна · не действующий сайт</div>
+
+
+<div class="promo">
+  <div>
+    <small>Закройте год <b>без штрафов</b></small>
+    <p>Подготовим кадры и отчётность к закрытию года <span>— начните с бесплатного аудита.</span></p>
+  </div>
+  <a class="pill pill-blue" href="#">Получить аудит</a>
+</div>
+
+<header class="nav">
+  <a class="logo" href="#"><img src="img/logo.png" alt="ОперационкаОК"></a>
+  <nav class="menu">
+    <button>Услуги <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
+    <a href="#">Кейсы</a>
+    <a href="#">Тарифы</a>
+    <button>Помощь <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
+    <a href="#">Партнёры</a>
+  </nav>
+  <div class="nav-right">
+    <a class="pill pill-line" href="tel:+74999191204">7 (499) 919-12-04</a>
+    <a class="pill pill-blue" href="#">Консультация</a>
+  </div>
+  <button class="burger" aria-label="Меню"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<section class="hero">
+  <div class="copy">
+    <div class="rating">
+      <b>50+</b>
+      <span class="ticks">
+        <svg viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#00C858"/><path d="M4 8.2l2.6 2.6L12 5.4" stroke="#fff" stroke-width="1.8" fill="none"/></svg>
+        <svg viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#00C858"/><path d="M4 8.2l2.6 2.6L12 5.4" stroke="#fff" stroke-width="1.8" fill="none"/></svg>
+        <svg viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#00C858"/><path d="M4 8.2l2.6 2.6L12 5.4" stroke="#fff" stroke-width="1.8" fill="none"/></svg>
+        <svg viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#00C858"/><path d="M4 8.2l2.6 2.6L12 5.4" stroke="#fff" stroke-width="1.8" fill="none"/></svg>
+        <svg viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#00C858"/><path d="M4 8.2l2.6 2.6L12 5.4" stroke="#fff" stroke-width="1.8" fill="none"/></svg>
+      </span>
+      <i></i><span>компаний уже навели порядок</span>
+    </div>
+    <div class="eyebrow">ОперационкаОК: HR и бухгалтерия по подписке</div>
+    <h1>Кадры в порядке.<br>Учёт под контролем.</h1>
+    <p class="lead">Один внешний HR-департамент вместо кадровика, бухгалтера и разрозненных подрядчиков: кадры, ЛНА, KPI, зарплата и бухгалтерский учёт. Наводим порядок за 5 дней.</p>
+    <a class="pill pill-blue" href="#">Получить бесплатный аудит</a>
+  </div>
+
+  <div class="dash" aria-hidden="true">
+    <div class="bar">
+      <img src="img/logo.png" alt="">
+      <div class="sp"><span class="dot"></span><span class="dot"></span><span class="co">ООО «Ваша компания» ▾</span><span class="dot"></span></div>
+    </div>
+    <nav>
+      <a class="new">+ Создать</a>
+      <a class="on">Обзор</a>
+      <a>Сотрудники</a>
+      <a>Зарплата</a>
+      <a>Кадровые документы</a>
+      <a>Бухгалтерия</a>
+      <a>Отчётность</a>
+      <a>ЛНА</a>
+      <a>Задачи</a>
+      <a>Ваша команда</a>
+    </nav>
+    <div class="body">
+      <div class="hello">Добрый день, Алексей</div>
+      <div class="chips"><span>Принять сотрудника</span><span>Запросить документ</span><span>Загрузить первичку</span><span>Задача</span></div>
+      <div class="row"><h5>Сводка для вас</h5><span class="btn">Настроить</span></div>
+      <div class="grid">
+        <div class="box">
+          <div class="t">Фонд оплаты труда <span>Отчёт</span></div>
+          <div class="donut">
+            <svg width="112" height="112" viewBox="0 0 42 42">
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#F2B035" stroke-width="7" stroke-dasharray="52 48" stroke-dashoffset="25"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#8B5CF6" stroke-width="7" stroke-dasharray="18 82" stroke-dashoffset="73"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#38BDF8" stroke-width="7" stroke-dasharray="17 83" stroke-dashoffset="55"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#F472B6" stroke-width="7" stroke-dasharray="8 92" stroke-dashoffset="38"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#A3E635" stroke-width="7" stroke-dasharray="5 95" stroke-dashoffset="30"/>
+            </svg>
+            <div class="legend">
+              <div><i style="background:#F2B035"></i>52% Оклады</div>
+              <div><i style="background:#8B5CF6"></i>18% Налоги и взносы</div>
+              <div><i style="background:#38BDF8"></i>17% Премии</div>
+              <div><i style="background:#F472B6"></i>8% Отпускные</div>
+              <div><i style="background:#A3E635"></i>5% Больничные</div>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="t">Штат <span>12 мес.</span></div>
+          <div class="bars">
+            <div><s style="height:10px"></s><b style="height:52px"></b></div>
+            <div><s style="height:6px"></s><b style="height:60px"></b></div>
+            <div><s style="height:14px"></s><b style="height:64px"></b></div>
+            <div><s style="height:8px"></s><b style="height:78px"></b></div>
+            <div><s style="height:12px"></s><b style="height:84px"></b></div>
+            <div><s style="height:5px"></s><b style="height:96px"></b></div>
+            <div><s style="height:9px"></s><b style="height:104px"></b></div>
+          </div>
+          <div class="months"><span>Июн</span><span>Июл</span><span>Авг</span><span>Сен</span><span>Окт</span><span>Ноя</span><span>Дек</span></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="box">
+          <div class="t">Отчётность <span>Все</span></div>
+          <div class="li"><span>ЕФС-1 · ноябрь</span><span class="ok">Сдано</span></div>
+          <div class="li"><span>6-НДФЛ · 9 месяцев</span><span class="ok">Сдано</span></div>
+          <div class="li"><span>РСВ · 2026 год</span><span class="due">До 25 января</span></div>
+        </div>
+        <div class="box">
+          <div class="t">Кадровые документы <span>Все</span></div>
+          <div class="li"><span>ЛНА актуальны</span><span class="ok">14 из 14</span></div>
+          <div class="li"><span>Трудовые договоры</span><span class="ok">42 из 42</span></div>
+          <div class="li"><span>График отпусков 2027</span><span class="due">Утвердить</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="next">
+  <h2>Почему с нами спокойнее</h2>
+  <p>Кадры, зарплата и учёт в одних руках — без отпусков, больничных и «это не моя зона».</p>
+</section>
+
+</body>
+</html>

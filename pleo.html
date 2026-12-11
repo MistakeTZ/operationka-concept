@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОперационкаОК — первый экран в стиле Pleo</title>
+<meta name="claude:search" content="Концепт первого экрана сайта ОперационкаОК в стиле Pleo: полноэкранное фото команды, переключатель сегментов Взлёт, Ускорение, Магистраль, который меняет заголовок, розовые кнопки и логотипы партнёров. Hero section, landing page mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FEB6FE; --ink:#131414; --snow:#FAFCFC; --edge:#E1E6E6;
+    --sans:"Geologica", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font:400 16px/1.5 var(--sans);color:var(--snow);background:#1d1f22;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  .hero{position:relative;height:max(720px,100vh);overflow:hidden;isolation:isolate}
+  .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 40%;filter:saturate(.85)}
+  .shade{position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(180deg,rgba(14,16,18,.55) 0%,rgba(14,16,18,0) 22%),
+      linear-gradient(90deg,rgba(14,16,18,.82) 0%,rgba(14,16,18,.62) 34%,rgba(14,16,18,.18) 62%,rgba(14,16,18,.05) 100%),
+      linear-gradient(0deg,rgba(14,16,18,.65) 0%,rgba(14,16,18,0) 26%)}
+
+  /* ── Шапка ───────────────── */
+  .nav{position:relative;height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px}
+  .menu{display:flex;gap:2px}
+  .menu a,.menu button{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:99999px;transition:background .2s}
+  .menu a:hover,.menu button:hover{background:rgba(250,252,252,.14)}
+  .menu svg{width:10px;height:10px}
+  .logo img{height:26px;display:block;filter:brightness(0) invert(1)}
+  .right{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+  .tel{padding:8px 4px}
+  .pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:99999px;white-space:nowrap;transition:background .2s,border-color .2s}
+  .pill-line{border:1px solid var(--edge)}
+  .pill-line:hover{background:rgba(250,252,252,.14)}
+  .pill-pink{background:var(--pink);color:var(--ink)}
+  .pill-pink:hover{background:#ffcdff}
+  .burger{display:none;width:40px;height:40px;place-items:center}
+
+  /* ── Переключатель сегментов ───────────────── */
+  .seg{position:absolute;left:50%;top:64px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:99999px;
+    background:rgba(250,252,252,.92);backdrop-filter:blur(8px);color:var(--ink)}
+  .seg button{display:flex;flex-direction:column;align-items:center;padding:6px 24px;border-radius:99999px;line-height:1.25;transition:background .2s}
+  .seg button span{font-size:16px}
+  .seg button small{font-size:12px;opacity:.8}
+  .seg button:hover{background:rgba(19,20,20,.06)}
+  .seg button.on{background:var(--pink)}
+
+  /* ── Текст ───────────────── */
+  .copy{position:absolute;left:36px;top:256px;max-width:760px}
+  .badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 4px;border-radius:99999px;background:rgba(250,252,252,.16);
+    backdrop-filter:blur(6px);font-size:13px}
+  .badge i{width:18px;height:18px;border-radius:50%;background:#00C858;display:grid;place-items:center}
+  h1{margin-top:16px;font-weight:400;font-size:clamp(36px,4vw,58px);line-height:1.04;letter-spacing:-.015em;max-width:740px}
+  .lead{margin-top:12px;font-size:clamp(19px,1.8vw,26px);line-height:1.2;font-weight:300;max-width:640px}
+  .copy .pill-pink{margin-top:30px;padding:0 16px 0 18px}
+  .fade{transition:opacity .25s ease}
+  .fade.out{opacity:0}
+
+  /* ── Логотипы ───────────────── */
+  .trust{position:absolute;left:36px;right:36px;bottom:28px;display:flex;align-items:center;gap:56px}
+  .trust p{font-size:20px;line-height:20px;flex:none}
+  .logos{display:flex;align-items:center;gap:44px;flex-wrap:wrap;row-gap:16px}
+  .logos img{height:24px;width:auto;opacity:.92}
+  .logos .clear{filter:brightness(0) invert(1)}
+  .logos .white-bg{filter:grayscale(1) invert(1) contrast(1.6);mix-blend-mode:screen;height:30px}
+
+  .chat{position:absolute;right:24px;bottom:24px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+
+  @media (max-width:1100px){
+    .menu{display:none} .burger{display:grid}
+    .nav{grid-template-columns:auto 1fr}
+    .logo{order:-1}
+    .tel{display:none}
+    .trust{flex-direction:column;align-items:flex-start;gap:14px}
+  }
+  @media (max-width:640px){
+    .hero{height:auto;min-height:100vh;padding-bottom:200px}
+    .nav{padding:0 10px}
+    .logo img{height:20px}
+    .pill-line{display:none}
+    .seg{position:relative;left:auto;top:auto;transform:none;margin:8px 10px 0;overflow-x:auto;justify-content:space-between}
+    .seg button{padding:6px 12px;flex:1}
+    .seg button span{font-size:14px}
+    .seg button small{font-size:11px}
+    .copy{position:relative;left:auto;top:auto;padding:56px 20px 0}
+    .shade{background:linear-gradient(180deg,rgba(14,16,18,.55),rgba(14,16,18,.72))}
+    .trust{left:20px;right:20px}
+    .trust p{font-size:16px}
+    .logos{gap:22px;padding-right:56px}
+    .logos img{height:18px}
+    .logos .white-bg{height:22px}
+  }
+
+  .concept-tag{position:fixed;right:0;top:50%;z-index:60;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;background:rgba(20,20,22,.74);color:#fff;font:500 11px/1 system-ui,sans-serif;letter-spacing:.02em;padding:12px 6px;border-radius:0 6px 6px 0;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="concept-tag">Концепт дизайна · не действующий сайт</div>
+
+
+<section class="hero">
+  <img class="bg" src="img/team.jpg" alt="">
+  <div class="shade"></div>
+
+  <header class="nav">
+    <nav class="menu">
+      <button>Услуги <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5L5 6.5l3-3"/></svg></button>
+      <button>Помощь <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5L5 6.5l3-3"/></svg></button>
+      <a href="#">Кейсы</a>
+      <a href="#">Тарифы</a>
+    </nav>
+    <a class="logo" href="#"><img src="img/logo.png" alt="ОперационкаОК"></a>
+    <div class="right">
+      <a class="tel" href="tel:+74999191204">7 (499) 919-12-04</a>
+      <a class="pill pill-line" href="#">Консультация</a>
+      <a class="pill pill-pink" href="#">Получить аудит</a>
+      <button class="burger" aria-label="Меню"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.8"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
+    </div>
+  </header>
+
+  <div class="seg" role="tablist" aria-label="Размер компании">
+    <button data-k="vzlet"><span>Взлёт</span><small>до 30 сотрудников</small></button>
+    <button data-k="usk" class="on"><span>Ускорение</span><small>от 30 сотрудников</small></button>
+    <button data-k="mag"><span>Магистраль</span><small>сети и филиалы</small></button>
+  </div>
+
+  <div class="copy">
+    <span class="badge"><i><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 5.2l2 2L8 3"/></svg></i>50+ компаний уже с нами</span>
+    <div class="fade" id="txt">
+      <h1 id="h">HR-департамент и бухгалтерия по подписке</h1>
+      <p class="lead" id="l">При штате 30+ растёт внимание проверяющих. Актуальные ЛНА, отчётность без ошибок, KPI и зарплата — в одной команде.</p>
+    </div>
+    <a class="pill pill-pink" href="#">Получить бесплатный аудит <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+
+  <div class="trust">
+    <p>Работаем вместе<br>с партнёрами</p>
+    <div class="logos">
+      <img class="white-bg" src="img/tbank.png" alt="Т-Банк">
+      <img class="white-bg" src="img/kontur.png" alt="Контур">
+      <img class="clear" src="img/koderline.png" alt="KoderLine">
+      <img class="white-bg" src="img/enigma.png" alt="Enigma">
+      <img class="white-bg" src="img/ceritas.png" alt="Ceritas">
+    </div>
+  </div>
+
+  <button class="chat" aria-label="Написать нам"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+</section>
+
+<script>
+  const data={
+    vzlet:{h:"Снимите кадры и учёт с собственника",l:"Основатель тратит 30–40% времени на кадры. Заберём HR, зарплату и бухгалтерию — вы вернётесь к стратегии и продажам."},
+    usk:{h:"HR-департамент и бухгалтерия по подписке",l:"При штате 30+ растёт внимание проверяющих. Актуальные ЛНА, отчётность без ошибок, KPI и зарплата — в одной команде."},
+    mag:{h:"Единый HR-центр для всех филиалов",l:"Кадровый аудит и защита от штрафов, управление талантами, автоматизация учёта — для сложной оргструктуры."}
+  };
+  const box=document.getElementById('txt');
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));
+    box.classList.add('out');
+    setTimeout(()=>{const d=data[b.dataset.k];document.getElementById('h').textContent=d.h;document.getElementById('l').textContent=d.l;box.classList.remove('out')},220);
+  }));
+</script>
+</body>
+</html>
