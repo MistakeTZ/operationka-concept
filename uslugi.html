@@ -213,6 +213,30 @@
   .vs-a svg{width:16px;height:16px}
   .vs-c:last-child,.vs-c:nth-last-child(2){padding-bottom:34px}
 
+
+  /* было → стало, v6.1 */
+  .pn{background:#fff;border-radius:28px;padding:8px 36px 20px;box-shadow:0 20px 50px rgba(6,33,74,.06)}
+  .pn-h{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;padding:22px 0 6px;font-size:14px;font-weight:600}
+  .pn-h span:first-child{color:var(--red)}
+  .pn-h span:last-child{color:var(--blue)}
+  .pn-g{margin-top:18px;padding:6px 0;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .pn-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;padding:18px 0;border-top:1px solid var(--line)}
+  .pn-a p:first-child{font-size:19px;line-height:1.35;color:var(--ink);font-weight:500}
+  .pn-c{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:15px;line-height:1.35;font-weight:600;color:#B4321F}
+  .pn-c svg{width:17px;height:17px;flex:none;margin-top:1px}
+  .pn-b{display:flex;gap:12px;align-items:flex-start}
+  .pn-b svg{width:24px;height:24px;flex:none;margin-top:1px}
+  .pn-b p{font-size:19px;line-height:1.35;color:var(--ink)}
+  @media (max-width:760px){
+    .pn{padding:4px 20px 14px;border-radius:22px}
+    .pn-h{display:none}
+    .pn-r{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 0}
+    .pn-a p:first-child,.pn-b p{font-size:17px}
+    .pn-c{font-size:14px}
+    .pn-b{padding:12px 14px;border-radius:14px;background:var(--tint)}
+    .pn-b svg{width:20px;height:20px}
+  }
+
   /* шаги */
   .steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:54px}
   .brace{position:absolute;left:0;top:0;width:calc(50% - 8px);text-align:center;font-size:27px;line-height:1;color:var(--blue)}
@@ -312,74 +336,61 @@
   .calc-grid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:56px;align-items:start}
   .calc{background:#fff;color:var(--ink);border-radius:24px;padding:32px;box-shadow:0 30px 70px rgba(0,8,30,.35)}
   .calc h3{font:600 15px var(--sans);color:var(--muted)}
-  .svcsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .tg{position:relative;cursor:pointer}
-  .tg input{position:absolute;opacity:0;pointer-events:none}
-  .tg span{display:block;height:100%;padding:13px 16px 13px 46px;border-radius:14px;border:1.5px solid var(--line);transition:border-color .2s,background .2s}
-  .tg span::before{content:"";position:absolute;left:16px;top:16px;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(6,33,74,.3);background:#fff}
-  .tg input:checked+span{border-color:var(--blue);background:var(--tint)}
-  .tg input:checked+span::before{background:var(--blue) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5 10.3l3.2 3.2L15 6.7' stroke='white' stroke-width='2.4' fill='none'/></svg>") center/16px no-repeat;border-color:var(--blue)}
-  .tg input:focus-visible+span{outline:3px solid rgba(0,120,228,.45);outline-offset:2px}
-  .tg b{display:block;font-size:17px}
-  .tg small{display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
-  .cbox{border:0;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-  .cbox legend{float:left;width:100%;font:600 13px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-  .cbox[hidden]{display:none}
-  .crow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;clear:both}
-  .crow+.crow{margin-top:10px}
-  .crow.top{align-items:start}
-  .crow.top .cl2{padding-top:9px}
-  .cl2{font-size:14.5px;font-weight:600;color:var(--muted)}
-  .seg{display:flex;flex-wrap:wrap;gap:6px;clear:both}
-  .seg button{height:38px;padding:0 14px;border-radius:40px;border:1.5px solid var(--line);font-weight:600;font-size:14.5px;color:var(--text);transition:border-color .2s,background .2s}
-  .seg button:hover:not(:disabled){border-color:rgba(0,120,228,.5)}
+  .q{padding:20px 0;border-top:1px solid var(--line)}
+  .q:first-child{border-top:0;padding-top:0}
+  .ql{display:block;font-size:14.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);font-weight:600;font-size:15px;line-height:1.2;color:var(--text);transition:border-color .2s,background .2s}
+  .seg button:hover{border-color:rgba(0,120,228,.5)}
   .seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .seg button:disabled{opacity:.35;cursor:not-allowed}
-  .seg.lv{margin-top:10px}
+  .seg.full{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .seg.full.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seg.full.one{grid-template-columns:minmax(0,1fr)}
+  .seg.full.one button{text-align:left;padding-inline:16px}
+  .seg.full button{padding-inline:8px}
+  .seg.lv{margin-top:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .seg.lv button{min-height:38px;padding:6px 8px;font-size:14px}
   .seg.lv button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
-  .cnts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
-  .cnt{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:var(--bg)}
-  .cnt>span{font-size:13px;line-height:1.25;color:var(--muted);font-weight:600}
-  .cnt div{display:flex;align-items:center;justify-content:space-between}
-  .cnt button{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px;line-height:1;color:var(--ink)}
+  .rl{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .rl .ql{margin:0}
+  .rl input{width:96px;height:44px;border:1.5px solid rgba(6,33,74,.18);border-radius:12px;padding:0 12px;font:600 18px var(--sans);color:var(--ink);text-align:right}
+  .q input[type=range]{width:100%;margin-top:12px;accent-color:var(--blue);height:28px}
+  .more{margin-top:12px}
+  .more summary{font-family:var(--sans);display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:600;color:var(--blue)}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+  .more[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+  .cnts{display:grid;gap:6px;margin-top:12px}
+  .cnt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--bg)}
+  .cnt>span{font-size:14.5px;color:var(--text)}
+  .cnt div{display:flex;align-items:center;gap:12px}
+  .cnt button{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px;line-height:1;color:var(--ink)}
   .cnt button:hover{border-color:var(--blue);color:var(--blue)}
-  .cnt output{font:600 18px var(--sans)}
-  .chk.dark{color:var(--text);font-size:14.5px;margin-top:16px}
-  .chk em{font-style:normal;color:var(--muted);margin-left:4px;white-space:nowrap}
-  .emp{margin-top:20px}
-  .emp label{display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 15px var(--sans);color:var(--muted)}
-  .emp input[type=number]{width:104px;height:46px;border:1.5px solid rgba(6,33,74,.18);border-radius:12px;padding:0 12px;font:600 18px var(--sans);color:var(--ink);text-align:right}
-  .emp input[type=range]{width:100%;margin-top:12px;accent-color:var(--blue);height:28px}
-  .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
-  .total{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
-  .total .sum{font:500 clamp(44px,5vw,60px)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
-  .total .sum small{font:500 17px var(--sans);color:var(--muted);letter-spacing:0;margin-left:6px}
-  .bd{list-style:none;margin-top:14px;display:grid;gap:6px}
-  .bd li{display:flex;justify-content:space-between;gap:16px;font-size:14.5px;color:var(--text)}
-  .bd li b{font-weight:600;color:var(--ink);white-space:nowrap}
-  .warn{margin-top:12px;font-size:14px;color:#92400E;background:#FFF4DE;padding:9px 12px;border-radius:10px}
-  .calc .acts{margin-top:24px;display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center}
+  .cnt output{min-width:16px;text-align:center;font:600 17px var(--sans)}
+  .chk.dark{color:var(--text);font-size:14.5px;margin-top:12px}
+  .mbar{display:none}
 
-  .inc{position:sticky;top:96px}
-  .inc>div+div{margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.14)}
-  .inc>div[hidden]{display:none}
-  .inc-k{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#7FE0B1}
-  .inc-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
-  .inc-top b{font:500 64px/1 var(--serif);letter-spacing:-.02em}
-  .inc-top span{font-size:18px;color:rgba(255,255,255,.8)}
-  .inc-list{list-style:none;margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
-  .inc-list li{position:relative;padding-left:26px;font-size:16px;line-height:1.35;color:rgba(255,255,255,.9)}
-  .inc-list li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M3.5 10.5l4 4 9-9.5' fill='none' stroke='%2300CC72' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat}
-  .inc-list li.off{color:rgba(255,255,255,.4)}
-  .inc-list li.off::before{background:none;border-top:2px solid rgba(255,255,255,.3);top:10px;width:12px;height:0}
-  .inc-note{margin-top:36px;font-size:14px;color:rgba(255,255,255,.6)}
+  .res{position:sticky;top:96px}
+  .res-k{font-size:14px;font-weight:600;color:#7FE0B1}
+  .res .sum{margin-top:8px;font:500 clamp(52px,6vw,80px)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+  .res .sum small{font:500 18px var(--sans);color:rgba(255,255,255,.7);letter-spacing:0;margin-left:8px}
+  .bd{list-style:none;margin-top:18px;display:grid;gap:8px;max-width:520px}
+  .bd li{display:flex;justify-content:space-between;gap:16px;font-size:15.5px;color:rgba(255,255,255,.78)}
+  .bd li b{font-weight:600;color:#fff;white-space:nowrap}
+  .warn{margin-top:14px;font-size:14px;color:#92400E;background:#FFF4DE;padding:9px 12px;border-radius:10px;max-width:520px}
+  .res .acts{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .btn-ghost:disabled{opacity:.7;cursor:progress}
+  .inc{margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:24px}
+  .inc h4{font-size:15px;font-weight:600;color:#fff}
+  .inc h4 span{font-weight:400;color:rgba(255,255,255,.6)}
+  .inc ul{list-style:none;margin-top:10px;display:grid;gap:7px}
+  .inc li{position:relative;padding-left:24px;font-size:15px;line-height:1.35;color:rgba(255,255,255,.85)}
+  .inc li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M3.5 10.5l4 4 9-9.5' fill='none' stroke='%2300CC72' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat}
+  .inc .base{margin-top:10px;font-size:14.5px;font-style:italic;color:rgba(255,255,255,.6)}
+  .inc-note{margin-top:26px;font-size:14px;color:rgba(255,255,255,.6)}
   .inc-note a{color:#fff;text-decoration:underline;text-underline-offset:3px}
-  .fchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-  .fchips[hidden]{display:none}
-  .fchips span{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:40px;font-size:14.5px;border:1px dashed rgba(255,255,255,.22);color:rgba(255,255,255,.4);transition:background .2s,color .2s}
-  .fchips span svg{width:14px;height:14px;display:none}
-  .fchips span.on{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);color:#fff}
-  .fchips span.on svg{display:block}
 
   /* кейсы */
   .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -517,7 +528,10 @@
     .cab{grid-template-columns:minmax(0,1fr);padding-right:max(5vw,20px)}
     .dash{width:100%;border-radius:16px}
     .calc-grid{grid-template-columns:minmax(0,1fr);gap:40px}
-    .calc{position:static} .inc{position:static}
+    .calc{position:static} .res{position:static}
+    .mbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;position:sticky;bottom:10px;z-index:3;margin:16px -8px -8px;padding:14px 18px;border-radius:16px;background:var(--navy);color:#fff;box-shadow:0 14px 30px rgba(0,8,30,.3)}
+    .mbar span{font-size:14px;color:rgba(255,255,255,.7)}
+    .mbar b{font:500 26px/1 var(--serif)}
     .faq{grid-template-columns:minmax(0,1fr);gap:36px}
     .faq-h{position:static}
     .dig,.final-grid{grid-template-columns:minmax(0,1fr);gap:48px}
@@ -580,24 +594,15 @@
     .d-nav,.d-bar .co{display:none}
     .d-grid{grid-template-columns:1fr}
     .d-grid .d-box:last-child{display:none}
-    .calc{padding:22px;border-radius:20px}
-    .tg span{padding:11px 12px 11px 40px}
-    .tg span::before{left:12px;top:14px}
-    .tg small{font-size:12.5px}
-    .tg b{font-size:15px}
+    .calc{padding:20px;border-radius:20px}
     .dates{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-20px;padding:0 20px 6px;scrollbar-width:none}
     .dates::-webkit-scrollbar{display:none}
     .date{flex:0 0 76%;scroll-snap-align:start}
     .date li b{hyphens:auto;overflow-wrap:anywhere}
-    .crow{grid-template-columns:minmax(0,1fr);gap:8px}
-    .crow.top .cl2{padding-top:0}
-    .seg button{height:36px;padding:0 12px;font-size:14px}
-    .cnts{grid-template-columns:minmax(0,1fr)}
-    .cnt{flex-direction:row;align-items:center}
-    .cnt div{gap:14px}
-    .inc-top b{font-size:48px}
-    .inc-list{grid-template-columns:minmax(0,1fr)}
-    .fchips span{font-size:13.5px;padding:7px 12px}
+    .seg.full{grid-template-columns:minmax(0,1fr)}
+    .seg.full.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .seg.lv{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .res .acts .btn{width:100%}
     .cases{grid-template-columns:minmax(0,1fr);gap:10px}
     .case{padding:22px}
     summary{font-size:19px;padding:20px 0;gap:16px}
@@ -715,7 +720,6 @@
     .cab{padding-block:56px}
     .cab .dash,.cab .sample{display:none}
 
-    .fchips span:not(.on){display:none}
 
     .cases .case:nth-child(n+4){display:none}
     .cases.all .case{display:flex}
@@ -806,6 +810,14 @@
   .cond h3{font:500 22px/1.2 var(--serif);margin-bottom:12px}
   .cond p,.cond li{font-size:15px;color:var(--text)}
   .cond ul{padding-left:18px;display:grid;gap:4px}
+  .ph-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .btn:disabled{opacity:.7;cursor:progress}
+  .inc2{display:grid;gap:26px}
+  .inc2 h3{font:500 22px/1.2 var(--serif)}
+  .inc2 .chk-list{margin-top:12px}
+  .base{margin-top:14px;font-size:14.5px;font-weight:600;color:var(--blue)}
+  .hc .base{margin-top:16px}
+  .hc .base+.chk-list{margin-top:10px}
   .pdfs{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
   .calc-cta{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap;margin-top:28px;padding:22px 26px;border-radius:20px;border:1.5px dashed rgba(0,120,228,.35)}
   .calc-cta p{font-size:17px;color:var(--text)}
@@ -832,6 +844,8 @@
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 1C12.8 7.7 16.3 11.2 23 12C16.3 12.8 12.8 16.3 12 23C11.2 16.3 7.7 12.8 1 12C7.7 11.2 11.2 7.7 12 1Z"/></symbol>
   <symbol id="chk" viewBox="0 0 20 20"><rect width="20" height="20" rx="3" fill="#00CC72"/><path d="M5 10.3l3.2 3.2L15 6.7" stroke="#fff" stroke-width="2.2" fill="none"/></symbol>
   <symbol id="dot" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#00CC72"/><path d="M6 11.4l3.4 3.4L16 8" stroke="#fff" stroke-width="2.2" fill="none"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 20 20"><path d="M10 2.5 18.5 17h-17z" fill="#D9442F"/><path d="M10 8v4.2M10 14.6v.1" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="M10 3v10M5.5 8.8 10 13.3l4.5-4.5M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="tick" viewBox="0 0 20 20"><path d="M3.5 10.5l4 4 9-9.5" fill="none" stroke="#00CC72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-y" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></symbol>
@@ -878,7 +892,8 @@
   <div class="wrap phead">
     <p class="crumbs"><a href="./">Главная</a> · Услуги и цены</p>
     <h1>Услуги и цены</h1>
-    <p class="lede">Бухгалтерия, кадры и HR по подписке, плюс разовые услуги. Цены из Приложений № 1 и № 3 к договору, в рублях.</p>
+    <p class="lede">Бухгалтерия, кадры и HR по подписке, плюс разовые услуги. Цены в рублях, действуют с <span id="pDate">—</span>.</p>
+    <div class="ph-acts"><button class="btn btn-blue" type="button" data-pdf><svg><use href="#i-down"/></svg>Скачать прайс-лист, PDF</button><a class="btn btn-tint" href="./#tariffs">Рассчитать стоимость</a></div>
     <nav class="jump" aria-label="Разделы">
       <a href="#buh"><i></i>Бухгалтерия</a><a class="g" href="#kadry"><i></i>Кадры и зарплата</a><a class="g" href="#hrd"><i></i>HR-департамент</a><a class="g" href="#razovye"><i></i>Разовые HR-услуги</a><a href="#dop"><i></i>Дополнительные услуги</a><a href="#reg"><i></i>Регистрация бизнеса</a>
     </nav>
@@ -892,22 +907,9 @@
       <h2>Бухгалтерия по подписке</h2>
       <p class="lede">Цена в месяц. Для ИП ведём налоговый учёт, для ООО — бухгалтерский и налоговый. В каждый тариф входят обязательная отчётность, расчёт налогов и связь с бухгалтером.</p>
     </div>
-    <h3 class="sub">УСН «Доходы», АУСН, патент</h3>
-    <p class="subl">ИП без работников или ЮЛ на АУСН, УСН Доходы и/или ПСН. Статистическая отчётность оплачивается отдельно.</p>
-    <div class="scroll"><table class="pt"><thead><tr><th>Тариф</th><th>Документов в учёте</th><th>Подготовка счетов и актов</th><th>Счета и кассы</th><th>Консультации</th><th class="pr">ИП</th><th class="pr">ООО</th></tr></thead><tbody><tr><th>Старт</th><td>до 50</td><td>до 3</td><td>1 р/с, 1 ККТ</td><td>—</td><td class="pr">18 000 ₽</td><td class="pr">20 000 ₽</td></tr><tr><th>Старт+</th><td>до 100</td><td>до 5</td><td>2 р/с, 2 ККТ</td><td>1 ч в месяц</td><td class="pr">21 000 ₽</td><td class="pr">23 000 ₽</td></tr><tr><th>Оптимум</th><td>до 150</td><td>до 10</td><td>2 р/с, 2 ККТ</td><td>2 ч в месяц</td><td class="pr">25 000 ₽</td><td class="pr">27 000 ₽</td></tr></tbody></table></div>
-    <h3 class="sub">УСН «Доходы минус расходы», ОСНО</h3>
-    <p class="subl">ИП без работников или ЮЛ на УСН Доходы – Расходы, ОСНО. Возможно совмещение с ПСН (только для ИП).</p>
-    <div class="scroll"><table class="pt"><thead><tr><th>Тариф</th><th>Документов в учёте</th><th>Подготовка счетов и актов</th><th>Счета и кассы</th><th>Статистика</th><th>Консультации</th><th class="pr">ИП</th><th class="pr">ООО</th></tr></thead><tbody><tr><th>Практик</th><td>до 25</td><td>до 7</td><td>1 р/с, 1 ККТ</td><td><span class="mk p"><svg><use href="#i-p"/></svg><span class="vh">нет</span></span></td><td>—</td><td class="pr">22 000 ₽</td><td class="pr">26 000 ₽</td></tr><tr><th>Практик+</th><td>до 50</td><td>до 10</td><td>2 р/с, 2 ККТ</td><td><span class="mk p"><svg><use href="#i-p"/></svg><span class="vh">нет</span></span></td><td>—</td><td class="pr">26 000 ₽</td><td class="pr">30 000 ₽</td></tr><tr><th>Лучший</th><td>до 100</td><td>до 15</td><td>2 р/с, 2 ККТ</td><td><span class="mk p"><svg><use href="#i-p"/></svg><span class="vh">нет</span></span></td><td>1 ч в месяц</td><td class="pr">30 000 ₽</td><td class="pr">34 000 ₽</td></tr><tr><th>Лучший+</th><td>до 100</td><td>до 20</td><td>2 р/с, 2 ККТ</td><td><span class="mk y"><svg><use href="#i-y"/></svg><span class="vh">да</span></span></td><td>2 ч в месяц</td><td class="pr">35 000 ₽</td><td class="pr">37 000 ₽</td></tr><tr><th>Престиж</th><td>до 150</td><td>до 25</td><td>2 р/с, 2 ККТ</td><td><span class="mk y"><svg><use href="#i-y"/></svg><span class="vh">да</span></span></td><td>3 ч в месяц</td><td class="pr">38 000 ₽</td><td class="pr">42 000 ₽</td></tr></tbody></table></div>
-    <div class="duo">
-      <div class="tc"><h3>Привет</h3><p class="for">Нет деятельности</p><div class="price"><div><span>ИП</span><b>900 ₽</b></div><div><span>ООО</span><b>1 500 ₽</b></div></div><p class="d">Нулевая отчётность и один расчётный счёт. До 10 операций в месяц: займы, РКО. Для ИП считаем взносы, для ООО ведём учёт стажа директора.</p></div>
-      <div class="tc"><h3>Эксклюзивный</h3><p class="for">Филиалы, большие объёмы, особые условия</p><div class="price"><div><span>Стоимость</span><b>индивидуально</b></div></div><p class="d">Считаем под вашу структуру, число документов, счетов и подразделений.</p></div>
-    </div>
-    <ul class="notes">
-      <li>В тарифе до 1000 операций в месяц по одному расчётному счёту и одной кассе.</li>
-      <li>Документ — один первичный документ отдельным файлом. УПД и ТОРГ-12 больше чем на 10 позиций считаются за два документа на каждые 10 позиций.</li>
-      <li>Подготовка документов: счёт, ТОРГ-12, УПД, счёт-фактура, акт, платёжное поручение.</li>
-      <li>Сотрудники в тарифы бухгалтерии не входят: кадры и зарплата подключаются отдельно, см. ниже.</li>
-    </ul>
+    <div id="accGroups"></div>
+    <div class="duo" id="accSpecial"></div>
+    <ul class="notes" id="accNotes"></ul>
     <div class="calc-cta"><p><b>Не уверены, какой тариф подходит?</b> Калькулятор подберёт его по числу документов, счетов и касс.</p><a class="btn btn-blue" href="./#tariffs">Рассчитать стоимость <svg><use href="#arrow"/></svg></a></div>
   </div>
 </section>
@@ -921,17 +923,14 @@
     </div>
     <div class="split">
       <div>
-        <div class="scroll"><table class="pt" style="min-width:0"><thead><tr><th>Сотрудников</th><th class="pr">Кадровый учёт</th><th class="pr">Кадры и зарплата</th></tr></thead><tbody><tr><th>до 10</th><td class="pr">1 450 ₽</td><td class="pr">1 900 ₽</td></tr><tr><th>с 11 до 30</th><td class="pr">1 150 ₽</td><td class="pr">1 500 ₽</td></tr><tr><th>с 31 по 50</th><td class="pr">850 ₽</td><td class="pr">1 100 ₽</td></tr><tr><th>с 51 до 100</th><td class="pr">550 ₽</td><td class="pr">750 ₽</td></tr></tbody></table></div>
-        <ul class="notes"><li>Ступень 51–100 сотрудников — только при окладной системе оплаты.</li><li>До 50 человек на разных системах оплаты, включая ГПХ. Без иностранных граждан и ВКС.</li></ul>
+        <div class="scroll"><table class="pt" style="min-width:0"><thead><tr><th>Сотрудников</th><th class="pr">Кадровый учёт</th><th class="pr">Кадры и зарплата</th></tr></thead><tbody id="teamRows"></tbody></table></div>
+        <ul class="notes" id="teamNotes"></ul>
       </div>
-      <div>
-        <h3 class="sub" style="margin-top:0">Что входит</h3>
-        <ul class="chk-list"><li>Оформление приёма на работу, перевода, увольнения</li><li>Оформление кадровых документов при предоставлении отпуска</li><li>Расчет заработной платы 2 раза в месяц</li><li>Расчет вознаграждения по договорам ГПХ</li><li>Подготовка сводного отчета по налогам</li><li>Подготовка обязательных типовых форм отчетности в контролирующие органы</li><li>Расчет страховых взносов и формирование отчетности для директора без заработной платы</li></ul>
-      </div>
+      <div class="inc2" id="teamInc"></div>
     </div>
     <h3 class="sub">Воинский учёт</h3>
-    <p class="subl">Для ООО. Цена за сотрудника, который подлежит воинскому учёту, в месяц.</p>
-    <div class="scroll"><table class="pt"><thead><tr><th>Военнообязанных</th><th class="pr">Отдельно</th><th class="pr">С кадровым учётом</th><th class="pr">С кадрами и зарплатой</th></tr></thead><tbody><tr><th>до 3 человек, пакет</th><td class="pr">3 800 ₽</td><td class="pr">2 900 ₽</td><td class="pr">4 500 ₽</td></tr><tr><th>4–10</th><td class="pr">5 000 ₽</td><td class="pr">2 300 ₽</td><td class="pr">3 500 ₽</td></tr><tr><th>11–30</th><td class="pr">5 000 ₽</td><td class="pr">1 800 ₽</td><td class="pr">2 700 ₽</td></tr><tr><th>31–50</th><td class="pr">4 800 ₽</td><td class="pr">1 500 ₽</td><td class="pr">2 200 ₽</td></tr><tr><th>51–100</th><td class="pr">—</td><td class="pr">1 200 ₽</td><td class="pr">1 800 ₽</td></tr></tbody></table></div>
+    <p class="subl" id="milNote"></p>
+    <div class="scroll"><table class="pt"><thead><tr><th>Военнообязанных</th><th class="pr">Отдельно</th><th class="pr">С кадровым учётом</th><th class="pr">С кадрами и зарплатой</th></tr></thead><tbody id="milRows"></tbody></table></div>
   </div>
 </section>
 
@@ -942,7 +941,7 @@
       <h2>HR-департамент по подписке</h2>
       <p class="lede">Для ООО. Подбор, ЛНА, мотивация и HR-директор на проекте. Оплата за сотрудника, плюсом к тарифу бухгалтерии.</p>
     </div>
-    <div class="hc4"><article class="hc"><h3>Начало</h3><p class="hc-for">до 50 сотрудников</p><ul class="hc-t"><li><span>до 3-х</span><b>1 000 ₽</b></li><li><span>с 4 до 30</span><b>1 400 ₽</b></li><li><span>с 31 по 50</span><b>1 300 ₽</b></li></ul><p class="hc-u">за сотрудника в месяц, плюсом к тарифу бухгалтерии</p><ul class="chk-list"><li>Разработка обязательного пакета ЛНА</li><li>Подбор категорий «Рабочие», «Другие служащие» — 2 вакансии в месяц по 1 принятому предложению, без гарантии замены (продление на 2-й месяц; сверх — по тарифам «Подбор персонала»; job-сайты за счет заказчика)</li><li>Разработка/актуализация и оценка системы мотивации</li><li>Адаптация новых работников (закрепленный HR-менеджер на испытательный срок, программа адаптации)</li></ul></article><article class="hc"><h3>Рост</h3><p class="hc-for">до 50 сотрудников</p><ul class="hc-t"><li><span>до 3-х</span><b>2 300 ₽</b></li><li><span>с 4 до 30</span><b>2 600 ₽</b></li><li><span>с 31 по 50</span><b>2 500 ₽</b></li></ul><p class="hc-u">за сотрудника в месяц, плюсом к тарифу бухгалтерии</p><ul class="chk-list"><li>Разработка обязательного пакета ЛНА</li><li>Подбор: «Рабочие», «Другие служащие» — 4 вакансии в месяц с гарантией однократной замены в течение 30 дней; «Специалисты» — 1 вакансия и 2 итоговых кандидата в месяц (сверх — по тарифам «Подбор персонала»)</li><li>Построение воронки подбора</li><li>Кадровый аудит и аудит ЛНА</li><li>Онбординг; карьерные треки для «Специалистов» и выше</li><li>Построение/актуализация оргструктуры</li><li>Разработка/актуализация и оценка системы мотивации</li><li>Консультация операционного директора (3 часа/месяц)</li><li>Адаптация новых работников</li></ul></article><article class="hc"><h3>Система</h3><p class="hc-for">до 150 сотрудников</p><ul class="hc-t"><li><span>с 4 до 30</span><b>3 000 ₽</b></li><li><span>с 31 по 50</span><b>3 400 ₽</b></li><li><span>с 51 по 99</span><b>3 300 ₽</b></li><li><span>с 100 по 149</span><b>3 200 ₽</b></li></ul><p class="hc-u">за сотрудника в месяц, плюсом к тарифу бухгалтерии</p><ul class="chk-list"><li>Разработка обязательного пакета ЛНА</li><li>Комплексный аудит HR-процессов</li><li>Подбор: «Рабочие», «Другие служащие» — 5 вакансий в месяц; «Специалисты» — 3 вакансии и 3 итоговых кандидата в месяц; гарантия однократной замены в течение 30 дней</li><li>Построение воронки подбора</li><li>Кадровый аудит и аудит ЛНА</li><li>Онбординг; карьерные треки и планы развития/удержания для «Других служащих», «Специалистов» и выше</li><li>Построение/актуализация оргструктуры</li><li>Система мотивации; грейдирование или KPI</li><li>Культура обратной связи и оценки эффективности</li><li>Внутренние коммуникации и HR-бренд</li><li>Выделенный HR-директор на постоянной основе</li><li>Поддержка внедрения CRM (ТЗ, поиск подрядчика)</li><li>Консультация операционного директора (4 часа/месяц)</li><li>Адаптация новых работников</li></ul></article><article class="hc"><h3>Индивидуум</h3><p class="hc-for">от 31 до 150 сотрудников</p><ul class="hc-t"><li><span>с 31 по 50</span><b>3 200 ₽</b></li><li><span>с 51 по 99</span><b>3 400 ₽</b></li><li><span>с 100 по 149</span><b>3 300 ₽</b></li></ul><p class="hc-u">за сотрудника в месяц, плюсом к тарифу бухгалтерии</p><ul class="chk-list"><li>Разработка обязательного пакета ЛНА</li><li>Комплексный аудит HR-процессов</li><li>Подбор: «Рабочие», «Другие служащие» — 5 вакансий в месяц; «Специалисты», «Руководители», «Узкие специалисты» — 5 вакансий в месяц; ТОП — 1 вакансия в месяц</li><li>Воронка подбора и её полное сопровождение</li><li>Кадровый аудит, аудит ЛНА, корпоративные политики</li><li>Решение сложных кейсов: конфликты, кадровые риски, оптимизация структуры</li><li>Проектная работа, кастомизация под проекты</li><li>Онбординг; карьерные треки и планы развития/удержания для «Специалистов» и выше</li><li>Построение/актуализация оргструктуры</li><li>Система мотивации; грейдирование или KPI</li><li>Культура обратной связи и оценки эффективности</li><li>Внутренние коммуникации и HR-бренд</li><li>Выделенный HR-директор для стратегического сопровождения</li><li>Поддержка внедрения CRM</li><li>Консультация операционного директора (4 часа/месяц)</li><li>Адаптация новых работников</li></ul></article></div>
+    <div class="hc4" id="hrdCards"></div>
   </div>
 </section>
 
@@ -954,7 +953,7 @@
       <p>Подбор, аудит, ЛНА и кадровые документы без подписки. В цену входит одна доработка. Оплата job-сайтов и госпошлин — отдельно.</p>
       <a class="link" href="#consult">Обсудить задачу <svg><use href="#arrow"/></svg></a>
     </div>
-    <div><details open><summary><span>Кадровые услуги <em>16</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Приём, перевод или увольнение работника<small>Полный пакет документов по одному кадровому событию; ЕФС-1 при доступе к 1С/Контуру</small></span><b>2 000 ₽ за одного работника</b></li><li><span class="n">Анализ и подготовка пакета документов к сложному увольнению<small>Цена зависит от числа работников, наличия спора, объёма анализа, срочности, количества встреч и переписки</small></span><b>от 10 000 до 50 000 ₽</b></li><li><span class="n">Разработка или проверка графика отпусков</span><b class="multi"><span>10 000 ₽ — до 50 работников</span><span>17 000 ₽ — от 51 до 100</span><span>индивидуальная смета — более 101</span></b></li><li><span class="n">Создание, проверка или актуализация штатного расписания</span><b class="multi"><span>4 000 ₽ — до 30 работников и до 10 должностей</span><span>7 000 ₽ — 31–50 и до 15</span><span>12 000 ₽ — 51–100 и до 20</span><span>индивидуальная смета — от 101 работника или сверх лимита должностей</span></b></li><li><span class="n">Разработка графика работ (сменный, суммированный учёт, вахта, неполное время)</span><b>4 000 ₽ за одно подразделение или одну категорию работников</b></li><li><span class="n">Разработка или актуализация должностных инструкций</span><b>6 000 ₽ за пакет из 10 инструкций</b></li><li><span class="n">Разработка трудового договора или дополнительного соглашения</span><b class="multi"><span>1 000 ₽ — типовой</span><span>1 500 ₽ — сменный график/суммированный учёт</span><span>2 000 ₽ — дистанционная работа</span><span>5 000 ₽ — главный бухгалтер или руководитель подразделения</span><span>7 000 ₽ — генеральный директор</span></b></li><li><span class="n">Разработка договора о материальной ответственности</span><b class="multi"><span>1 000 ₽ — индивидуальной</span><span>2 000 ₽ — коллективной</span></b></li><li><span class="n">Аудит ЛНА, положения или внутреннего регламента</span><b class="multi"><span>6 000 ₽ — обязательный ЛНА по ТК РФ (ПВТР, положение об оплате труда и премировании, о защите ПД)</span><span>8 000 ₽ — иной ЛНА</span><span>индивидуальная смета — пакет</span></b></li><li><span class="n">Разработка или новая редакция ЛНА, положения или внутреннего регламента</span><b class="multi"><span>8 000 ₽ — обязательный ЛНА по ТК РФ</span><span>10 000 ₽ — иной ЛНА</span><span>индивидуальная смета — пакет ЛНА</span></b></li><li><span class="n">Разработка пакета документов при сокращении или ликвидации</span><b>10 000 ₽ за пакет документов</b></li><li><span class="n">Выезд специалиста в военный комиссариат, ОМСУ или иной орган</span><b class="multi"><span>4 700 ₽ — Москва</span><span>Московская область — по согласованию</span></b></li><li><span class="n">Подготовка документов и сопровождение постановки организации на воинский учёт</span><b>8 000 ₽</b></li><li><span class="n">Сверка сведений воинского учёта с военным комиссариатом</span><b class="multi"><span>3 500 ₽ (1–3 военнообязанных)</span><span>6 000 ₽ (4–10)</span><span>10 000 ₽ (11–20)</span><span>14 000 ₽ (21–30)</span><span>20 000 ₽ (31–50)</span><span>30 000 ₽ (51–100)</span><span>индивидуальная смета — от 101</span></b></li><li><span class="n">Консультация с кадровым специалистом</span><b>4 000 ₽</b></li><li><span class="n">Выезд специалиста на встречу с Заказчиком</span><b>от 2 000 до 4 000 ₽ по Москве и МО</b></li></ul></div></details><details><summary><span>HR-консалтинг <em>15</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Анализ вакансий на job-сайтах и рекомендации</span><b>7 000 ₽ за пакет до 5 вакансий</b></li><li><span class="n">Разработка системы адаптации персонала</span><b>6 000 ₽ за одну категорию работников</b></li><li><span class="n">Разработка системы адаптации и наставничества</span><b>25 000 ₽ за одну категорию работников</b></li><li><span class="n">HR-аудит компании</span><b class="multi"><span>60 000 ₽ — до 30 работников</span><span>80 000 ₽ — 31–50</span><span>110 000 ₽ — 51–100</span><span>индивидуальная смета — от 101</span></b></li><li><span class="n">Кадровый аудит компании<small>При усложняющих факторах (вредные условия, суммированный учёт, сменные графики, стаж работников более 3 лет, иностранные работники и др.) +15 000…50 000 ₽</small></span><b class="multi"><span>56 000 ₽ — до 30 работников</span><span>76 000 ₽ — 31–50</span><span>100 000 ₽ — 51–100</span><span>130 000 ₽ — 101–130</span><span>индивидуальная смета — от 131</span></b></li><li><span class="n">Разработка HR-стратегии</span><b class="multi"><span>70 000 ₽ — до 100 работников</span><span>100 000 ₽ — 101–200</span><span>индивидуальная смета — от 201</span></b></li><li><span class="n">Анализ рынка труда и заработных плат</span><b>10 000 ₽ за одну должность или категорию должностей</b></li><li><span class="n">Разработка профилей компетенций</span><b>50 000 ₽ за пакет до 5 должностей</b></li><li><span class="n">Построение карьерных треков</span><b>100 000 ₽ за одну категорию должностей</b></li><li><span class="n">Оценка вовлечённости персонала</span><b class="multi"><span>50 000 ₽ — до 30 работников</span><span>75 000 ₽ — 31–50</span></b></li><li><span class="n">Разработка системы мотивации</span><b class="multi"><span>3 000 ₽ — рабочая должность</span><span>6 000 ₽ — специалист</span><span>8 000 ₽ — руководитель отдела</span><span>11 000 ₽ — топ-менеджер</span></b></li><li><span class="n">Создание HR-дашбордов и аналитики</span><b>55 000 ₽ за пакет до 5 показателей</b></li><li><span class="n">Построение или актуализация организационной структуры</span><b class="multi"><span>50 000 ₽ — до 30 работников</span><span>70 000 ₽ — 31–50</span><span>90 000 ₽ — 51–100</span><span>индивидуальная смета — от 101</span></b></li><li><span class="n">Консультация HRD, HR BP</span><b>5 400 ₽/час</b></li><li><span class="n">Выезд специалиста на встречу с Заказчиком</span><b>от 2 000 до 4 000 ₽ по Москве и МО</b></li></ul></div></details><details><summary><span>Подбор персонала <em>5</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Подбор рабочего<small>При подборе от 2 работников единовременно стоимость снижается и определяется индивидуально; одна замена кандидата в течение 30 дней</small></span><b>20 000 ₽ за одну вакансию</b></li><li><span class="n">Подбор технического специалиста (в т.ч. 1С)</span><b>от 40 000 до 80 000 ₽ за одну вакансию</b></li><li><span class="n">Подбор специалиста бэк-офиса (бухгалтер, кадровик, офис-менеджер, администратор, юрист)</span><b>от 25 000 до 50 000 ₽ за одну вакансию</b></li><li><span class="n">Подбор руководителя</span><b>от 100 000 до 150 000 ₽ за одну вакансию</b></li><li><span class="n">Подбор топ-менеджера</span><b>от 200 000 до 300 000 ₽ за одну вакансию</b></li></ul></div></details><details><summary><span>Анализ и оптимизация <em>5</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Фотография рабочего дня специалиста (3 рабочих дня)</span><b>35 000 ₽ за одного специалиста</b></li><li><span class="n">Фотография рабочего дня руководителя отдела (4 рабочих дня)</span><b>50 000 ₽ за одного руководителя</b></li><li><span class="n">Фотография рабочего дня топ-менеджера (5 рабочих дней)</span><b>75 000 ₽ за одного топ-менеджера</b></li><li><span class="n">Фотография рабочего дня команды специалистов</span><b>135 000 ₽ за группу до 5 специалистов</b></li><li><span class="n">Фотография рабочего дня отдела или сквозного бизнес-процесса</span><b class="multi"><span>120 000 ₽ — до 30 работников</span><span>180 000 ₽ — 31–50</span><span>250 000 ₽ — 51–100</span></b></li></ul></div></details></div>
+    <div id="oneoff"></div>
   </div>
 </section>
 
@@ -966,7 +965,7 @@
       <p>Восстановление учёта, отчёты сверх тарифа, 1С, консультации, ликвидация. Добавляются к любому тарифу.</p>
       <a class="link" href="#consult">Задать вопрос <svg><use href="#arrow"/></svg></a>
     </div>
-    <div><details open><summary><span>Экспресс-проверка и восстановление учета <em>4</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Экспресс-проверка базы 1С и сданной отчетности за прошлые периоды (без восстановления учёта)</span><b>8% от стоимости тарифа из Приложения №1 (по системе налогообложения и объёмам) за проверяемый период</b></li><li><span class="n">Комплексная экспресс-проверка: база 1С, сданная отчетность, ведение БУ, НУ и кадрового учета, включая первичные документы</span><b>25% от стоимости тарифа из Приложения №1 за проверяемый период</b></li><li><span class="n">Восстановление бухгалтерского и налогового учета для ЮЛ и ИП</span><b>по тарифу из Приложения №1, соответствующему системе налогообложения и объёмам, × количество восстанавливаемых месяцев</b></li><li><span class="n">Плата за срочность при восстановлении учета</span><b>2 800 ₽/час дополнительно к плате за восстановление</b></li></ul></div></details><details><summary><span>Подготовка отчетности <em>11</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Декларация по УСН Доходы для ИП и восстановление книги учета доходов (УСН Доходы и/или ПСН) через загрузочный файл</span><b>5 800 ₽ за 1 декларацию + 150 ₽ за строку банковской выписки или кассовой книги</b></li><li><span class="n">Подготовка бухгалтерской и/или налоговой отчетности для ЮЛ и ИП (разовая)</span><b>равна месячной стоимости действующего тарифа на момент расторжения/прекращения договора</b></li><li><span class="n">Статистические отчеты в Росстат с цифровыми значениями (если не входят в тариф)</span><b>2 800 ₽ за одну форму</b></li><li><span class="n">Нулевые статистические отчеты в Росстат (если не входят в тариф)</span><b>1 500 ₽ за одну форму</b></li><li><span class="n">Уточненная отчетность (нарушение сроков предоставления документов / по запросу)</span><b>2 800 ₽ за один отчет</b></li><li><span class="n">Отчетность в ИФНС и внебюджетные фонды по обособленным подразделениям</span><b class="multi"><span>+2 800 ₽/мес. за 1 ОП — «Оптимум», «Практик»</span><span>+3 900 ₽/мес. — «Практик+», «Лучший+»</span><span>+5 000 ₽/мес. — «Престиж+»</span></b></li><li><span class="n">Налоговые отчеты филиала или представительства</span><b>+13 000 ₽/мес. за 1 филиал или представительство</b></li><li><span class="n">Дополнительные отчеты о хозяйственной деятельности (любые отчеты по запросу)</span><b>2 800 ₽/час по оценке трудозатрат</b></li><li><span class="n">Отчеты (декларации) за последний налоговый период перед сменой режима</span><b>2 800 ₽/час по оценке трудозатрат</b></li><li><span class="n">Повторное закрытие периода и подготовка отчетности по запросу</span><b>2 800 ₽/отчет</b></li><li><span class="n">Квартальная или годовая отчетность на условиях срочности</span><b>2 800 ₽/отчет</b></li></ul></div></details><details><summary><span>Дополнения к тарифам <em>14</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Пакет документов (5 штук) к текущему тарифу</span><b>800 ₽, в т.ч. НДС</b></li><li><span class="n">Подготовка документов (счет, ТОРГ-12, УПД, счет-фактура, акт) сверх лимита тарифа</span><b>200 ₽/документ, в т.ч. НДС</b></li><li><span class="n">Пакет «НДС для УСН» (счета-фактуры, расчет НДС, книги покупок/продаж, декларация) — только для тарифов УСН (Доходы), АУСН, ПСН</span><b>1 000 ₽ в мес.</b></li><li><span class="n">Отражение операций по договорам ВЭД</span><b>+1 100 ₽ за операцию (1 ГТД за товар / 1 инвойс за услуги)</b></li><li><span class="n">Раздельный учет при совмещении УСН «Доходы» + ПСН, УСН «Доходы минус расходы» + ПСН или ОСНО + ПСН</span><b>8 000 ₽ в мес.</b></li><li><span class="n">Раздельный учет облагаемых и необлагаемых НДС операций</span><b>2 800 ₽ в мес.</b></li><li><span class="n">Раздельный учёт целевых средств и иные случаи раздельного учёта</span><b>доплата 30% от стоимости тарифа из Приложения №1 (в мес.)</b></li><li><span class="n">Ручное отражение кассовой/банковской операции (без загрузочного файла)</span><b>150 ₽ за одну строку</b></li><li><span class="n">Дополнительный расчетный счет (выписка по 1 р/с)</span><b>1 500 ₽ в мес.</b></li><li><span class="n">Дополнительная ККТ (кассовые отчеты по 1 ККТ)</span><b>2 800 ₽ в мес.</b></li><li><span class="n">Учет по дополнительному магазину, в т.ч. на маркетплейсе (Ozon, Wildberries, Яндекс Маркет, Мегамаркет)</span><b>400 ₽ в мес. за один дополнительный магазин</b></li><li><span class="n">Расчёт дивидендов, отражение начисления и выплаты, отчетность — учредители физлица</span><b>2 500 ₽/услуга</b></li><li><span class="n">Расчёт дивидендов, отражение начисления и выплаты, отчетность — учредители юрлица</span><b>4 500 ₽/услуга</b></li><li><span class="n">Учет эквайринговых операций по оплатам с НДС</span><b>1 200 ₽ в мес.</b></li></ul></div></details><details><summary><span>Сотрудники <em>7</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Подготовка документов и сопровождение постановки организации на воинский учёт (без бронирования, разово, без абонентского тарифа)</span><b>8 000 ₽/услуга</b></li><li><span class="n">Выезд специалиста в военкомат г. Москвы для подачи документов по доверенности (доверенность включена)</span><b>2 700 ₽/услуга</b></li><li><span class="n">Подготовка информации по запросу военкомата и разъяснения по воинскому учету</span><b>2 800 ₽/час по оценке трудозатрат</b></li><li><span class="n">Заполнение типового трудового договора в 1С по данным Заказчика</span><b>250 ₽ за один договор</b></li><li><span class="n">Отчетность по работникам в ИФНС и СФР не по месту жительства ИП / регистрации ООО (если у Заказчика только тариф «Сотрудники»)</span><b>2 800 ₽ за один отчет</b></li><li><span class="n">Отчетность по работникам за периоды после увольнения до конца отчетного года</span><b>900 ₽ в месяц</b></li><li><span class="n">Пересчет заработной платы по запросу (отмена отпуска, командировки, увольнения, больничный за оплаченный период и т.п.)</span><b>1 200 ₽ за одного сотрудника</b></li></ul></div></details><details><summary><span>Оформление документов по запросу заказчика <em>6</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Индивидуальная учетная политика для ООО на УСН</span><b>2 500 ₽/час по оценке трудозатрат</b></li><li><span class="n">Индивидуальная учетная политика для ООО на ОСНО</span><b>2 800 ₽/час по оценке трудозатрат</b></li><li><span class="n">Заявления и уведомления в регулирующие органы (переход на УСН/АУСН, отказ от УСН, смена объекта, ЕСХН, изменения в ЕГРИП, торговый сбор ТС-1, уменьшение патента, заявление на патент, возврат/зачет переплаты, уменьшение НДФЛ и др.)</span><b>1 600 ₽/документ</b></li><li><span class="n">Ответы на требования ИФНС и фондов за периоды вне обслуживания</span><b>2 800 ₽/час по оценке трудозатрат</b></li><li><span class="n">Документы и пояснения по встречным проверкам</span><b>2 800 ₽/час по оценке трудозатрат</b></li><li><span class="n">Подготовка документов для возмещения НДС</span><b class="multi"><span>2 800 ₽/пакет — «Старт», «Старт+», «Оптимум», «Практик», «Практик+»</span><span>3 900 ₽/пакет — «Лучший», «Лучший+»</span><span>5 000 ₽/пакет — «Престиж»</span></b></li></ul></div></details><details><summary><span>Выгрузка баз, настройка интеграций и доступов <em>7</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Выгрузка информационной базы 1С в формате КОРП</span><b>5 000 ₽/1 база</b></li><li><span class="n">Перевод базы 1С из КОРП в Базовый или ПРОФ</span><b>5 000 ₽/1 база</b></li><li><span class="n">Удаленный доступ к учетной базе 1С (на просмотр)</span><b>2 500 ₽/мес. + настройка по ставке 4 500 ₽/час</b></li><li><span class="n">Импорт данных из клиентской базы 1С в базу Исполнителя</span><b>5 000 ₽/1 база</b></li><li><span class="n">Перенос данных по зарплате из 1С:Бухгалтерия в 1С:ЗУП Заказчика (с экспресс-анализом, с начала года)</span><b>5 000 ₽/квартал (до 10 сотрудников) + 250 ₽ за сотрудника начиная с 11-го</b></li><li><span class="n">Настройка интеграции с прочими системами Заказчика</span><b>4 500 ₽/час по оценке трудозатрат</b></li><li><span class="n">Работа в сервисе отправки отчетности Заказчика (загрузка отчетов из 1С)</span><b>400 ₽ в месяц</b></li></ul></div></details><details><summary><span>Консультации (если не входят в тариф или превышены часы) <em>10</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Стандартная консультация эксперта по бухгалтерскому, налоговому и кадровому учету — до 0,5 часа</span><b>1 550 ₽</b></li><li><span class="n">Стандартная консультация — до 1 часа</span><b>3 000 ₽</b></li><li><span class="n">Стандартная консультация — до 2 часов</span><b>4 500 ₽</b></li><li><span class="n">Стандартная консультация — до 3 часов</span><b>7 500 ₽</b></li><li><span class="n">Консультация повышенной сложности — до 1 часа</span><b>7 000 ₽</b></li><li><span class="n">Консультация повышенной сложности — до 2 часов</span><b>12 000 ₽</b></li><li><span class="n">Консультация повышенной сложности — до 3 часов</span><b>18 000 ₽</b></li><li><span class="n">Консультация юриста и налогового юриста</span><b>8 000 ₽/час по оценке трудозатрат</b></li><li><span class="n">Расчёт налоговой нагрузки (налоговое планирование)</span><b>14 000 ₽</b></li><li><span class="n">Подготовка уведомлений в Роскомнадзор</span><b>8 000 ₽</b></li></ul></div></details><details><summary><span>Ликвидация ИП/ООО <em>7</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Заявление для ликвидации ИП</span><b>1 500 ₽</b></li><li><span class="n">Декларация при ликвидации ИП</span><b>3 500 ₽</b></li><li><span class="n">Отчетные формы с признаком «ликвидационный»</span><b>3 500 ₽ за одну форму</b></li><li><span class="n">Заявление для упрощенной ликвидации ООО (проверка оснований, заявление; подача и сбор документов не входят)</span><b>35 000 ₽</b></li><li><span class="n">Уведомление об отказе от НДС</span><b>7 000 ₽</b></li><li><span class="n">Правовое сопровождение ликвидации ООО в обычном порядке (решения/протоколы, заявления, Федресурс, Вестник; без промежуточного баланса и расходов третьих лиц)</span><b>57 000 ₽</b></li><li><span class="n">Бухгалтерское сопровождение ликвидации ООО в обычном порядке (персонифицированные сведения, ЕФС-1, РСВ, 6-НДФЛ, НДС и прибыль/УСН, промежуточный и ликвидационный балансы, статистика, загрузка базы 1С)</span><b>54 000 ₽</b></li></ul></div></details><details><summary><span>Контур <em>2</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Право использования «КОНТУР Диадок» (Сервис КОНТУР), 12 месяцев</span><b>3 500 ₽ в год, НДС не облагается</b></li><li><span class="n">Подписание Исполнителем отчетов Заказчика УКЭП представителя Исполнителя (УЦ Контура)</span><b>5 000 ₽ в год</b></li></ul></div></details><details><summary><span>Пакетные предложения по сдаче отчетности <em>6</em></span><i aria-hidden="true"></i></summary><div class="ans"><ul class="pl"><li><span class="n">Пакет «Учёт+» (оплата за год)</span><b>18 500 ₽, в т.ч. 3 000 ₽ — Сервис КОНТУР, 15 500 ₽ — бухгалтерские услуги</b></li><li><span class="n">Пакет «Учёт+» (ежемесячная оплата)</span><b class="multi"><span>1-й месяц — 3 500 ₽ (Контур)</span><span>со 2-го по 12-й месяц — 1 700 ₽</span></b></li><li><span class="n">Пакет «Профи» (оплата за год)</span><b>42 000 ₽, в т.ч. 3 000 ₽ — Сервис Контур, 39 000 ₽ — бухгалтерские услуги</b></li><li><span class="n">Пакет «Прайм» (ежемесячная оплата)</span><b class="multi"><span>1-й месяц — 3 000 ₽ (Контур)</span><span>со 2-го по 12-й месяц — 5 000 ₽</span></b></li><li><span class="n">Пакет «Учёт» (оплата за год)</span><b>10 000 ₽</b></li><li><span class="n">Пакет «Учёт» (ежемесячная оплата)</span><b>1 290 ₽ в мес.</b></li></ul></div></details></div>
+    <div id="extras"></div>
   </div>
 </section>
 
@@ -976,8 +975,8 @@
     <div class="free">
       <div><div class="zero">0&nbsp;₽</div><h2 style="margin-top:14px">Поможем открыть ИП или ООО</h2></div>
       <div>
-        <ul><li>Содействие в регистрации ИП (УСН, ПСН, ОСНО)<b>бесплатно</b></li><li>Содействие в регистрации ООО (один учредитель)<b>бесплатно</b></li><li>Содействие в открытии расчётного счёта<b>бесплатно</b></li><li>Содействие в подключении онлайн-бухгалтерии<b>бесплатно</b></li></ul>
-        <p>Регистрацию, электронную подпись, счёт и онлайн-бухгалтерию предоставляет партнёр — СКБ Контур. Мы консультируем и помогаем оформить заявку. При условиях партнёра можно не платить госпошлину и за выпуск подписи.</p>
+        <ul id="regList"></ul>
+        <p id="regText"></p>
       </div>
     </div>
   </div>
@@ -988,10 +987,11 @@
   <div class="wrap">
     <div class="head"><h2>Условия</h2></div>
     <div class="cond">
-      <div><h3>Для кого эти цены</h3><p>Стоимость действительна для ИП и ЮЛ, не подлежащих обязательному аудиту и/или являющихся субъектами микро- и малого предпринимательства (реестр МСП).</p><p style="margin-top:10px">Ограничение не распространяется на тарифы «Эксклюзивный», «Команда: Кадровый учёт», «Команда: Кадровый учёт+Зарплата».</p></div>
-      <div><h3>Считаем индивидуально</h3><ul><li>Государственные и муниципальные учреждения (казенные, бюджетные, автономные, МУП, АНО, НКО)</li><li>ИП на АУСН, торгующие на маркетплейсах</li><li>ИП на ОСНО при сделках с нерезидентами</li><li>Товарищества</li><li>Иностранные компании</li><li>Сельское хозяйство, лесозаготовка, ювелирная деятельность и торговля ювелиркой, рыболовство, майнинг и операции с цифровой валютой</li><li>Гособоронзаказ, подакцизные товары, аптеки, электроэнергетика</li></ul></div>
+      <div><h3>Для кого эти цены</h3><p id="condA"></p><p style="margin-top:10px" id="condB"></p></div>
+      <div><h3>Считаем индивидуально</h3><ul id="condC"></ul></div>
     </div>
     <div class="pdfs">
+      <button class="btn btn-blue" type="button" data-pdf><svg><use href="#i-down"/></svg>Скачать прайс-лист, PDF</button>
       <a class="btn btn-tint" href="https://operatsionka-ok.ru/documents/prilozhenie-1-tarify.pdf" target="_blank" rel="noopener">Приложение № 1. Тарифы, PDF</a>
       <a class="btn btn-tint" href="https://operatsionka-ok.ru/documents/prilozhenie-3-dop-uslugi.pdf" target="_blank" rel="noopener">Приложение № 3. Доп. услуги, PDF</a>
     </div>
@@ -1079,6 +1079,8 @@
     <div class="foot-bottom"><span>© <span id="yr">2026</span> ООО «ОПЕРАЦИОНКА-ОК». Все права защищены.</span><span>Сайт не является публичной офертой</span></div>
   </div>
 </footer>
+<script src="js/prices.js"></script>
+<script src="js/uslugi.js"></script>
 <script>
 {
   const $ = (s, r = document) => r.querySelector(s);
