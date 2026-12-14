@@ -12,7 +12,7 @@
     const stat = g.tariffs.some(t => t.stat);
     const head = `<tr><th>Тариф</th><th>Документов в учёте</th><th>Подготовка счетов и актов</th><th>Счета и кассы</th>${stat ? '<th>Статистика</th>' : ''}<th>Консультации</th><th class="pr">ИП</th><th class="pr">ООО</th></tr>`;
     const body = g.tariffs.map(t => `<tr><th>${esc(t.name)}</th><td>до ${t.docs}</td><td>до ${t.prep}</td><td>${t.accounts} р/с, ${t.kkt} ККТ</td>${stat ? `<td>${mark(t.stat)}</td>` : ''}<td>${t.hours ? t.hours + ' ч в месяц' : '—'}</td><td class="pr">${rub(t.ip)}</td><td class="pr">${rub(t.ul)}</td></tr>`).join('');
-    return `<h3 class="sub">${esc(g.title)}</h3><p class="subl">${esc(g.who)}.${g.extra ? ' ' + esc(g.extra) : ''}</p><div class="scroll"><table class="pt"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    return `<div class="tbox"><div class="tbox-h"><h3 class="sub">${esc(g.title)}</h3><p class="subl">${esc(g.who)}.${g.extra ? ' ' + esc(g.extra) : ''}</p></div><div class="scroll"><table class="pt"><thead>${head}</thead><tbody>${body}</tbody></table></div></div>`;
   }
 
   const price = p => {
@@ -27,8 +27,8 @@
     set('#pDate', dateRu(P.updated).replace(/ г\.$/, ''));
     set('#accGroups', A.groups.map(accTable).join(''));
     set('#accSpecial', `
-      <div class="tc"><h3>${esc(A.hello.name)}</h3><p class="for">Нет деятельности</p><div class="price"><div><span>ИП</span><b>${rub(A.hello.ip)}</b></div><div><span>ООО</span><b>${rub(A.hello.ul)}</b></div></div><p class="d">${esc(A.hello.text)}</p></div>
-      <div class="tc"><h3>${esc(A.exclusive.name)}</h3><p class="for">Филиалы, большие объёмы, особые условия</p><div class="price"><div><span>Стоимость</span><b>индивидуально</b></div></div><p class="d">${esc(A.exclusive.text)}</p></div>`);
+      <div class="tc tc-g"><h3>${esc(A.hello.name)}</h3><p class="for">Нет деятельности</p><div class="price"><div><span>ИП</span><b>${rub(A.hello.ip)}</b></div><div><span>ООО</span><b>${rub(A.hello.ul)}</b></div></div><p class="d">${esc(A.hello.text)}</p></div>
+      <div class="tc tc-n"><h3>${esc(A.exclusive.name)}</h3><p class="for">Филиалы, большие объёмы, особые условия</p><div class="price"><div><span>Стоимость</span><b>индивидуально</b></div></div><p class="d">${esc(A.exclusive.text)}</p></div>`);
     const X = P.addons;
     set('#accNotes', [...A.notes.slice(1),
       `Сверх тарифа: пакет из ${X.docPackSize} документов — ${rub(X.docPack)}, расчётный счёт — ${rub(X.account)}, онлайн-касса — ${rub(X.kkt)}, магазин — ${rub(X.shop)}, «НДС для УСН» — ${rub(X.vatUsn)} в месяц.`
