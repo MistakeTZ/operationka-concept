@@ -6,10 +6,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Услуги и цены · ОперационкаОК</title>
 <meta name="claude:search" content="Страница услуг и цен ОперационкаОК: тарифы бухгалтерии по подписке, кадры и зарплата, воинский учёт, HR-департамент, разовые HR-услуги и дополнительные услуги из Приложений № 1 и № 3 к договору. Services and pricing page.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/onest-cyrillic.woff2" crossorigin>
+<meta name="description" content="Цены ОперационкаОК: бухгалтерия по подписке, кадры и зарплата, воинский учёт, HR-департамент, разовые и дополнительные услуги. Прайс-лист в PDF.">
 <style>
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/lora-i-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/lora-i-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/lora-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/lora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/lora-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/lora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/onest-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/onest-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/onest-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/onest-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
   /* v4: услуги лентой уведомлений, лёгкие сегменты; v3: цветные блоки с фрагментами интерфейса вместо иконок, по референсу Кирилла; v2: короткие блоки, карточки с иконками и чипы вместо абзацев — по отзыву «сложно воспринимать»
      VOICE  спокойный консалтинг: воздух, полупрозрачность, без агрессии (вариант Бб, выбран клиентом)
      IDEA   рабочий стол кадровика и бухгалтера, где всё сдано вовремя: ведомости, сроки, отметки
@@ -18,7 +131,7 @@
      TYPE   Lora 500 в заголовках, Onest в тексте, Caveat для рукописных пометок
      LAYOUT ноутбук: оффер слева, фото справа; ниже секции во всю ширину до 1240px. Телефон: всё в одну колонку */
   :root{color-scheme:light;
-    --blue:#0078E4; --blue-dk:#0067C4; --green:#00CC72; --green-dk:#00A35B; --ink:#06214A; --navy:#061A40; --text:#2D3F5E; --muted:#5A6B86; --bg:#F4F8FE; --tint:#EAF2FD;
+    --blue:#006CD0; --blue-dk:#005BB0; --blue-brand:#0078E4; --green:#00CC72; --green-dk:#00A35B; --ink:#06214A; --navy:#061A40; --text:#2D3F5E; --muted:#5A6B86; --bg:#F4F8FE; --tint:#EAF2FD;
     --line:rgba(6,33,74,.12); --glass:rgba(255,255,255,.62); --edge:rgba(255,255,255,.92); --red:#D9442F;
     --serif:"Lora", Georgia, serif; --sans:"Onest", system-ui, sans-serif; --hand:"Caveat", cursive;
   }
@@ -83,7 +196,7 @@
   .hero{position:relative;overflow:hidden;padding:15px 15px 0;min-height:calc(100vh - 84px);display:flex;flex-direction:column;
     background:radial-gradient(620px 460px at 76% 42%, rgba(0,120,228,.26), transparent 70%),radial-gradient(520px 380px at 97% 96%, rgba(0,204,114,.22), transparent 70%),radial-gradient(520px 420px at 52% 100%, rgba(0,120,228,.10), transparent 70%),radial-gradient(700px 520px at -6% -12%, rgba(0,120,228,.12), transparent 70%),linear-gradient(180deg,#F9FBFF 0%,#EAF2FD 100%)}
   .waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .grain{position:absolute;inset:0;pointer-events:none;opacity:.32;background:url("img/grain.png") 0 0/160px 160px}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.32;background:url("img/grain.png") 0 0/112px 112px}
   .main{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:center;width:100%;max-width:1320px;margin:0 auto;padding:36px 24px 56px}
   .proof{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text);flex-wrap:wrap}
   .boxes{display:flex;gap:2px}
@@ -263,8 +376,8 @@
   .date li span{display:block;margin-top:1px;font-size:13.5px;color:var(--muted)}
   .date.next{background:var(--blue);color:#fff}
   .date.next .d{color:#fff}
-  .date.next .m,.date.next li span{color:rgba(255,255,255,.78)}
-  .date.next .in{background:rgba(255,255,255,.18);color:#fff}
+  .date.next .m,.date.next li span{color:rgba(255,255,255,.92)}
+  .date.next .in{background:rgba(6,26,64,.32);color:#fff}
   .date.soon .in{background:#FFE9D6;color:#B4470F}
   .regf{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
   .regf button{height:38px;padding:0 16px;border-radius:40px;border:1.5px solid var(--line);font-weight:600;font-size:14.5px;color:var(--text)}
@@ -285,7 +398,7 @@
   .mx td{width:18%}
   .mx .us{background:var(--tint)}
   .mx thead .us{border-radius:18px 18px 0 0}
-  .mx thead .us img{height:20px;width:auto;display:inline-block}
+  .mx thead .us img{height:20px;width:auto;max-width:none;display:inline-block}
   .mx tbody tr:last-child .us{border-radius:0 0 18px 18px;border-bottom:0}
   .mk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%}
   .mk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
@@ -375,6 +488,7 @@
   .cnt button{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px;line-height:1;color:var(--ink)}
   .cnt button:hover{border-color:var(--blue);color:var(--blue)}
   .cnt output{min-width:16px;text-align:center;font:600 17px var(--sans)}
+  .chk span a{text-decoration:underline;text-underline-offset:2px}
   .chk.dark{color:var(--text);font-size:14.5px;margin-top:12px}
   .mbar{display:none}
 
@@ -391,8 +505,8 @@
   .btn-ghost:hover{background:rgba(255,255,255,.1)}
   .btn-ghost:disabled{opacity:.7;cursor:progress}
   .inc{margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:24px}
-  .inc h4{font-size:15px;font-weight:600;color:#fff}
-  .inc h4 span{font-weight:400;color:rgba(255,255,255,.6)}
+  .inc h3{font:600 15px/1.3 var(--sans);color:#fff}
+  .inc h3 span{font-weight:400;color:rgba(255,255,255,.6)}
   .inc ul{list-style:none;margin-top:10px;display:grid;gap:7px}
   .inc li{position:relative;padding-left:24px;font-size:15px;line-height:1.35;color:rgba(255,255,255,.85)}
   .inc li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M3.5 10.5l4 4 9-9.5' fill='none' stroke='%2300CC72' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat}
@@ -400,6 +514,8 @@
   .inc-note{margin-top:26px;font-size:14px;color:rgba(255,255,255,.6)}
   .inc-note a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
+  /* секции ниже первого экрана браузер раскладывает, только когда до них доходит прокрутка */
+  main > .band:not(#tariffs),main > .cab,.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
   /* кейсы */
   .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .case{background:var(--bg);border-radius:24px;padding:28px;display:flex;flex-direction:column}
@@ -870,7 +986,7 @@
 </svg>
 <div class="mnav" id="mnav" role="dialog" aria-label="Меню">
   <div class="top">
-    <a class="logo" href="./#top"><img src="img/logo.png" alt="ОперационкаОК"></a>
+    <a class="logo" href="./#top"><img src="img/logo.webp" width="461" height="84" alt="ОперационкаОК"></a>
     <button class="burger" style="display:grid" aria-label="Закрыть меню" id="mclose"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
   </div>
   <nav>
@@ -887,7 +1003,7 @@
 <div class="top" id="top">
   <div class="grain"></div>
   <header class="nav glass" id="hnav">
-    <a class="logo" href="./#top"><img src="img/logo.png" alt="ОперационкаОК"></a>
+    <a class="logo" href="./#top"><img src="img/logo.webp" width="461" height="84" alt="ОперационкаОК"></a>
     <nav class="menu">
       <a href="uslugi.html" aria-current="page">Услуги и цены</a><a href="./#segments">Для кого</a><a href="./#tariffs">Калькулятор</a><a href="./#cases">Кейсы</a><a href="./#team">Команда</a><a href="./#digest">Дайджест</a>
     </nav>
@@ -909,6 +1025,7 @@
   </div>
 </div>
 
+<main id="main">
 <!-- Бухгалтерия -->
 <section class="band" id="buh">
   <div class="wrap">
@@ -1056,11 +1173,13 @@
   </form>
 </dialog>
 
+
+</main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="logo" href="./#top"><img src="img/logo.png" alt="ОперационкаОК"></a>
+        <a class="logo" href="./#top"><img src="img/logo.webp" width="461" height="84" alt="ОперационкаОК"></a>
         <p class="tagline">Кадры и бухгалтерия по подписке</p>
         <div class="soc" aria-label="Мы в мессенджерах и соцсетях">
           <a href="#" aria-label="Telegram"><svg><use href="#s-tg"/></svg></a>
