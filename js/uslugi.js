@@ -11,7 +11,8 @@
   function accTable(g) {
     const stat = g.tariffs.some(t => t.stat);
     const head = `<tr><th>Тариф</th><th>Документов в учёте</th><th>Подготовка счетов и актов</th><th>Счета и кассы</th>${stat ? '<th>Статистика</th>' : ''}<th>Консультации</th><th class="pr">ИП</th><th class="pr">ООО</th></tr>`;
-    const body = g.tariffs.map(t => `<tr><th>${esc(t.name)}</th><td>до ${t.docs}</td><td>до ${t.prep}</td><td>${t.accounts} р/с, ${t.kkt} ККТ</td>${stat ? `<td>${mark(t.stat)}</td>` : ''}<td>${t.hours ? t.hours + ' ч в месяц' : '—'}</td><td class="pr">${rub(t.ip)}</td><td class="pr">${rub(t.ul)}</td></tr>`).join('');
+    // data-l: подпись значения в списке, в который таблица превращается на телефоне
+    const body = g.tariffs.map(t => `<tr><th>${esc(t.name)}</th><td data-l="Документов в учёте">до ${t.docs}</td><td data-l="Подготовка счетов и актов">до ${t.prep}</td><td data-l="Счета и кассы">${t.accounts} р/с, ${t.kkt} ККТ</td>${stat ? `<td data-l="Статистика">${mark(t.stat)}</td>` : ''}<td data-l="Консультации">${t.hours ? t.hours + ' ч в месяц' : '—'}</td><td class="pr" data-l="ИП">${rub(t.ip)}</td><td class="pr" data-l="ООО">${rub(t.ul)}</td></tr>`).join('');
     return `<div class="tbox"><div class="tbox-h"><h3 class="sub">${esc(g.title)}</h3><p class="subl">${esc(g.who)}.${g.extra ? ' ' + esc(g.extra) : ''}</p></div><div class="scroll"><table class="pt"><thead>${head}</thead><tbody>${body}</tbody></table></div></div>`;
   }
 
@@ -40,7 +41,7 @@
     set('#teamInc', `<div><h3>Кадровый учёт</h3>${ul(inc.hr)}</div>
       <div><h3>Кадры и зарплата</h3><p class="base">Всё из «Кадрового учёта», плюс:</p>${ul(inc.hrpay.filter(x => !/^Всё из/.test(x)))}</div>`);
     set('#milNote', esc(P.military.note));
-    set('#milRows', P.military.rows.map(r => `<tr><th>${esc(r.label)}</th><td class="pr">${rub(r.alone)}</td><td class="pr">${rub(r.withHr)}</td><td class="pr">${rub(r.withHrPay)}</td></tr>`).join(''));
+    set('#milRows', P.military.rows.map(r => `<tr><th>${esc(r.label)}${/человек/.test(r.label) ? '' : '<span class="pers">&nbsp;человек</span>'}</th><td class="pr" data-l="Отдельно">${rub(r.alone)}</td><td class="pr" data-l="С кадровым учётом">${rub(r.withHr)}</td><td class="pr" data-l="С кадрами и зарплатой">${rub(r.withHrPay)}</td></tr>`).join(''));
 
     set('#hrdCards', P.hrd.map(t => `<article class="hc"><h3>${esc(t.name)}</h3><p class="hc-for">${esc(t.for)}</p>
       <ul class="hc-t">${t.tiers.map(x => `<li><span>${esc(x.label)}</span><b>${rub(x.price)}</b></li>`).join('')}</ul>
