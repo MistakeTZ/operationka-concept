@@ -1048,9 +1048,6 @@
   .pc{display:flex;flex-direction:column;padding:22px 22px 22px;border-radius:24px;background:#fff;box-shadow:0 14px 36px rgba(6,33,74,.06)}
   .pc-logo{display:flex;align-items:center;height:84px;padding:0 16px;margin:-6px -6px 18px;border-radius:16px;background:var(--bg)}
   .pc-logo img{display:block;max-width:100%;max-height:52px;width:auto;height:auto;mix-blend-mode:multiply}
-  .pc-cat{align-self:flex-start;padding:4px 10px;border-radius:20px;font-size:12.5px;font-weight:600;background:var(--tint);color:var(--blue)}
-  .pc-cat.g{background:#DDF6EA;color:#047A47}
-  .pc h3{margin-top:12px;font:500 24px/1.15 var(--serif)}
   .pc p{margin-top:8px;margin-bottom:18px;font-size:15px;line-height:1.45;color:var(--text)}
   .pc .link{margin-top:auto;font-size:15px}
   .deal{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center;margin-top:16px;padding:clamp(26px,4vw,44px);border-radius:28px;background:linear-gradient(120deg,var(--blue),#0A4E9E);color:#fff}
@@ -1091,6 +1088,9 @@
     .two{grid-template-columns:minmax(0,1fr)}
     .deal .btn{width:100%}
   }
+  .final-s .btn{margin-top:30px}
+  .final-s .contacts{margin-top:0}
+  @media (max-width:640px){ .final-s .btn{width:100%;padding-inline:16px} }
 </style>
 </head>
 <body>
@@ -1123,7 +1123,7 @@
     <a href="uslugi.html">Услуги и цены</a><a href="./#segments">Для кого</a><a href="./#tariffs">Калькулятор</a><a href="./#cases">Кейсы</a><a href="./#reviews">Отзывы</a><a href="partners.html">Партнёры</a><a href="blog.html">Блог</a><a href="chek-list.html">Чек-лист по ТК РФ</a><a href="./#digest">Дайджест</a>
   </nav>
   <div class="bottom">
-    <a class="btn btn-blue" href="#consult">Бесплатная консультация</a>
+    <a class="btn btn-blue" href="./#consult">Бесплатная консультация</a>
     <a class="btn btn-tint" href="#audit" data-audit>Получить аудит</a>
     <a class="btn btn-tint" href="tel:+74999191204">+7 (499) 919-12-04</a>
   </div>
@@ -1139,7 +1139,7 @@
     </nav>
     <div class="nav-right">
       <a class="phone" href="tel:+74999191204">+7 (499) 919-12-04</a>
-      <a class="pill pill-line" href="#consult">Консультация</a>
+      <a class="pill pill-line" href="./#consult">Консультация</a>
       <a class="pill pill-blue" href="#audit" data-audit>Получить аудит</a>
       <button class="burger" aria-label="Открыть меню"><svg width="22" height="22"><use href="#burger"/></svg></button>
     </div>
@@ -1157,58 +1157,42 @@
   <div class="wrap">
     <div class="pgrid">
       <article class="pc">
-        <div class="pc-logo"><img src="img/partners/kontur-c.webp" alt="Контур" loading="lazy" decoding="async"></div>
-        <span class="pc-cat b">Учёт и отчётность</span>
-        <h3>Контур</h3>
+        <h3 class="pc-logo"><img src="img/partners/kontur-c.webp" alt="Контур" loading="lazy" decoding="async"></h3>
         <p>Экосистема для бизнеса: больше 70 сервисов для учёта, отчётности и документооборота. Ими пользуются 2,5 млн клиентов.</p>
         <a class="link" href="https://kontur.ru/?p=z09635" target="_blank" rel="noopener">Сайт партнёра <svg><use href="#arrow"/></svg></a>
       </article>
       <article class="pc">
-        <div class="pc-logo"><img src="img/partners/tbank-c.webp" alt="Т-Банк" loading="lazy" decoding="async"></div>
-        <span class="pc-cat b">Финансы</span>
-        <h3>Т-Банк</h3>
+        <h3 class="pc-logo"><img src="img/partners/tbank-c.webp" alt="Т-Банк" loading="lazy" decoding="async"></h3>
         <p>Расчётный счёт, зарплатный проект, эквайринг и кредиты для бизнеса.</p>
         <a class="link" href="https://www.tbank.ru/business/partnership/all-products?utm_medium=ptr.act&utm_campaign=sme.partners&utm_source=partner_rko_a_sme&agentId=6-100W11I36&agentSsoId=c077e258-07a9-4be3-afe4-19ad123042d9&partnerId=8-100Z95TY6" target="_blank" rel="noopener">Сайт партнёра <svg><use href="#arrow"/></svg></a>
       </article>
       <article class="pc">
-        <div class="pc-logo"><img src="img/partners/teamfeel-c.webp" alt="Team Feel" loading="lazy" decoding="async"></div>
-        <span class="pc-cat g">HR-технологии</span>
-        <h3>Team Feel</h3>
+        <h3 class="pc-logo"><img src="img/partners/teamfeel-c.webp" alt="Team Feel" loading="lazy" decoding="async"></h3>
         <p>Сервис взаимной оценки: оценки коллег превращаются в прозрачное распределение премий и основу для управленческих решений.</p>
         <a class="link" href="https://hi.team-feel.ru/?ref=72b19c37-9877-4008-9d2c-1cfdb55dd64b" target="_blank" rel="noopener">Сайт партнёра <svg><use href="#arrow"/></svg></a>
       </article>
       <article class="pc">
-        <div class="pc-logo"><img src="img/partners/koderline-c.webp" alt="Кодерлайн" loading="lazy" decoding="async"></div>
-        <span class="pc-cat b">Разработка на 1С</span>
-        <h3>Кодерлайн</h3>
+        <h3 class="pc-logo"><img src="img/partners/koderline-c.webp" alt="Кодерлайн" loading="lazy" decoding="async"></h3>
         <p>Цифровизация на платформе 1С:Предприятие. Больше 1000 проектов в разных отраслях.</p>
         <a class="link" href="https://105.ooo/" target="_blank" rel="noopener">Сайт партнёра <svg><use href="#arrow"/></svg></a>
       </article>
       <article class="pc">
-        <div class="pc-logo"><img src="img/partners/enigma-c.webp" alt="Enigma" loading="lazy" decoding="async"></div>
-        <span class="pc-cat b">Консалтинг</span>
-        <h3>Enigma</h3>
+        <h3 class="pc-logo"><img src="img/partners/enigma-c.webp" alt="Enigma" loading="lazy" decoding="async"></h3>
         <p>Стратегический консалтинг и управление проектами.</p>
         <a class="link" href="https://operatsionka-ok.ru/parhners/enigma_uslugi" target="_blank" rel="noopener">Сайт партнёра <svg><use href="#arrow"/></svg></a>
       </article>
       <article class="pc">
-        <div class="pc-logo"><img src="img/partners/workhere-c.webp" alt="WorkHere" loading="lazy" decoding="async"></div>
-        <span class="pc-cat g">IT-рекрутинг</span>
-        <h3>WorkHere</h3>
+        <h3 class="pc-logo"><img src="img/partners/workhere-c.webp" alt="WorkHere" loading="lazy" decoding="async"></h3>
         <p>CRM-система для рекрутеров: вакансии, кандидаты и воронка подбора в одном месте.</p>
         <a class="link" href="https://workhere.ru/human-resources" target="_blank" rel="noopener">Сайт партнёра <svg><use href="#arrow"/></svg></a>
       </article>
       <article class="pc">
-        <div class="pc-logo"><img src="img/partners/ceritas-c.webp" alt="Церитас" loading="lazy" decoding="async"></div>
-        <span class="pc-cat g">Охрана труда</span>
-        <h3>Церитас</h3>
+        <h3 class="pc-logo"><img src="img/partners/ceritas-c.webp" alt="Церитас" loading="lazy" decoding="async"></h3>
         <p>Охрана труда и кадровое делопроизводство. Аккредитованная организация Минтруда России в области охраны труда.</p>
         <a class="link" href="https://ceritas.ru/" target="_blank" rel="noopener">Сайт партнёра <svg><use href="#arrow"/></svg></a>
       </article>
       <article class="pc">
-        <div class="pc-logo"><img src="img/partners/htlab-c.webp" alt="HT Lab" loading="lazy" decoding="async"></div>
-        <span class="pc-cat g">Оценка персонала</span>
-        <h3>HT Lab</h3>
+        <h3 class="pc-logo"><img src="img/partners/htlab-c.webp" alt="HT Lab" loading="lazy" decoding="async"></h3>
         <p>Лаборатория «Гуманитарные технологии»: психологические тесты и инструменты оценки и развития руководителей и сотрудников. 35 лет на рынке.</p>
         <a class="link" href="https://ht-lab.ru/" target="_blank" rel="noopener">Сайт партнёра <svg><use href="#arrow"/></svg></a>
       </article>
@@ -1263,13 +1247,16 @@
   </div>
 </section>
 
-<!-- Заявка на консультацию -->
-<section class="band final" id="consult">
+<!-- Консультация: без формы, чтобы две формы не шли подряд -->
+<section class="band final">
   <div class="grain"></div>
-  <div class="wrap final-grid">
-    <div id="contacts">
+  <div class="wrap final-grid final-s">
+    <div>
       <h2>Начните с бесплатной консультации</h2>
-      <p class="lede">45 минут с экспертом бесплатно. Расскажите, что не работает в кадрах и учёте, — эксперт задаст вопросы и назовёт самые рискованные места. Ни к чему не обязывает.</p>
+      <p class="lede">45 минут с экспертом. Расскажите, что не работает в кадрах и учёте, и узнайте, где самые рискованные места.</p>
+      <a class="btn btn-white" href="./#consult">Записаться на консультацию <svg><use href="#arrow"/></svg></a>
+    </div>
+    <div id="contacts">
       <div class="contacts">
         <div><small>Телефон</small><a href="tel:+74999191204">+7 (499) 919-12-04</a></div>
         <div><small>Почта</small><a href="mailto:hello@operatsionka-ok.ru">hello@operatsionka-ok.ru</a></div>
@@ -1277,16 +1264,6 @@
       </div>
       <p class="aud-hint">Нужна полная проверка учёта с заключением? <a href="#audit" data-audit>Заказать аудит →</a></p>
     </div>
-    <form class="req" method="post" data-form="consult">
-      <h3>Бесплатная консультация</h3>
-      <p>45 минут с экспертом. Перезвоним в течение рабочего дня, чтобы договориться о времени.</p>
-      <label class="fld" for="cName"><span>Имя</span><input id="cName" name="name" required autocomplete="given-name" placeholder="Как к вам обращаться"></label>
-      <label class="fld" for="cPh"><span>Телефон</span><input id="cPh" name="phone" type="tel" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
-      <label class="fld" for="cQ"><span>Что обсудить <em>необязательно</em></span><input id="cQ" name="comment" placeholder="Например: восстановить учёт, перейти на АУСН"></label>
-      <label class="chk" for="cAg"><input type="checkbox" id="cAg" name="agree" required><span>Даю <a href="soglasie.html" target="_blank">согласие</a> на обработку персональных данных по <a href="privacy-policy.html" target="_blank">политике конфиденциальности</a></span></label>
-      <button class="btn btn-blue" type="submit">Записаться на консультацию</button>
-      <div class="done" hidden></div>
-    </form>
   </div>
 </section>
 

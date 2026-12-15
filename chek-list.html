@@ -1045,8 +1045,6 @@
   @media (max-width:640px){ .top{padding:10px 10px 0} }
 
   .ck-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
-  .ck-tag{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 14px 6px 10px;border-radius:30px;background:#fff;font-size:14px;font-weight:600;color:var(--green-dk)}
-  .ck-tag svg{width:18px;height:18px}
   .ck-top h1{font-size:clamp(38px,4.6vw,64px)}
   .ck-cover{justify-self:center;width:min(100%,360px);rotate:3deg}
   .ck-cover img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 34px 70px rgba(6,33,74,.24)}
@@ -1076,6 +1074,9 @@
   .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
   @media (max-width:1060px){ .ck-top,.ck{grid-template-columns:minmax(0,1fr)} .ck form{position:static} .ck-cover{width:240px;justify-self:start} }
   @media (max-width:640px){ .ck-cover{display:none} .ck form{padding:22px} .two{grid-template-columns:minmax(0,1fr)} }
+  .final-s .btn{margin-top:30px}
+  .final-s .contacts{margin-top:0}
+  @media (max-width:640px){ .final-s .btn{width:100%;padding-inline:16px} }
 </style>
 </head>
 <body>
@@ -1108,7 +1109,7 @@
     <a href="uslugi.html">Услуги и цены</a><a href="./#segments">Для кого</a><a href="./#tariffs">Калькулятор</a><a href="./#cases">Кейсы</a><a href="./#reviews">Отзывы</a><a href="partners.html">Партнёры</a><a href="blog.html">Блог</a><a href="chek-list.html">Чек-лист по ТК РФ</a><a href="./#digest">Дайджест</a>
   </nav>
   <div class="bottom">
-    <a class="btn btn-blue" href="#consult">Бесплатная консультация</a>
+    <a class="btn btn-blue" href="./#consult">Бесплатная консультация</a>
     <a class="btn btn-tint" href="#audit" data-audit>Получить аудит</a>
     <a class="btn btn-tint" href="tel:+74999191204">+7 (499) 919-12-04</a>
   </div>
@@ -1124,7 +1125,7 @@
     </nav>
     <div class="nav-right">
       <a class="phone" href="tel:+74999191204">+7 (499) 919-12-04</a>
-      <a class="pill pill-line" href="#consult">Консультация</a>
+      <a class="pill pill-line" href="./#consult">Консультация</a>
       <a class="pill pill-blue" href="#audit" data-audit>Получить аудит</a>
       <button class="burger" aria-label="Открыть меню"><svg width="22" height="22"><use href="#burger"/></svg></button>
     </div>
@@ -1133,9 +1134,8 @@
     <div class="ck-top">
       <div>
         <p class="crumbs"><a href="./">Главная</a> · Чек-лист по ТК РФ</p>
-        <p class="ck-tag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 10.5l1.8 1.8L13 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>PDF-чек-лист · бесплатно</p>
         <h1>Изменения в ТК РФ с 1 сентября 2026 года</h1>
-        <p class="lede">Чек-лист для работодателя: 10 поправок и что проверить по каждой в ЛНА, трудовых договорах и кадровых процедурах. Удобно распечатать и пройти с кадровиком.</p>
+        <p class="lede">Бесплатный чек-лист для работодателя: 10 поправок и что проверить по каждой в ЛНА, трудовых договорах и кадровых процедурах. Удобно распечатать и пройти с кадровиком.</p>
         <div class="ph-acts"><a class="btn btn-blue" href="#get">Получить чек-лист <svg><use href="#arrow"/></svg></a></div>
       </div>
       <div class="ck-cover"><img src="img/checklist.webp" width="720" height="1019" alt="Первая страница чек-листа «Изменения в трудовом законодательстве с 1 сентября 2026 года»" fetchpriority="high"></div>
@@ -1162,7 +1162,7 @@
         <li>По каждому пункту назначьте ответственного и срок внедрения.</li>
         <li>Спорные случаи сверьте с актуальной редакцией норм.</li>
       </ol>
-      <p class="ck-note"><b>Важно.</b> Чек-лист не заменяет правовой анализ. Если нужно проверить документы целиком, закажите <a class="link" href="#audit" data-audit>аудит кадров</a> или начните с <a class="link" href="#consult">бесплатной консультации</a>.</p>
+      <p class="ck-note"><b>Важно.</b> Чек-лист не заменяет правовой анализ. Если нужно проверить документы целиком, закажите <a class="link" href="#audit" data-audit>аудит кадров</a> или начните с <a class="link" href="./#consult">бесплатной консультации</a>.</p>
     </div>
     <form method="post" data-form="checklist">
       <h3>Получить чек-лист</h3>
@@ -1178,13 +1178,16 @@
   </div>
 </section>
 
-<!-- Заявка на консультацию -->
-<section class="band final" id="consult">
+<!-- Консультация: без формы, чтобы две формы не шли подряд -->
+<section class="band final">
   <div class="grain"></div>
-  <div class="wrap final-grid">
-    <div id="contacts">
+  <div class="wrap final-grid final-s">
+    <div>
       <h2>Начните с бесплатной консультации</h2>
-      <p class="lede">45 минут с экспертом бесплатно. Расскажите, что не работает в кадрах и учёте, — эксперт задаст вопросы и назовёт самые рискованные места. Ни к чему не обязывает.</p>
+      <p class="lede">45 минут с экспертом. Расскажите, что не работает в кадрах и учёте, и узнайте, где самые рискованные места.</p>
+      <a class="btn btn-white" href="./#consult">Записаться на консультацию <svg><use href="#arrow"/></svg></a>
+    </div>
+    <div id="contacts">
       <div class="contacts">
         <div><small>Телефон</small><a href="tel:+74999191204">+7 (499) 919-12-04</a></div>
         <div><small>Почта</small><a href="mailto:hello@operatsionka-ok.ru">hello@operatsionka-ok.ru</a></div>
@@ -1192,16 +1195,6 @@
       </div>
       <p class="aud-hint">Нужна полная проверка учёта с заключением? <a href="#audit" data-audit>Заказать аудит →</a></p>
     </div>
-    <form class="req" method="post" data-form="consult">
-      <h3>Бесплатная консультация</h3>
-      <p>45 минут с экспертом. Перезвоним в течение рабочего дня, чтобы договориться о времени.</p>
-      <label class="fld" for="cName"><span>Имя</span><input id="cName" name="name" required autocomplete="given-name" placeholder="Как к вам обращаться"></label>
-      <label class="fld" for="cPh"><span>Телефон</span><input id="cPh" name="phone" type="tel" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
-      <label class="fld" for="cQ"><span>Что обсудить <em>необязательно</em></span><input id="cQ" name="comment" placeholder="Например: восстановить учёт, перейти на АУСН"></label>
-      <label class="chk" for="cAg"><input type="checkbox" id="cAg" name="agree" required><span>Даю <a href="soglasie.html" target="_blank">согласие</a> на обработку персональных данных по <a href="privacy-policy.html" target="_blank">политике конфиденциальности</a></span></label>
-      <button class="btn btn-blue" type="submit">Записаться на консультацию</button>
-      <div class="done" hidden></div>
-    </form>
   </div>
 </section>
 
