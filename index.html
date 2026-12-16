@@ -699,6 +699,7 @@
 
 
   /* ── адаптив ── */
+  @media (max-width:1360px){ .nav .phone{display:none} }
   @media (max-width:1240px){ .menu{gap:18px;margin-left:28px} .phone{display:none} }
   @media (max-width:1060px){
     .menu{display:none} .burger{display:grid}
@@ -1032,22 +1033,37 @@
     .post h3{font-size:19px}
   }
 
-  /* ── версия 8, правки 16.12.2026 ── */
-  .hero h1{font-size:clamp(36px,4.2vw,60px);text-wrap:balance}
-  .v8.visual{aspect-ratio:auto;padding-bottom:46px}
-  .v8 .photo{position:relative;left:0;top:0;width:100%;border-radius:36px;overflow:hidden;box-shadow:0 34px 80px rgba(6,33,74,.18);background:#EEF2F8}
-  .v8 .photo .vid{aspect-ratio:6/5;-webkit-mask-image:none;mask-image:none}
-  .v8 .note{left:26px;right:auto;top:26px;font-size:29px;line-height:1.02;text-align:left;transform:rotate(-4deg)}
-  .prom{position:absolute;z-index:3;left:28px;right:28px;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;border-radius:22px;background:#fff;box-shadow:0 22px 50px rgba(6,33,74,.18)}
-  .prom li{display:flex;align-items:center;gap:12px;padding:20px 18px;font-size:15px;line-height:1.3;color:var(--text)}
-  .prom li+li{border-left:1px solid var(--line)}
-  .prom svg{width:24px;height:24px;flex:none}
-  .prom b{display:block;font-size:16.5px;color:var(--ink)}
-  @media (min-width:641px) and (max-width:1300px){
-    .v8 .note{left:18px;top:18px;font-size:clamp(18px,1.9vw,24px)}
-    .prom{left:16px;right:16px}
-    .prom li{gap:8px;padding:14px 10px 14px 12px;font-size:13px} .prom b{font-size:14px} .prom svg{width:18px;height:18px}
+  /* ── версии 8 и 9, правки 16.12.2026 ── */
+  .hero h1{text-wrap:balance}
+  .v9 .photo .vid{object-position:50% 18%}
+  @media (min-width:641px){
+    .v9 .photo .vid{--mx:linear-gradient(90deg,transparent,#000 13%,#000 88%,transparent);--my:linear-gradient(transparent,#000 9%,#000 82%,transparent);-webkit-mask-image:var(--mx),var(--my);-webkit-mask-composite:source-in;mask-image:var(--mx),var(--my);mask-composite:intersect}
   }
+  .v9 .frame{left:4%;top:47%;width:43%;height:43%;transform:rotate(6deg)}
+  .v9 .card .sub{display:block}
+  .v9 .c1{left:-1%;top:2%}
+  .v9 .c3{left:-2%;bottom:-3%}
+  .v9 .c2{right:-1%;bottom:-3%}
+  .v9 .note{right:-4%;top:1%;font-size:30px}
+  /* уведомления сжимаются вместе с фото, чтобы не закрывать лицо и книгу */
+  @media (min-width:641px){
+    .v9.visual{container-type:inline-size}
+    .v9 .card{--k:clamp(.8px,.146cqw,1px);gap:calc(12*var(--k));padding:calc(14*var(--k)) calc(18*var(--k));font-size:calc(14*var(--k))}
+    .v9 .card b{font-size:calc(15*var(--k))}
+    .v9 .card .ic{width:calc(38*var(--k));height:calc(38*var(--k))}
+    .v9 .card .li{font-size:calc(13*var(--k))}
+    .v9 .c2{width:calc(300*var(--k))}
+    .v9 .note{font-size:clamp(20px,4.1cqw,30px)}
+    @container (max-width:580px){
+      .v9 .c3 .sub,.v9 .crew,.v9 .star{display:none}
+      .v9 .note{right:-2%;top:-3%} .v9 .note svg{width:50px;height:36px}
+    }
+  }
+
+  /* контур белого столбца */
+  .pn{position:relative}
+  .pn::before{content:"";position:absolute;inset:0 50% 0 0;border:2px solid #A6BFE2;border-right:0;border-radius:28px 0 0 28px;pointer-events:none}
+  @media (max-width:760px){ .pn::before{right:0;border-right:2px solid #A6BFE2;border-radius:22px} }
 
   .prs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:32px;overflow:hidden}
   .pr{display:flex;flex-direction:column;padding:40px 34px 30px;color:#fff;--l:rgba(255,255,255,.24)}
@@ -1060,15 +1076,6 @@
   .pr li a:hover svg{translate:4px 0}
   .pr-hr{background:linear-gradient(165deg,#A9E8C9,#D6F4E4 85%);color:var(--ink);--l:rgba(0,90,55,.2)}
   .pr-acc{background:var(--blue)} .pr-mgmt{background:var(--ink)}
-
-  .sgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .sg8{position:relative;display:flex;flex-direction:column;padding:30px;border-radius:26px;background:#fff;box-shadow:0 14px 36px rgba(6,33,74,.06);transition:translate .25s,box-shadow .25s}
-  .sg8:hover{translate:0 -3px;box-shadow:0 20px 44px rgba(6,33,74,.12)}
-  .sg8 h3{padding-right:54px;font:500 30px/1.12 var(--serif)}
-  .sg8 p{margin-top:14px;font-size:17px;color:var(--text)}
-  .sg8 .sz{margin-top:8px;font-weight:600;color:var(--blue)}
-  .sg8 .sg-p{margin:22px 0;padding-top:18px;border-top:1px solid var(--line);font-size:16px}
-  .sg8 .link{margin-top:auto}
 
   .regf-b{grid-template-columns:repeat(3,minmax(0,1fr))}
   .regf button{min-width:0;padding-right:14px}
@@ -1083,18 +1090,15 @@
   .t8 li:first-child{padding-top:6px}
   .t8 li span{color:var(--text)}
 
-  @media (max-width:1060px){ .prs,.t8,.sgs{grid-template-columns:minmax(0,1fr)} .pr p{margin-bottom:24px;max-width:none} }
+  @media (max-width:1060px){ .prs,.t8{grid-template-columns:minmax(0,1fr)} .pr p{margin-bottom:24px;max-width:none} }
   @media (max-width:640px){
-    .v8.visual{margin-top:28px;padding-bottom:0}
-    .v8 .photo{border-radius:24px 24px 0 0;box-shadow:none}
-    .v8 .photo .vid{aspect-ratio:6/5;border-radius:0;box-shadow:none}
-    .v8 .note{left:14px;top:14px;font-size:17px}
-    .v8 .note br:first-of-type{display:inline}
-    .prom{position:static;border-radius:0 0 24px 24px}
-    .prom li{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 10px 16px 14px;font-size:12.5px}
-    .prom b{font-size:13.5px} .prom svg{width:20px;height:20px}
+    .v9.visual{margin-top:62px}
+    .v9 .photo .vid{object-position:50% 40%}
+    .v9 .note{top:-54px;right:2px;font-size:22px}
+    .v9 .c1,.v9 .c2{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+    .v9 .c1{width:max-content;max-width:calc(100% - 20px);margin:-30px 0 0 -4px;padding:10px 14px 10px 10px}
+    .v9 .c2{width:262px;margin:10px -4px 0 auto}
     .prs{border-radius:24px} .pr{padding:28px 22px 18px}
-    .sg8{padding:24px 22px}
     .regf button{padding:12px 10px;gap:4px} .regf button b{gap:6px;font-size:16px}
     .regf button b::before{width:14px;height:14px} .regf button[aria-pressed="true"] b::before{border-width:4px}
     .t8-l{padding:28px 22px} .t8-n{margin-top:28px} .t8-n b{font-size:56px}
@@ -1196,20 +1200,34 @@
       </div>
     </div>
 
-    <div class="visual v8">
+    <div class="visual v9">
+      <div class="slab glass" aria-hidden="true"></div>
       <div class="photo">
         <video class="vid" muted loop playsinline preload="none" width="1296" height="1080" poster="img/reader-c-poster.webp" aria-label="Женщина в кресле спокойно читает книгу и перелистывает страницу"><source src="img/reader-c.webm" type="video/webm"><source src="img/reader-c.mp4" type="video/mp4"></video>
+        <svg class="frame" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="loop-a" pathLength="1" vector-effect="non-scaling-stroke" stroke="#00CC72" stroke-width="3.2" d="M62 5 C 30 1, 7 20, 7 50 C 7 82, 28 98, 54 96 C 84 93, 96 70, 94 42 C 92 16, 74 4, 46 7 C 38 8, 31 11, 26 15"/><path class="loop-b" pathLength="1" vector-effect="non-scaling-stroke" stroke="#00CC72" stroke-opacity=".45" stroke-width="1.6" d="M55 9 C 27 7, 12 26, 12 52 C 13 80, 32 93, 56 91 C 80 88, 90 68, 88 44"/></svg>
+      </div>
+      <div class="card c1 glass" aria-hidden="true">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span>
+        <span><b>Кадровые документы оформлены</b><span class="sub">Приём 3 сотрудников · по ТК РФ</span></span>
+      </div>
+      <div class="card c3 glass" aria-hidden="true">
+        <span class="ic b"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0078E4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span>
+        <span><b>Персонал подобран</b><span class="sub">2 менеджера по продажам вышли на работу</span></span>
+      </div>
+      <div class="card c2 glass" aria-hidden="true">
+        <b>Отчётность сдана</b>
+        <span class="regs">АУСН · УСН · ОСНО</span>
+        <div class="li"><span>Бухгалтерская отчётность</span><span class="ok">Сдано</span></div>
+        <div class="li"><span>6-НДФЛ · 9 месяцев</span><span class="ok">Сдано</span></div>
+        <div class="li"><span>ЕФС-1 · ноябрь</span><span class="ok">Сдано</span></div>
+        <div class="crew"><span class="stack"><i style="background:#BFF0D8">ЕК</i><i style="background:#FFE2C6">ОЛ</i><i style="background:#CFE6FF">ДН</i><i style="background:#EEF3FA">+3</i></span>Ваша команда</div>
       </div>
       <div class="note" aria-hidden="true">
-        Отдыхайте —<br>кадры и учёт<br>мы берём на себя!
+        Отдыхайте — <br>кадры и учёт<br>мы берём на себя!
+        <svg width="70" height="50" viewBox="0 0 70 56" fill="none" stroke="#06214A" stroke-width="2.2" stroke-linecap="round"><path d="M60 4 C 50 30, 30 44, 6 48"/><path d="M16 39 L5 48 L18 54"/></svg>
       </div>
-      <ul class="prom">
-        <li><svg><use href="#dot"/></svg><span><b>Кадры</b>в порядке</span></li>
-        <li><svg><use href="#dot"/></svg><span><b>Бухгалтерия</b>без просрочек</span></li>
-        <li><svg><use href="#dot"/></svg><span><b>Управление</b>под контролем</span></li>
-      </ul>
-      <svg class="star hide-m" aria-hidden="true" style="left:97%;top:-3%" width="34" height="34"><use href="#star"/></svg>
-      <svg class="star g hide-m" aria-hidden="true" style="left:-3%;top:60%" width="26" height="26"><use href="#star"/></svg>
+      <svg class="star hide-m" aria-hidden="true" style="left:60%;top:3%" width="30" height="30"><use href="#star"/></svg>
+      <svg class="star g hide-m" aria-hidden="true" style="left:-2%;top:52%" width="24" height="24"><use href="#star"/></svg>
     </div>
   </div>
 </section>
@@ -1230,27 +1248,68 @@
   </div>
 </section>
 
-<!-- Три обещания -->
-<section class="band" id="services">
-  <div class="wrap">
-    <div class="head">
-      <h2>За что мы отвечаем</h2>
-      <p class="lede">Сотрудники остаются в вашем штате, работаем в вашей учётной системе. <a class="link" href="uslugi.html">Все услуги</a></p>
+<!-- Услуги -->
+<section class="band svc4" id="services">
+  <svg class="waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <g filter="url(#blur)">
+      <path d="M700 120 C 900 40, 1180 160, 1560 80 L1560 520 C 1280 600, 1040 460, 820 560 S 620 380, 700 120Z" fill="#7CB8F5" opacity=".22"/>
+      <path d="M980 900 C 1100 760, 1300 720, 1560 760 L1560 900Z" fill="#00CC72" opacity=".14"/>
+    </g>
+  </svg>
+  <div class="grain"></div>
+  <div class="wrap s4">
+    <div>
+      <h2>Кадры и бухгалтерию ведут одни и те же люди</h2>
+      <p class="lede">Сотрудники остаются в вашем штате. Работаем в вашей учётной системе.</p>
+      <div class="s4-cols">
+        <div><h3><i></i>Кадры</h3><ul><li>Кадровое делопроизводство</li><li>Аудит и ЛНА по ТК РФ</li><li>Подбор и адаптация</li><li>Мотивация и KPI</li></ul></div>
+        <div><h3><i></i>Бухгалтерия</h3><ul><li>Бухгалтерский и налоговый учёт</li><li>Бухгалтерская (финансовая) отчётность</li><li>Расчёт зарплаты</li><li>АУСН, УСН, ОСНО</li></ul></div>
+      </div>
+      <p class="s4-op"><b>Плюс операционный директор:</b> связывает учётные системы и настраивает отчёты, чтобы вы видели, что происходит в компании. <a href="#consult">Обсудить задачи →</a></p>
     </div>
-    <div class="prs"><div class="pr pr-hr"><h3>Кадры в порядке</h3><p>Без ошибок и проблем с трудовым законодательством.</p><ul><li><a href="kadrovyj-uchet.html">Кадровый учёт<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="hr-departament.html">HR-департамент по подписке<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="hr-konsalting.html">HR-консалтинг<svg aria-hidden="true"><use href="#arrow"/></svg></a></li></ul></div><div class="pr pr-acc"><h3>Бухгалтерия и налоги</h3><p>Без просрочек и неприятных сюрпризов.</p><ul><li><a href="raschet-zarplaty.html">Расчёт зарплаты<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="buhgalterskij-uchet.html">Бухгалтерский учёт<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="nalogovyj-konsultant.html">Налоговый консультант<svg aria-hidden="true"><use href="#arrow"/></svg></a></li></ul></div><div class="pr pr-mgmt"><h3>Управление бизнесом</h3><p>Помогаем выстроить процессы, структуру и систему учёта.</p><ul><li><a href="upravlencheskij-konsalting.html">Управленческий консалтинг<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="registraciya-biznesa.html">Регистрация и доп. услуги<svg aria-hidden="true"><use href="#arrow"/></svg></a></li></ul></div></div>
+    <div class="s4-feed" aria-label="Пример уведомлений за неделю">
+      <p class="s4-note hand" aria-hidden="true">обычная неделя с нами<svg viewBox="0 0 44 34" fill="none" stroke="#06214A" stroke-width="2" stroke-linecap="round"><path d="M38 3 C 34 18, 22 27, 6 29"/><path d="M14 22 L5 29 L15 33"/></svg></p>
+        <div class="nt glass"><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span><b>Приказ о приёме подписан</b>Смирнова А. В. · ЭДО</span><time>пн</time></div>
+        <div class="nt glass"><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span><b>Уведомление по НДФЛ и взносам</b>Отправлено в ФНС в срок</span><time>вт</time></div>
+        <div class="nt glass"><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span><b>Зарплата за ноябрь рассчитана</b>42 сотрудника</span><time>ср</time></div>
+        <div class="nt glass"><span class="ic b"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0078E4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span><b>Вакансия закрыта</b>Менеджер по продажам · выход 15 декабря</span><time>чт</time></div>
+        <div class="nt glass"><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span><b>ЕФС-1 сдан</b>Приём 3 сотрудников</span><time>пт</time></div>
+    </div>
   </div>
 </section>
 
 <!-- Для кого -->
-<section class="band pale" id="segments">
+<section class="band" id="segments">
   <div class="wrap">
-    <div class="head"><h2>Для кого</h2></div>
-    <div class="sgs"><a class="sg8" href="resheniya-startapam.html"><span class="sg-lv" aria-hidden="true"><i class=on></i><i></i><i></i></span><h3>Для стартапов</h3><p class="sz">Небольшая команда</p><p>Снимаем с основателя кадры, счета и налоги с первого месяца.</p><p class="sg-p">Бухгалтерия <b>от <span data-price="acc-min">18&nbsp;000&nbsp;₽</span></b> в месяц</p><span class="link">Подробнее <svg aria-hidden="true"><use href="#arrow"/></svg></span></a><a class="sg8" href="resheniya-malyj-srednij.html"><span class="sg-lv" aria-hidden="true"><i class=on></i><i class=on></i><i></i></span><h3>Для малого и среднего бизнеса</h3><p class="sz">От 30 сотрудников</p><p>Одна команда вместо трёх подрядчиков: кадры, зарплата, учёт.</p><p class="sg-p">Кадры и зарплата <b>от <span data-price="hrpay-50">1&nbsp;100&nbsp;₽</span></b> за сотрудника</p><span class="link">Подробнее <svg aria-hidden="true"><use href="#arrow"/></svg></span></a><a class="sg8" href="resheniya-krupnyj-biznes.html"><span class="sg-lv" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i></span><h3>Для крупного бизнеса</h3><p class="sz">Филиалы и регионы</p><p>Забираем участки учёта, филиалы и кадровые проекты.</p><p class="sg-p">Тариф «Эксклюзивный» <b>под вашу структуру</b></p><span class="link">Подробнее <svg aria-hidden="true"><use href="#arrow"/></svg></span></a></div>
+    <div class="head">
+      <h2>Для кого</h2>
+    </div>
+    <div class="sg4">
+      <article class="sg-c1">
+        <div class="sg-top"><span class="sg-lv" aria-hidden="true"><i class="on"></i><i></i><i></i></span><h3>Взлёт</h3><p class="sz">Небольшая команда</p><p class="cl">Онлайн-школы, агентства, IT-стартапы, e-commerce</p></div>
+        <div class="sg-body"><h4 class="sg-k"><i></i>Кадры</h4><ul><li>Снимаем кадры с основателя</li><li>Пакет ЛНА по ТК РФ</li><li>Адаптация новичков</li></ul>
+        <h4 class="sg-k b"><i></i>Бухгалтерия</h4><ul class="b"><li>УСН, АУСН или патент: учёт и отчётность</li><li>Счета, акты и УПД для ваших клиентов</li><li>Маркетплейсы и онлайн-кассы</li></ul></div>
+        <p class="sg-p">Бухгалтерия <b>от <span data-price="acc-min">18&nbsp;000&nbsp;₽</span></b> в месяц</p>
+      </article>
+      <article class="sg-c2">
+        <div class="sg-top"><span class="sg-lv" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><h3>Ускорение</h3><p class="sz">От 30 сотрудников</p><p class="cl">Маркетплейсы, EdTech, производство, HoReCa</p></div>
+        <div class="sg-body"><h4 class="sg-k"><i></i>Кадры</h4><ul><li>Подбор, кадры и учёт в одной команде</li><li>Аудит КДП и ЛНА</li><li>KPI и карьерные треки</li></ul>
+        <h4 class="sg-k b"><i></i>Бухгалтерия</h4><ul class="b"><li>УСН «доходы минус расходы» и ОСНО с НДС</li><li>Зарплата, НДФЛ и взносы на весь штат</li><li>Статистика в Росстат и часы консультаций в тарифе</li></ul></div>
+        <p class="sg-p">Кадры и зарплата <b>от <span data-price="hrpay-50">1&nbsp;100&nbsp;₽</span></b> за сотрудника</p>
+      </article>
+      <article class="sg-c3">
+        <div class="sg-top"><span class="sg-lv" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><h3>Магистраль</h3><p class="sz">Филиалы и регионы</p><p class="cl">Производство, строительство, федеральные сети</p></div>
+        <div class="sg-body"><h4 class="sg-k"><i></i>Кадры</h4><ul><li>HRM-система и единые данные</li><li>Регламенты и аудит по ТК РФ</li><li>Грейды и кадровый резерв</li></ul>
+        <h4 class="sg-k b"><i></i>Бухгалтерия</h4><ul class="b"><li>Отчётность филиалов и обособленных подразделений</li><li>Раздельный учёт, НДС, ВЭД</li><li>Учётные системы связаны между собой</li></ul></div>
+        <p class="sg-p">Тариф «Эксклюзивный» <b>под вашу структуру</b></p>
+      </article>
+    </div>
+    <p class="sg-more"><a class="link" href="#tariffs">Рассчитать стоимость <svg><use href="#arrow"/></svg></a><a class="link" href="resheniya.html">Подробнее о решениях <svg><use href="#arrow"/></svg></a></p>
   </div>
 </section>
 
 <!-- Было → стало: проблема, цена проблемы, что меняется -->
-<section class="band" id="chaos">
+<section class="band pale" id="chaos">
   <div class="wrap">
     <div class="head">
       <h2>Что сейчас обходится дороже, чем кажется</h2>
@@ -1544,6 +1603,17 @@
       <p class="t8-n"><b>7+ лет</b> опыта у каждого</p>
     </div>
     <ul><li><b>Бухгалтерия и зарплата</b><span>Считает зарплату, ведёт учёт, снижает налоговые риски.</span></li><li><b>Мотивация и KPI</b><span>Строит понятные сотрудникам схемы оплаты и премий.</span></li><li><b>Подбор</b><span>Закрывает вакансии любого уровня.</span></li><li><b>Кадровые операции</b><span>Ведёт кадровые документы, готовит отчётность, защищает от штрафов.</span></li><li><b>Адаптация новичков</b><span>Готовит план на испытательный срок и наставников.</span></li><li><b>Операционная эффективность</b><span>Связывает учётные системы и настраивает отчёты для руководителя.</span></li></ul>
+  </div>
+</section>
+
+<!-- Три обещания -->
+<section class="band pale" id="duties">
+  <div class="wrap">
+    <div class="head">
+      <h2>За что мы отвечаем</h2>
+      <p class="lede">Сотрудники остаются в вашем штате, работаем в вашей учётной системе. <a class="link" href="uslugi.html">Все услуги</a></p>
+    </div>
+    <div class="prs"><div class="pr pr-hr"><h3>Кадры в порядке</h3><p>Без ошибок и проблем с трудовым законодательством.</p><ul><li><a href="kadrovyj-uchet.html">Кадровый учёт<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="hr-departament.html">HR-департамент по подписке<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="hr-konsalting.html">HR-консалтинг<svg aria-hidden="true"><use href="#arrow"/></svg></a></li></ul></div><div class="pr pr-acc"><h3>Бухгалтерия и налоги</h3><p>Без просрочек и неприятных сюрпризов.</p><ul><li><a href="raschet-zarplaty.html">Расчёт зарплаты<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="buhgalterskij-uchet.html">Бухгалтерский учёт<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="nalogovyj-konsultant.html">Налоговый консультант<svg aria-hidden="true"><use href="#arrow"/></svg></a></li></ul></div><div class="pr pr-mgmt"><h3>Управление бизнесом</h3><p>Помогаем выстроить процессы, структуру и систему учёта.</p><ul><li><a href="upravlencheskij-konsalting.html">Управленческий консалтинг<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="registraciya-biznesa.html">Регистрация и доп. услуги<svg aria-hidden="true"><use href="#arrow"/></svg></a></li></ul></div></div>
   </div>
 </section>
 
