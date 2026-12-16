@@ -2,13 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Аутсорсинг кадров и бухгалтерии по подписке · ОперационкаОК</title>
-<meta name="claude:search" content="Седьмая версия главной (правки Кирилла 14.12: цветовые акценты, отзывы с Яндекс Карт, блог, чек-лист, партнёры). Основа — шестая версия главной страницы ОперационкаОК по правкам клиента 14.12: консультация и платный аудит разделены, бухгалтерия в сегментах и калькуляторе, живой календарь отчётности, отдельная страница услуг;, аутсорсинга кадров и бухгалтерии по подписке. Услуги двумя короткими списками и лентой уведомлений «обычная неделя с нами» в стиле первого экрана, сегменты тремя лёгкими колонками, было и стало, шаги, календарь, тарифы, кейсы, команда, вопросы и заявка. Landing page.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/onest-cyrillic.woff2" crossorigin>
-<link rel="preload" as="image" href="img/reader-b-poster.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/reader-c-poster.webp" type="image/webp" fetchpriority="high">
 <meta name="description" content="Аутсорсинг кадров и бухгалтерии по подписке: кадровое делопроизводство, зарплата, бухгалтерский и налоговый учёт, отчётность. Порядок за 5 дней.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ОперационкаОК">
@@ -20,8 +19,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/site.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="css/site.css"></noscript>
+<link rel="stylesheet" href="css/site.css?v=36472610" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="css/site.css?v=36472610"></noscript>
 <style>
 @font-face {
   font-family: 'Lora';
@@ -1013,6 +1012,7 @@
   .src{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:20px;background:var(--bg);font-size:13.5px;font-weight:600;color:var(--ink)}
   .src svg{width:16px;height:16px;fill:currentColor}
   .src:hover{background:var(--tint);color:var(--blue)}
+  p.src,p.src:hover{display:block;height:auto;padding:0;background:none;font-weight:400;line-height:1.5;color:var(--muted)}
   .post-err{grid-column:1/-1;color:var(--muted)}
   .post-err a{color:var(--blue);text-decoration:underline}
   @media (max-width:1060px){
@@ -1030,6 +1030,75 @@
     .posts{grid-template-columns:minmax(0,1fr)}
     .posts .post:nth-child(n+3){display:none}
     .post h3{font-size:19px}
+  }
+
+  /* ── версия 8, правки 16.12.2026 ── */
+  .hero h1{font-size:clamp(36px,4.2vw,60px);text-wrap:balance}
+  .v8.visual{aspect-ratio:auto;padding-bottom:46px}
+  .v8 .photo{position:relative;left:0;top:0;width:100%;border-radius:36px;overflow:hidden;box-shadow:0 34px 80px rgba(6,33,74,.18);background:#EEF2F8}
+  .v8 .photo .vid{aspect-ratio:6/5;-webkit-mask-image:none;mask-image:none}
+  .v8 .note{left:26px;right:auto;top:26px;font-size:29px;line-height:1.02;text-align:left;transform:rotate(-4deg)}
+  .prom{position:absolute;z-index:3;left:28px;right:28px;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;border-radius:22px;background:#fff;box-shadow:0 22px 50px rgba(6,33,74,.18)}
+  .prom li{display:flex;align-items:center;gap:12px;padding:20px 18px;font-size:15px;line-height:1.3;color:var(--text)}
+  .prom li+li{border-left:1px solid var(--line)}
+  .prom svg{width:24px;height:24px;flex:none}
+  .prom b{display:block;font-size:16.5px;color:var(--ink)}
+  @media (min-width:641px) and (max-width:1300px){
+    .v8 .note{left:18px;top:18px;font-size:clamp(18px,1.9vw,24px)}
+    .prom{left:16px;right:16px}
+    .prom li{gap:8px;padding:14px 10px 14px 12px;font-size:13px} .prom b{font-size:14px} .prom svg{width:18px;height:18px}
+  }
+
+  .prs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:32px;overflow:hidden}
+  .pr{display:flex;flex-direction:column;padding:40px 34px 30px;color:#fff;--l:rgba(255,255,255,.24)}
+  .pr h3{font:500 clamp(28px,2.6vw,37px)/1.1 var(--serif)}
+  .pr p{margin:14px 0 40px;font-size:18px;line-height:1.45;max-width:320px}
+  .pr ul{list-style:none;margin-top:auto}
+  .pr li{border-top:1px solid var(--l)}
+  .pr li a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;font-size:17px;font-weight:500}
+  .pr li svg{width:17px;height:17px;flex:none;transition:translate .2s}
+  .pr li a:hover svg{translate:4px 0}
+  .pr-hr{background:linear-gradient(165deg,#A9E8C9,#D6F4E4 85%);color:var(--ink);--l:rgba(0,90,55,.2)}
+  .pr-acc{background:var(--blue)} .pr-mgmt{background:var(--ink)}
+
+  .sgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .sg8{position:relative;display:flex;flex-direction:column;padding:30px;border-radius:26px;background:#fff;box-shadow:0 14px 36px rgba(6,33,74,.06);transition:translate .25s,box-shadow .25s}
+  .sg8:hover{translate:0 -3px;box-shadow:0 20px 44px rgba(6,33,74,.12)}
+  .sg8 h3{padding-right:54px;font:500 30px/1.12 var(--serif)}
+  .sg8 p{margin-top:14px;font-size:17px;color:var(--text)}
+  .sg8 .sz{margin-top:8px;font-weight:600;color:var(--blue)}
+  .sg8 .sg-p{margin:22px 0;padding-top:18px;border-top:1px solid var(--line);font-size:16px}
+  .sg8 .link{margin-top:auto}
+
+  .regf-b{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .regf button{min-width:0;padding-right:14px}
+  .regf button b{font-size:18px}
+
+  .t8{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px 72px;align-items:start}
+  .t8-l{padding:40px;border-radius:30px;background:var(--navy);color:#fff}
+  .t8-n{margin-top:56px;font-size:17px;color:rgba(255,255,255,.82)}
+  .t8-n b{display:block;font:500 72px/1 var(--serif);letter-spacing:-.02em;color:#7FE0B1}
+  .t8 ul{list-style:none}
+  .t8 li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 24px;padding:17px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.4}
+  .t8 li:first-child{padding-top:6px}
+  .t8 li span{color:var(--text)}
+
+  @media (max-width:1060px){ .prs,.t8,.sgs{grid-template-columns:minmax(0,1fr)} .pr p{margin-bottom:24px;max-width:none} }
+  @media (max-width:640px){
+    .v8.visual{margin-top:28px;padding-bottom:0}
+    .v8 .photo{border-radius:24px 24px 0 0;box-shadow:none}
+    .v8 .photo .vid{aspect-ratio:6/5;border-radius:0;box-shadow:none}
+    .v8 .note{left:14px;top:14px;font-size:17px}
+    .v8 .note br:first-of-type{display:inline}
+    .prom{position:static;border-radius:0 0 24px 24px}
+    .prom li{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 10px 16px 14px;font-size:12.5px}
+    .prom b{font-size:13.5px} .prom svg{width:20px;height:20px}
+    .prs{border-radius:24px} .pr{padding:28px 22px 18px}
+    .sg8{padding:24px 22px}
+    .regf button{padding:12px 10px;gap:4px} .regf button b{gap:6px;font-size:16px}
+    .regf button b::before{width:14px;height:14px} .regf button[aria-pressed="true"] b::before{border-width:4px}
+    .t8-l{padding:28px 22px} .t8-n{margin-top:28px} .t8-n b{font-size:56px}
+    .t8 li{grid-template-columns:minmax(0,1fr)}
   }
 </style>
 </head>
@@ -1060,8 +1129,8 @@
 <header class="sbar nav glass" id="sbar">
   <a class="logo" href="#top"><img src="img/logo.webp" width="461" height="84" alt="ОперационкаОК"></a>
   <nav class="menu">
-    <a href="uslugi.html">Услуги и цены</a><a href="#segments">Для кого</a><a href="#tariffs">Калькулятор</a><a href="#cases">Кейсы</a><a href="partners.html">Партнёры</a><div class="dd"><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Полезное<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-m"><a href="blog.html">Блог<small>Статьи из Дзена и vc.ru</small></a><a href="chek-list.html">Чек-лист по ТК РФ<small>10 изменений с 1 сентября 2026</small></a><a href="#reviews">Отзывы клиентов<small>С Яндекс Карт</small></a><a href="#digest">Дайджест законов<small>Раз в 2 недели на почту</small></a><a href="#team">Команда<small>6 экспертов на проекте</small></a></div></div>
-  </nav>
+      <div class="dd mega"><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Услуги<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-m"><div class="mg-hr"><b>Кадры в порядке</b><a href="kadrovyj-uchet.html">Кадровый учёт</a><a class="sub" href="kadrovyj-uchet.html#autsorsing">Аутсорсинг кадрового делопроизводства</a><a class="sub" href="kadrovyj-uchet.html#audit">Аудит кадрового делопроизводства</a><a class="sub" href="kadrovyj-uchet.html#voinskij-uchet">Воинский учёт</a><a href="hr-departament.html">HR-департамент по подписке</a><a href="hr-konsalting.html">HR-консалтинг</a></div><div class="mg-acc"><b>Бухгалтерия и налоги</b><a href="raschet-zarplaty.html">Расчёт зарплаты</a><a class="sub" href="raschet-zarplaty.html#autsorsing">Аутсорсинг расчёта зарплаты</a><a class="sub" href="raschet-zarplaty.html#proverka">Проверка расчёта зарплаты</a><a href="buhgalterskij-uchet.html">Бухгалтерский учёт</a><a class="sub" href="buhgalterskij-uchet.html#autsorsing">Аутсорсинг бухгалтерского учёта</a><a class="sub" href="buhgalterskij-uchet.html#glavnyj-buhgalter">Функция главного бухгалтера</a><a class="sub" href="buhgalterskij-uchet.html#uchastki">Ведение участков учёта</a><a class="sub" href="buhgalterskij-uchet.html#upravlencheskij-uchet">Управленческий учёт и МСФО</a><a href="nalogovyj-konsultant.html">Налоговый консультант</a></div><div class="mg-mgmt"><b>Управление бизнесом</b><a href="upravlencheskij-konsalting.html">Управленческий консалтинг</a><a href="registraciya-biznesa.html">Регистрация и доп. услуги</a></div><a class="mg-all" href="uslugi.html">Все услуги <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div><div class="dd "><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Решения<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-m"><a href="resheniya-startapam.html">Стартапам<small>Небольшая команда</small></a><a href="resheniya-malyj-srednij.html">Малому и среднему бизнесу<small>От 30 сотрудников</small></a><a href="resheniya-krupnyj-biznes.html">Крупному бизнесу<small>Филиалы и регионы</small></a></div></div><a href="tseny.html">Цены</a><a href="#cases">Кейсы</a><a href="partners.html">Партнёры</a><div class="dd "><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Полезное<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-m"><a href="blog.html">Блог<small>Статьи из Дзена и vc.ru</small></a><a href="chek-list.html">Чек-лист по ТК РФ<small>10 изменений с 1 сентября 2026</small></a><a href="#reviews">Отзывы клиентов<small>С Яндекс Карт</small></a><a href="#digest">Дайджест законов<small>Раз в 2 недели на почту</small></a><a href="#team">Команда<small>6 экспертов на проекте</small></a><a href="vakansii.html">Вакансии</a></div></div><a href="kontakty.html">Контакты</a>
+    </nav>
   <div class="nav-right">
     <a class="phone" href="tel:+74999191204">+7 (499) 919-12-04</a>
     <a class="pill pill-line" href="#consult">Консультация</a>
@@ -1076,7 +1145,7 @@
     <button class="burger" style="display:grid" aria-label="Закрыть меню" id="mclose"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
   </div>
   <nav>
-    <a href="uslugi.html">Услуги и цены</a><a href="#segments">Для кого</a><a href="#tariffs">Калькулятор</a><a href="#cases">Кейсы</a><a href="#reviews">Отзывы</a><a href="partners.html">Партнёры</a><a href="blog.html">Блог</a><a href="chek-list.html">Чек-лист по ТК РФ</a><a href="#digest">Дайджест</a>
+    <details><summary>Услуги<i aria-hidden="true"></i></summary><div><a href="uslugi.html">Все услуги</a><a href="raschet-zarplaty.html">Расчёт зарплаты</a><a href="kadrovyj-uchet.html">Кадровый учёт</a><a href="buhgalterskij-uchet.html">Бухгалтерский учёт</a><a href="nalogovyj-konsultant.html">Налоговый консультант</a><a href="hr-departament.html">HR-департамент по подписке</a><a href="hr-konsalting.html">HR-консалтинг</a><a href="upravlencheskij-konsalting.html">Управленческий консалтинг</a><a href="registraciya-biznesa.html">Регистрация и доп. услуги</a></div></details><details><summary>Решения<i aria-hidden="true"></i></summary><div><a href="resheniya-startapam.html">Стартапам</a><a href="resheniya-malyj-srednij.html">Малому и среднему бизнесу</a><a href="resheniya-krupnyj-biznes.html">Крупному бизнесу</a></div></details><a href="tseny.html">Цены</a><a href="#tariffs">Калькулятор</a><a href="#cases">Кейсы</a><a href="partners.html">Партнёры</a><details><summary>Полезное<i aria-hidden="true"></i></summary><div><a href="blog.html">Блог</a><a href="chek-list.html">Чек-лист по ТК РФ</a><a href="#reviews">Отзывы</a><a href="#digest">Дайджест</a><a href="vakansii.html">Вакансии</a></div></details><a href="kontakty.html">Контакты</a>
   </nav>
   <div class="bottom">
     <a class="btn btn-blue" href="#consult">Бесплатная консультация</a>
@@ -1101,7 +1170,7 @@
   <header class="nav glass" id="hnav">
     <a class="logo" href="#top"><img src="img/logo.webp" width="461" height="84" alt="ОперационкаОК"></a>
     <nav class="menu">
-      <a href="uslugi.html">Услуги и цены</a><a href="#segments">Для кого</a><a href="#tariffs">Калькулятор</a><a href="#cases">Кейсы</a><a href="partners.html">Партнёры</a><div class="dd"><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Полезное<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-m"><a href="blog.html">Блог<small>Статьи из Дзена и vc.ru</small></a><a href="chek-list.html">Чек-лист по ТК РФ<small>10 изменений с 1 сентября 2026</small></a><a href="#reviews">Отзывы клиентов<small>С Яндекс Карт</small></a><a href="#digest">Дайджест законов<small>Раз в 2 недели на почту</small></a><a href="#team">Команда<small>6 экспертов на проекте</small></a></div></div>
+      <div class="dd mega"><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Услуги<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-m"><div class="mg-hr"><b>Кадры в порядке</b><a href="kadrovyj-uchet.html">Кадровый учёт</a><a class="sub" href="kadrovyj-uchet.html#autsorsing">Аутсорсинг кадрового делопроизводства</a><a class="sub" href="kadrovyj-uchet.html#audit">Аудит кадрового делопроизводства</a><a class="sub" href="kadrovyj-uchet.html#voinskij-uchet">Воинский учёт</a><a href="hr-departament.html">HR-департамент по подписке</a><a href="hr-konsalting.html">HR-консалтинг</a></div><div class="mg-acc"><b>Бухгалтерия и налоги</b><a href="raschet-zarplaty.html">Расчёт зарплаты</a><a class="sub" href="raschet-zarplaty.html#autsorsing">Аутсорсинг расчёта зарплаты</a><a class="sub" href="raschet-zarplaty.html#proverka">Проверка расчёта зарплаты</a><a href="buhgalterskij-uchet.html">Бухгалтерский учёт</a><a class="sub" href="buhgalterskij-uchet.html#autsorsing">Аутсорсинг бухгалтерского учёта</a><a class="sub" href="buhgalterskij-uchet.html#glavnyj-buhgalter">Функция главного бухгалтера</a><a class="sub" href="buhgalterskij-uchet.html#uchastki">Ведение участков учёта</a><a class="sub" href="buhgalterskij-uchet.html#upravlencheskij-uchet">Управленческий учёт и МСФО</a><a href="nalogovyj-konsultant.html">Налоговый консультант</a></div><div class="mg-mgmt"><b>Управление бизнесом</b><a href="upravlencheskij-konsalting.html">Управленческий консалтинг</a><a href="registraciya-biznesa.html">Регистрация и доп. услуги</a></div><a class="mg-all" href="uslugi.html">Все услуги <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div><div class="dd "><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Решения<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-m"><a href="resheniya-startapam.html">Стартапам<small>Небольшая команда</small></a><a href="resheniya-malyj-srednij.html">Малому и среднему бизнесу<small>От 30 сотрудников</small></a><a href="resheniya-krupnyj-biznes.html">Крупному бизнесу<small>Филиалы и регионы</small></a></div></div><a href="tseny.html">Цены</a><a href="#cases">Кейсы</a><a href="partners.html">Партнёры</a><div class="dd "><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Полезное<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-m"><a href="blog.html">Блог<small>Статьи из Дзена и vc.ru</small></a><a href="chek-list.html">Чек-лист по ТК РФ<small>10 изменений с 1 сентября 2026</small></a><a href="#reviews">Отзывы клиентов<small>С Яндекс Карт</small></a><a href="#digest">Дайджест законов<small>Раз в 2 недели на почту</small></a><a href="#team">Команда<small>6 экспертов на проекте</small></a><a href="vakansii.html">Вакансии</a></div></div><a href="kontakty.html">Контакты</a>
     </nav>
     <div class="nav-right">
       <a class="phone" href="tel:+74999191204">+7 (499) 919-12-04</a>
@@ -1113,9 +1182,8 @@
 
   <div class="main">
     <div class="copy">
-      <h1>Аутсорсинг кадров и бухгалтерии.<br>
-        Порядок <span class="u">за 5 дней<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M3 13 C 40 5, 90 4, 130 8 S 185 14, 197 6" fill="none" stroke="#00CC72" stroke-width="3.4" stroke-linecap="round"/></svg></span></h1>
-      <p class="lead">По подписке ведём кадровое делопроизводство и расчёт зарплаты, бухгалтерский и налоговый учёт, составляем бухгалтерскую (финансовую) отчётность.<span class="hide-m"> Над проектом работает команда из <b>6 экспертов</b>.</span></p>
+      <h1>Наведём порядок в&nbsp;бухгалтерии и&nbsp;кадрах <span class="u">за 5 дней<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M3 13 C 40 5, 90 4, 130 8 S 185 14, 197 6" fill="none" stroke="#00CC72" stroke-width="3.4" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">Ведём кадры, зарплату, бухгалтерский и налоговый учёт по подписке, составляем бухгалтерскую (финансовую) отчётность.<span class="hide-m"> Над проектом работают <b>6 экспертов</b>.</span></p>
       <div class="ctas">
         <a class="btn btn-blue" href="#consult">Бесплатная консультация <svg><use href="#arrow"/></svg></a>
         <a class="btn btn-tint" href="#audit" data-audit>Получить аудит</a>
@@ -1124,39 +1192,24 @@
         <span><svg><use href="#dot"/></svg>45 минут консультации бесплатно</span>
         <span><svg><use href="#dot"/></svg>Соответствие ТК РФ</span>
         <span><svg><use href="#dot"/></svg>В вашей учётной системе</span>
-        <span><svg><use href="#dot"/></svg>NDA</span>
+        <span><svg><use href="#dot"/></svg>Конфиденциальность данных</span>
       </div>
     </div>
 
-    <div class="visual">
-      <div class="slab glass" aria-hidden="true"></div>
+    <div class="visual v8">
       <div class="photo">
-        <video class="vid" muted loop playsinline preload="none" width="1800" height="1195" poster="img/reader-b-poster.webp" aria-label="Девушка лежит на подушке и читает книгу, вид сверху"><source src="img/reader-b.webm" type="video/webm"><source src="img/reader-b.mp4" type="video/mp4"></video>
-        <svg class="frame" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="loop-a" pathLength="1" vector-effect="non-scaling-stroke" stroke="#00CC72" stroke-width="3.2" d="M62 5 C 30 1, 7 20, 7 50 C 7 82, 28 98, 54 96 C 84 93, 96 70, 94 42 C 92 16, 74 4, 46 7 C 38 8, 31 11, 26 15"/><path class="loop-b" pathLength="1" vector-effect="non-scaling-stroke" stroke="#00CC72" stroke-opacity=".45" stroke-width="1.6" d="M55 9 C 27 7, 12 26, 12 52 C 13 80, 32 93, 56 91 C 80 88, 90 68, 88 44"/></svg>
-      </div>
-      <div class="card c1 glass" aria-hidden="true">
-        <span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span>
-        <span><b>Кадровые документы оформлены</b><span class="sub">Приём 3 сотрудников · по ТК РФ</span></span>
-      </div>
-      <div class="card c2 glass" aria-hidden="true">
-        <b>Отчётность сдана</b>
-        <span class="regs">АУСН · УСН · ОСНО</span>
-        <div class="li"><span>Бухгалтерская отчётность</span><span class="ok">Сдано</span></div>
-        <div class="li"><span>6-НДФЛ · 9 месяцев</span><span class="ok">Сдано</span></div>
-        <div class="li"><span>ЕФС-1 · ноябрь</span><span class="ok">Сдано</span></div>
-        <div class="crew"><span class="stack"><i style="background:#BFF0D8">ЕК</i><i style="background:#FFE2C6">ОЛ</i><i style="background:#CFE6FF">ДН</i><i style="background:#EEF3FA">+3</i></span>Ваша команда</div>
-      </div>
-      <div class="card c3 glass" aria-hidden="true">
-        <span class="ic b"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0078E4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span>
-        <span><b>Персонал подобран</b>2 менеджера по продажам вышли на работу</span>
+        <video class="vid" muted loop playsinline preload="none" width="1296" height="1080" poster="img/reader-c-poster.webp" aria-label="Женщина в кресле спокойно читает книгу и перелистывает страницу"><source src="img/reader-c.webm" type="video/webm"><source src="img/reader-c.mp4" type="video/mp4"></video>
       </div>
       <div class="note" aria-hidden="true">
         Отдыхайте —<br>кадры и учёт<br>мы берём на себя!
-        <svg width="70" height="50" viewBox="0 0 70 56" fill="none" stroke="#06214A" stroke-width="2.2" stroke-linecap="round"><path d="M60 4 C 50 30, 30 44, 6 48"/><path d="M16 39 L5 48 L18 54"/></svg>
       </div>
-      <svg class="star hide-m" aria-hidden="true" style="left:60%;top:5%" width="30" height="30"><use href="#star"/></svg>
-      <svg class="star g o hide-m" aria-hidden="true" style="left:53%;top:14%" width="18" height="18"><use href="#star"/></svg>
-      <svg class="star g hide-m" aria-hidden="true" style="left:42%;top:93%" width="26" height="26"><use href="#star"/></svg>
+      <ul class="prom">
+        <li><svg><use href="#dot"/></svg><span><b>Кадры</b>в порядке</span></li>
+        <li><svg><use href="#dot"/></svg><span><b>Бухгалтерия</b>без просрочек</span></li>
+        <li><svg><use href="#dot"/></svg><span><b>Управление</b>под контролем</span></li>
+      </ul>
+      <svg class="star hide-m" aria-hidden="true" style="left:97%;top:-3%" width="34" height="34"><use href="#star"/></svg>
+      <svg class="star g hide-m" aria-hidden="true" style="left:-3%;top:60%" width="26" height="26"><use href="#star"/></svg>
     </div>
   </div>
 </section>
@@ -1177,68 +1230,27 @@
   </div>
 </section>
 
-<!-- Услуги -->
-<section class="band svc4" id="services">
-  <svg class="waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-    <g filter="url(#blur)">
-      <path d="M700 120 C 900 40, 1180 160, 1560 80 L1560 520 C 1280 600, 1040 460, 820 560 S 620 380, 700 120Z" fill="#7CB8F5" opacity=".22"/>
-      <path d="M980 900 C 1100 760, 1300 720, 1560 760 L1560 900Z" fill="#00CC72" opacity=".14"/>
-    </g>
-  </svg>
-  <div class="grain"></div>
-  <div class="wrap s4">
-    <div>
-      <h2>Кадры и бухгалтерию ведут одни и те же люди</h2>
-      <p class="lede">Сотрудники остаются в вашем штате. Работаем в вашей учётной системе.</p>
-      <div class="s4-cols">
-        <div><h3><i></i>Кадры</h3><ul><li>Кадровое делопроизводство</li><li>Аудит и ЛНА по ТК РФ</li><li>Подбор и онбординг</li><li>Мотивация и KPI</li></ul></div>
-        <div><h3><i></i>Бухгалтерия</h3><ul><li>Бухгалтерский и налоговый учёт</li><li>Бухгалтерская (финансовая) отчётность</li><li>Расчёт зарплаты</li><li>АУСН, УСН, ОСНО</li></ul></div>
-      </div>
-      <p class="s4-op"><b>Плюс операционный директор:</b> связывает учётные системы и настраивает отчёты, чтобы вы видели, что происходит в компании. <a href="#consult">Обсудить задачи →</a></p>
+<!-- Три обещания -->
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>За что мы отвечаем</h2>
+      <p class="lede">Сотрудники остаются в вашем штате, работаем в вашей учётной системе. <a class="link" href="uslugi.html">Все услуги</a></p>
     </div>
-    <div class="s4-feed" aria-label="Пример уведомлений за неделю">
-      <p class="s4-note hand" aria-hidden="true">обычная неделя с нами<svg viewBox="0 0 44 34" fill="none" stroke="#06214A" stroke-width="2" stroke-linecap="round"><path d="M38 3 C 34 18, 22 27, 6 29"/><path d="M14 22 L5 29 L15 33"/></svg></p>
-        <div class="nt glass"><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span><b>Приказ о приёме подписан</b>Смирнова А. В. · ЭДО</span><time>пн</time></div>
-        <div class="nt glass"><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span><b>Уведомление по НДФЛ и взносам</b>Отправлено в ФНС в срок</span><time>вт</time></div>
-        <div class="nt glass"><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span><b>Зарплата за ноябрь рассчитана</b>42 сотрудника</span><time>ср</time></div>
-        <div class="nt glass"><span class="ic b"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0078E4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span><b>Вакансия закрыта</b>Менеджер по продажам · выход 15 декабря</span><time>чт</time></div>
-        <div class="nt glass"><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span><b>ЕФС-1 сдан</b>Приём 3 сотрудников</span><time>пт</time></div>
-    </div>
+    <div class="prs"><div class="pr pr-hr"><h3>Кадры в порядке</h3><p>Без ошибок и проблем с трудовым законодательством.</p><ul><li><a href="kadrovyj-uchet.html">Кадровый учёт<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="hr-departament.html">HR-департамент по подписке<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="hr-konsalting.html">HR-консалтинг<svg aria-hidden="true"><use href="#arrow"/></svg></a></li></ul></div><div class="pr pr-acc"><h3>Бухгалтерия и налоги</h3><p>Без просрочек и неприятных сюрпризов.</p><ul><li><a href="raschet-zarplaty.html">Расчёт зарплаты<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="buhgalterskij-uchet.html">Бухгалтерский учёт<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="nalogovyj-konsultant.html">Налоговый консультант<svg aria-hidden="true"><use href="#arrow"/></svg></a></li></ul></div><div class="pr pr-mgmt"><h3>Управление бизнесом</h3><p>Помогаем выстроить процессы, структуру и систему учёта.</p><ul><li><a href="upravlencheskij-konsalting.html">Управленческий консалтинг<svg aria-hidden="true"><use href="#arrow"/></svg></a></li><li><a href="registraciya-biznesa.html">Регистрация и доп. услуги<svg aria-hidden="true"><use href="#arrow"/></svg></a></li></ul></div></div>
   </div>
 </section>
 
 <!-- Для кого -->
-<section class="band" id="segments">
+<section class="band pale" id="segments">
   <div class="wrap">
-    <div class="head">
-      <h2>Для кого</h2>
-    </div>
-    <div class="sg4">
-      <article class="sg-c1">
-        <div class="sg-top"><span class="sg-lv" aria-hidden="true"><i class="on"></i><i></i><i></i></span><h3>Взлёт</h3><p class="sz">Небольшая команда</p><p class="cl">Онлайн-школы, агентства, IT-стартапы, e-commerce</p></div>
-        <div class="sg-body"><h4 class="sg-k"><i></i>Кадры</h4><ul><li>Снимаем кадры с основателя</li><li>Пакет ЛНА по ТК РФ</li><li>Онбординг новичков</li></ul>
-        <h4 class="sg-k b"><i></i>Бухгалтерия</h4><ul class="b"><li>УСН, АУСН или патент: учёт и отчётность</li><li>Счета, акты и УПД для ваших клиентов</li><li>Маркетплейсы и онлайн-кассы</li></ul></div>
-        <p class="sg-p">Бухгалтерия <b>от <span data-price="acc-min">18&nbsp;000&nbsp;₽</span></b> в месяц</p>
-      </article>
-      <article class="sg-c2">
-        <div class="sg-top"><span class="sg-lv" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><h3>Ускорение</h3><p class="sz">От 30 сотрудников</p><p class="cl">Маркетплейсы, EdTech, производство, HoReCa</p></div>
-        <div class="sg-body"><h4 class="sg-k"><i></i>Кадры</h4><ul><li>Подбор, кадры и учёт в одной команде</li><li>Аудит КДП и ЛНА</li><li>KPI и карьерные треки</li></ul>
-        <h4 class="sg-k b"><i></i>Бухгалтерия</h4><ul class="b"><li>УСН «доходы минус расходы» и ОСНО с НДС</li><li>Зарплата, НДФЛ и взносы на весь штат</li><li>Статистика в Росстат и часы консультаций в тарифе</li></ul></div>
-        <p class="sg-p">Кадры и зарплата <b>от <span data-price="hrpay-50">1&nbsp;100&nbsp;₽</span></b> за сотрудника</p>
-      </article>
-      <article class="sg-c3">
-        <div class="sg-top"><span class="sg-lv" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><h3>Магистраль</h3><p class="sz">Филиалы и регионы</p><p class="cl">Производство, строительство, федеральные сети</p></div>
-        <div class="sg-body"><h4 class="sg-k"><i></i>Кадры</h4><ul><li>HRM-система и единые данные</li><li>Регламенты и аудит по ТК РФ</li><li>Грейды и кадровый резерв</li></ul>
-        <h4 class="sg-k b"><i></i>Бухгалтерия</h4><ul class="b"><li>Отчётность филиалов и обособленных подразделений</li><li>Раздельный учёт, НДС, ВЭД</li><li>Учётные системы связаны между собой</li></ul></div>
-        <p class="sg-p">Тариф «Эксклюзивный» <b>под вашу структуру</b></p>
-      </article>
-    </div>
-    <p class="sg-more"><a class="link" href="#tariffs">Рассчитать стоимость <svg><use href="#arrow"/></svg></a><a class="link" href="uslugi.html">Все услуги и цены <svg><use href="#arrow"/></svg></a></p>
+    <div class="head"><h2>Для кого</h2></div>
+    <div class="sgs"><a class="sg8" href="resheniya-startapam.html"><span class="sg-lv" aria-hidden="true"><i class=on></i><i></i><i></i></span><h3>Для стартапов</h3><p class="sz">Небольшая команда</p><p>Снимаем с основателя кадры, счета и налоги с первого месяца.</p><p class="sg-p">Бухгалтерия <b>от <span data-price="acc-min">18&nbsp;000&nbsp;₽</span></b> в месяц</p><span class="link">Подробнее <svg aria-hidden="true"><use href="#arrow"/></svg></span></a><a class="sg8" href="resheniya-malyj-srednij.html"><span class="sg-lv" aria-hidden="true"><i class=on></i><i class=on></i><i></i></span><h3>Для малого и среднего бизнеса</h3><p class="sz">От 30 сотрудников</p><p>Одна команда вместо трёх подрядчиков: кадры, зарплата, учёт.</p><p class="sg-p">Кадры и зарплата <b>от <span data-price="hrpay-50">1&nbsp;100&nbsp;₽</span></b> за сотрудника</p><span class="link">Подробнее <svg aria-hidden="true"><use href="#arrow"/></svg></span></a><a class="sg8" href="resheniya-krupnyj-biznes.html"><span class="sg-lv" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i></span><h3>Для крупного бизнеса</h3><p class="sz">Филиалы и регионы</p><p>Забираем участки учёта, филиалы и кадровые проекты.</p><p class="sg-p">Тариф «Эксклюзивный» <b>под вашу структуру</b></p><span class="link">Подробнее <svg aria-hidden="true"><use href="#arrow"/></svg></span></a></div>
   </div>
 </section>
 
 <!-- Было → стало: проблема, цена проблемы, что меняется -->
-<section class="band pale" id="chaos">
+<section class="band" id="chaos">
   <div class="wrap">
     <div class="head">
       <h2>Что сейчас обходится дороже, чем кажется</h2>
@@ -1251,11 +1263,7 @@
         <div class="pn-a"><p>Кадры ведёт бухгалтер, офис-менеджер или вы сами — между делом</p><p class="pn-c"><svg aria-hidden="true"><use href="#i-warn"/></svg>Штраф до 50 000 ₽ за ошибку в трудовом договоре</p></div>
         <div class="pn-b"><svg aria-hidden="true"><use href="#dot"/></svg><p>Кадровые документы ведёт эксперт по ТК РФ, ЛНА обновлены</p></div>
       </div>
-      <div class="pn-r">
-        <div class="pn-a"><p>Сильные сотрудники уходят, и никто не может объяснить почему</p><p class="pn-c"><svg aria-hidden="true"><use href="#i-warn"/></svg>Новый поиск и обучение — снова за ваш счёт</p></div>
-        <div class="pn-b"><svg aria-hidden="true"><use href="#dot"/></svg><p>Понятно, за что платят премию и куда расти</p></div>
-      </div>
-      <p class="pn-g">Бухгалтерия</p>
+      <p class="pn-g">Бухгалтерия и налоги</p>
       <div class="pn-r">
         <div class="pn-a"><p>Единственный бухгалтер в отпуске, а срок декларации уже завтра</p><p class="pn-c"><svg aria-hidden="true"><use href="#i-warn"/></svg>Просрочка больше 20 рабочих дней — ФНС блокирует счёт</p></div>
         <div class="pn-b"><svg aria-hidden="true"><use href="#dot"/></svg><p>Отчётность сдаём в срок, специалисты подменяют друг друга</p></div>
@@ -1263,6 +1271,11 @@
       <div class="pn-r">
         <div class="pn-a"><p>Первичку собирают в конце квартала, часть документов уже не найти</p><p class="pn-c"><svg aria-hidden="true"><use href="#i-warn"/></svg>Расходы не подтверждены — налог выше, плюс пени</p></div>
         <div class="pn-b"><svg aria-hidden="true"><use href="#dot"/></svg><p>Документы разносим каждую неделю, налог считаем заранее</p></div>
+      </div>
+      <p class="pn-g">Управление</p>
+      <div class="pn-r">
+        <div class="pn-a"><p>Сильные сотрудники уходят, и никто не может объяснить почему</p><p class="pn-c"><svg aria-hidden="true"><use href="#i-warn"/></svg>Новый поиск и обучение — снова за ваш счёт</p></div>
+        <div class="pn-b"><svg aria-hidden="true"><use href="#dot"/></svg><p>Понятно, за что платят премию и куда расти</p></div>
       </div>
       <div class="pn-r">
         <div class="pn-a"><p>О прибыли вы узнаёте раз в год, из декларации</p><p class="pn-c"><svg aria-hidden="true"><use href="#i-warn"/></svg>Решения о деньгах — наугад</p></div>
@@ -1298,7 +1311,8 @@
         <div class="regf">
           <span class="regf-l" id="regfL">Ваша система налогообложения</span>
           <div class="regf-b" role="group" aria-labelledby="regfL">
-            <button type="button" data-r="usn" aria-pressed="true"><b>УСН</b><small>«Доходы» или «Доходы минус расходы»</small></button>
+            <button type="button" data-r="ausn" aria-pressed="false"><b>АУСН</b><small>Налог считает ФНС</small></button>
+            <button type="button" data-r="usn" aria-pressed="true"><b>УСН</b><small>«Доходы» или «минус расходы»</small></button>
             <button type="button" data-r="osno" aria-pressed="false"><b>ОСНО</b><small>НДС и налог на прибыль</small></button>
           </div>
         </div>
@@ -1344,7 +1358,7 @@
         <img src="img/logo.webp" width="461" height="84" alt="">
         <div class="sp"><span class="dot"></span><span class="co">ООО «Ваша компания» ▾</span><span class="dot"></span></div>
       </div>
-      <div class="d-nav"><span class="new">+ Создать</span><span class="on">Обзор</span><span>Сотрудники</span><span>Зарплата</span><span>Кадровые документы</span><span>Бухгалтерия</span><span>Отчётность</span><span>ЛНА</span><span>Задачи</span><span>Ваша команда</span></div>
+      <div class="d-nav"><span class="new">+ Создать</span><span class="on">Обзор</span><span>Сотрудники</span><span>Зарплата</span><span>Кадровые документы</span><span>Бухгалтерия</span><span>Отчётность</span><span>ЛНА</span><span>Задачи</span></div>
       <div class="d-body">
         <div class="hello">Добрый день, Алексей</div>
         <div class="chips"><span>Принять сотрудника</span><span>Запросить документ</span><span>Загрузить первичку</span></div>
@@ -1472,7 +1486,7 @@
           <button class="btn btn-ghost" type="button" data-pdf><svg><use href="#i-down"/></svg>Прайс-лист, PDF</button>
         </div>
         <div class="inc" id="inc"></div>
-        <p class="inc-note">Цены от <span id="pDate">—</span>. <a href="uslugi.html">Все тарифы и услуги</a></p>
+        <p class="inc-note">Цены от <span id="pDate">—</span> <a href="tseny.html">Все цены</a></p>
       </div>
     </div>
   </div>
@@ -1486,12 +1500,12 @@
       <p class="many"><b>50+</b><span><span class="boxes" aria-hidden="true"><svg><use href="#chk"/></svg><svg><use href="#chk"/></svg><svg><use href="#chk"/></svg><svg><use href="#chk"/></svg><svg><use href="#chk"/></svg></span>компаний навели порядок с нами</span></p>
     </div>
     <div class="cases">
-      <article class="case cb"><div class="fig">−42,5%</div><div class="cap">затрат на HR</div><p class="did">4 вакансии за 3 недели, порядок в ЛНА и отчётности</p><div class="who"><b>E-commerce</b><span>25 сотрудников</span></div></article>
+      <article class="case cb"><div class="fig">−42,5%</div><div class="cap">затрат на HR</div><p class="did">4 вакансии за 3 недели, порядок в ЛНА и отчётности</p><div class="who"><b>Интернет-магазин</b><span>25 сотрудников</span></div></article>
       <article class="case"><div class="fig">37,4% → 11%</div><div class="cap">текучесть персонала</div><p class="did">Внедрили KPI и карьерные треки</p><div class="who"><b>IT-стартап</b><span>44 сотрудника</span></div></article>
       <article class="case"><div class="fig">5 недель</div><div class="cap">на восстановление учёта</div><p class="did">Аудит, учёт, соответствие ТК РФ</p><div class="who"><b>Онлайн-школа</b><span>60 сотрудников</span></div></article>
       <article class="case"><div class="fig">100%</div><div class="cap">сотрудников оформлены легально</div><p class="did">Учёт смен, риски по ТК РФ закрыты</p><div class="who"><b>Производство</b><span>120 сотрудников</span></div></article>
       <article class="case cg"><div class="fig">85</div><div class="cap">человек в кадровом контуре</div><p class="did">Все работники оформлены легально</p><div class="who"><b>Строительство</b><span>85 сотрудников</span></div></article>
-      <article class="case cn"><div class="fig">−31,6%</div><div class="cap">текучести</div><p class="did">Подбор, онбординг, учёт рабочего времени</p><div class="who"><b>Розница</b><span>35 сотрудников</span></div></article>
+      <article class="case cn"><div class="fig">−31,6%</div><div class="cap">текучести</div><p class="did">Подбор, адаптация, учёт рабочего времени</p><div class="who"><b>Розница</b><span>35 сотрудников</span></div></article>
     </div>
     <div class="after"><button class="btn btn-tint more-cases" type="button" aria-expanded="false">Ещё 3 кейса</button><a class="btn btn-blue" href="#consult">Обсудить вашу задачу <svg><use href="#arrow"/></svg></a></div>
   </div>
@@ -1523,64 +1537,13 @@
 </section>
 
 <!-- Команда -->
-<section class="band pale" id="team">
-  <div class="wrap">
-    <div class="head">
+<section class="band" id="team">
+  <div class="wrap t8">
+    <div class="t8-l">
       <h2>6 экспертов на каждом проекте</h2>
-      <p class="lede">Состав команды подбираем под вашу задачу. Требования к экспертам — в конце блока.</p>
+      <p class="t8-n"><b>7+ лет</b> опыта у каждого</p>
     </div>
-    <div class="tm">
-      <div class="tm-list" role="tablist" aria-label="Эксперты в команде" aria-orientation="vertical">
-        <button role="tab" id="r-1" aria-selected="true" aria-controls="rp-1">Бухгалтерия и зарплата<svg><use href="#arrow"/></svg></button>
-        <button role="tab" id="r-2" aria-selected="false" aria-controls="rp-2">Мотивация и KPI<svg><use href="#arrow"/></svg></button>
-        <button role="tab" id="r-3" aria-selected="false" aria-controls="rp-3">Подбор<svg><use href="#arrow"/></svg></button>
-        <button role="tab" id="r-4" aria-selected="false" aria-controls="rp-4">Кадровые операции<svg><use href="#arrow"/></svg></button>
-        <button role="tab" id="r-5" aria-selected="false" aria-controls="rp-5">Онбординг и адаптация<svg><use href="#arrow"/></svg></button>
-        <button role="tab" id="r-6" aria-selected="false" aria-controls="rp-6">Операционная эффективность<svg><use href="#arrow"/></svg></button>
-      </div>
-      <div class="tm-panel">
-        <div class="tm-p" role="tabpanel" id="rp-1" aria-labelledby="r-1">
-          <p class="tm-k">Фонд оплаты труда, автоматизация учёта</p>
-          <h3>Эксперт по бухгалтерии и расчёту зарплаты</h3>
-          <p class="tm-d">Настраивает расчёт зарплаты, ведёт кадровый учёт, восстанавливает ЛНА, снижает налоговые риски.</p>
-          <div class="tm-tags"><span>Бухучёт</span><span>КДП</span><span>ЛНА</span></div>
-        </div>
-        <div class="tm-p" role="tabpanel" id="rp-2" aria-labelledby="r-2" hidden>
-          <p class="tm-k">Системы оплаты и грейды</p>
-          <h3>Эксперт по мотивации и KPI</h3>
-          <p class="tm-d">Строит схемы мотивации, понятные сотрудникам и связанные с целями компании. Помогает удержать сильных людей.</p>
-          <div class="tm-tags"><span>KPI</span><span>Грейды</span><span>Коучинг</span></div>
-        </div>
-        <div class="tm-p" role="tabpanel" id="rp-3" aria-labelledby="r-3" hidden>
-          <p class="tm-k">Полный цикл найма, воронка, оценка</p>
-          <h3>Эксперт по подбору</h3>
-          <p class="tm-d">Быстро закрывает вакансии любого уровня, и люди реже уходят на испытательном сроке.</p>
-          <div class="tm-tags"><span>Рекрутинг</span><span>Оценка</span><span>Адаптация</span></div>
-        </div>
-        <div class="tm-p" role="tabpanel" id="rp-4" aria-labelledby="r-4" hidden>
-          <p class="tm-k">КДП, отчётность, трудовое право</p>
-          <h3>Эксперт по кадровым операциям</h3>
-          <p class="tm-d">Ведёт кадровый учёт, готовит отчётность, защищает от штрафов, оформляет особые категории сотрудников.</p>
-          <div class="tm-tags"><span>ТК РФ</span><span>ЕФС-1</span><span>Аудит</span></div>
-        </div>
-        <div class="tm-p" role="tabpanel" id="rp-5" aria-labelledby="r-5" hidden>
-          <p class="tm-k">Программы адаптации, наставничество</p>
-          <h3>Эксперт по онбордингу и адаптации</h3>
-          <p class="tm-d">Готовит программы адаптации, чтобы новички быстрее выходили на план.</p>
-          <div class="tm-tags"><span>Онбординг</span><span>Наставничество</span><span>Удержание</span></div>
-        </div>
-        <div class="tm-p" role="tabpanel" id="rp-6" aria-labelledby="r-6" hidden>
-          <p class="tm-k">Цифровизация процессов, BI, P&amp;L</p>
-          <h3>Эксперт по операционной эффективности</h3>
-          <p class="tm-d">Связывает учётные системы, настраивает отчёты и контроль, чтобы руководитель видел цифры по компании.</p>
-          <div class="tm-tags"><span>Автоматизация</span><span>BI</span><span>Управляемость</span></div>
-        </div>
-        <div class="tm-std">
-          <div class="tm-num"><b>7+ лет</b><span>опыта у каждого эксперта</span></div>
-          <ul aria-label="Стандарт отбора"><li>Трудовое право и ТК РФ</li><li>Кадровый учёт и расчёт зарплаты</li><li>KPI и автоматизация учёта</li><li>Свои внедрённые проекты</li></ul>
-        </div>
-      </div>
-    </div>
+    <ul><li><b>Бухгалтерия и зарплата</b><span>Считает зарплату, ведёт учёт, снижает налоговые риски.</span></li><li><b>Мотивация и KPI</b><span>Строит понятные сотрудникам схемы оплаты и премий.</span></li><li><b>Подбор</b><span>Закрывает вакансии любого уровня.</span></li><li><b>Кадровые операции</b><span>Ведёт кадровые документы, готовит отчётность, защищает от штрафов.</span></li><li><b>Адаптация новичков</b><span>Готовит план на испытательный срок и наставников.</span></li><li><b>Операционная эффективность</b><span>Связывает учётные системы и настраивает отчёты для руководителя.</span></li></ul>
   </div>
 </section>
 
@@ -1640,7 +1603,7 @@
           <ul>
             <li>кадровый учёт и ЛНА: договоры, приказы, соответствие ТК РФ, риски штрафов;</li>
             <li>бухгалтерский и налоговый учёт, расчёт зарплаты: настройки, начисления, отчётность;</li>
-            <li>HR-процессы: подбор, мотивация, KPI, онбординг, причины текучести.</li>
+            <li>работу с персоналом: подбор, мотивацию, адаптацию, причины текучести.</li>
           </ul>
           <p>Стоимость аудита зависит от объёма учёта, назовём её после консультации.</p>
         </div>
@@ -1655,11 +1618,7 @@
       </details>
       <details>
         <summary>Как устроена конфиденциальность данных?<i aria-hidden="true"></i></summary>
-        <div class="ans"><p>Работаем в вашей учётной системе и ЭДО с доступом, который вы настраиваете сами. Данные остаются на ваших серверах или в вашем облаке. Подписываем NDA и соглашение о конфиденциальности.</p></div>
-      </details>
-      <details>
-        <summary>Чем вы отличаетесь от штатного HR и бухгалтера?<i aria-hidden="true"></i></summary>
-        <div class="ans"><p>Штатный HR или бухгалтер — один человек: он знает не всё, уходит в отпуск и на больничный. У нас команда: HR-директор, операционный директор и профильные эксперты. Отпуска, больничные и взносы за штатного сотрудника вы не оплачиваете.</p></div>
+        <div class="ans"><p>Работаем в вашей учётной системе и ЭДО с доступом, который вы настраиваете сами. Данные остаются на ваших серверах или в вашем облаке. Подписываем соглашение о конфиденциальности.</p></div>
       </details>
     </div>
   </div>
@@ -1669,14 +1628,9 @@
 <section class="band final" id="consult">
   <div class="grain"></div>
   <div class="wrap final-grid">
-    <div id="contacts">
+    <div>
       <h2>Начните с бесплатной консультации</h2>
       <p class="lede">45 минут с экспертом бесплатно. Расскажите, что не работает в кадрах и учёте, — эксперт задаст вопросы и назовёт самые рискованные места. Ни к чему не обязывает.</p>
-      <div class="contacts">
-        <div><small>Телефон</small><a href="tel:+74999191204">+7 (499) 919-12-04</a></div>
-        <div><small>Почта</small><a href="mailto:hello@operatsionka-ok.ru">hello@operatsionka-ok.ru</a></div>
-        <div><small>Мессенджеры</small><a href="https://t.me/operatsionkaok" target="_blank" rel="noopener">Telegram</a> · <a href="https://max.ru/u/f9LHodD0cOKtBWkTdAfo6p4baPY3947SEKWJslnRunsksf0vlvYDBpYwcbQ" target="_blank" rel="noopener">Max</a></div>
-      </div>
       <p class="aud-hint">Нужна полная проверка учёта с заключением? <a href="#audit" data-audit>Заказать аудит →</a></p>
     </div>
     <form class="req" method="post" data-form="consult">
@@ -1689,6 +1643,14 @@
       <button class="btn btn-blue" type="submit">Записаться на консультацию</button>
       <div class="done" hidden></div>
     </form>
+  </div>
+</section>
+
+<!-- Контакты: отделы и добавочные номера, данные в scripts/data_site.py -->
+<section class="band" id="contacts">
+  <div class="wrap">
+    <div class="head"><h2>Контакты</h2><p class="lede">Почта <a class="link" href="mailto:hello@operatsionka-ok.ru">hello@operatsionka-ok.ru</a>, пишите и в <a class="link" href="https://t.me/operatsionkaok" target="_blank" rel="noopener">Telegram</a> или <a class="link" href="https://max.ru/u/f9LHodD0cOKtBWkTdAfo6p4baPY3947SEKWJslnRunsksf0vlvYDBpYwcbQ" target="_blank" rel="noopener">Max</a>.</p></div>
+    <!-- отделы --><div class="cts"><div class="ct ct-0"><h3>Клиентский сервис</h3><p>Если вы уже работаете с нами</p><div class="ct-n"><a href="tel:+74999191204,2">+7 (499) 919-12-04<span>доб. 2</span></a><a class="ct-d" href="tel:+79915822240">+7 991 582-22-40</a></div></div><div class="ct ct-1"><h3>Отдел продаж</h3><p>Тарифы, расчёт стоимости, договор</p><div class="ct-n"><a href="tel:+74999191204,1">+7 (499) 919-12-04<span>доб. 1</span></a><a class="ct-d" href="tel:+79915822234">+7 991 582-22-34</a></div></div><div class="ct ct-2"><h3>Общие вопросы</h3><p>Всё остальное</p><div class="ct-n"><a href="tel:+74999191204,0">+7 (499) 919-12-04<span>доб. 0</span></a></div></div><div class="ct ct-3"><h3>Департамент партнёрств</h3><p>Совместные проекты и рекомендации</p><div class="ct-n"><a href="tel:+74999191204,3">+7 (499) 919-12-04<span>доб. 3</span></a><a class="ct-d" href="tel:+79915822217">+7 991 582-22-17</a></div></div></div><!-- /отделы -->
   </div>
 </section>
 
@@ -1721,36 +1683,22 @@
     <div class="foot-grid">
       <div>
         <a class="logo" href="#top"><img src="img/logo.webp" width="461" height="84" alt="ОперационкаОК"></a>
-        <p class="tagline">Кадры и бухгалтерия по подписке</p>
-        <div class="soc" aria-label="Мы в мессенджерах и соцсетях">
-          <a href="https://t.me/operatsionkaok" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#s-tg"/></svg></a>
-          <a href="https://max.ru/u/f9LHodD0cOKtBWkTdAfo6p4baPY3947SEKWJslnRunsksf0vlvYDBpYwcbQ" target="_blank" rel="noopener" aria-label="Max"><svg><use href="#s-max"/></svg></a>
-          <a href="https://dzen.ru/id/6a3fa76f57d3aa3e147865af" target="_blank" rel="noopener" aria-label="Дзен"><svg><use href="#s-dzen"/></svg></a>
-          <a href="https://vc.ru/id6022355" target="_blank" rel="noopener" aria-label="VC.ru"><svg><use href="#s-vc"/></svg></a>
-          <a href="mailto:hello@operatsionka-ok.ru" aria-label="Почта"><svg><use href="#s-mail"/></svg></a>
-        </div>
+        <p class="tagline">Кадры, бухгалтерия и управление по подписке</p>
+        <div class="soc" aria-label="Мы в мессенджерах и соцсетях"><a href="https://t.me/operatsionkaok" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#s-tg"/></svg></a><a href="https://max.ru/u/f9LHodD0cOKtBWkTdAfo6p4baPY3947SEKWJslnRunsksf0vlvYDBpYwcbQ" target="_blank" rel="noopener" aria-label="Max"><svg><use href="#s-max"/></svg></a><a href="https://dzen.ru/id/6a3fa76f57d3aa3e147865af" target="_blank" rel="noopener" aria-label="Дзен"><svg><use href="#s-dzen"/></svg></a><a href="https://vc.ru/id6022355" target="_blank" rel="noopener" aria-label="VC.ru"><svg><use href="#s-vc"/></svg></a><a href="mailto:hello@operatsionka-ok.ru" aria-label="Почта"><svg><use href="#s-mail"/></svg></a></div>
         <p class="req-data">ООО «ОПЕРАЦИОНКА-ОК»<br>ИНН 5981014995, ОГРН 1265900005502<br>617000, Пермский край, г. Нытва, ул. Демьяна Бедного, д. 42а</p>
       </div>
-      <div>
-        <h4>Документы</h4>
-        <ul><li><a href="privacy-policy.html">Политика обработки персональных данных</a></li><li><a href="cookies.html">Политика использования cookies</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li><li><a href="soglasie_na_marketing.html">Согласие на рассылку</a></li><li><a href="https://operatsionka-ok.ru/documents/operatsionka-ok_public_oferta.pdf" target="_blank" rel="noopener">Публичная оферта, PDF</a></li></ul>
-      </div>
-      <div>
-        <h4>Контакты</h4>
-        <ul><li><a href="tel:+74999191204">+7 (499) 919-12-04</a></li><li><a href="mailto:hello@operatsionka-ok.ru">hello@operatsionka-ok.ru</a></li><li><a href="https://t.me/operatsionkaok" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://max.ru/u/f9LHodD0cOKtBWkTdAfo6p4baPY3947SEKWJslnRunsksf0vlvYDBpYwcbQ" target="_blank" rel="noopener">Max</a></li></ul>
-      </div>
-      <div>
-        <h4>Полезное</h4>
-        <ul><li><a href="blog.html">Блог</a></li><li><a href="chek-list.html">Чек-лист по ТК РФ</a></li><li><a href="partners.html">Партнёры</a></li><li><a href="#digest">Дайджест законодательства</a></li><li><a href="https://dzen.ru/id/6a3fa76f57d3aa3e147865af" target="_blank" rel="noopener">Дзен</a> · <a href="https://vc.ru/id6022355" target="_blank" rel="noopener">vc.ru</a></li></ul>
-      </div>
+      <div><h4>Услуги</h4><ul><li><a href="raschet-zarplaty.html">Расчёт зарплаты</a></li><li><a href="kadrovyj-uchet.html">Кадровый учёт</a></li><li><a href="buhgalterskij-uchet.html">Бухгалтерский учёт</a></li><li><a href="nalogovyj-konsultant.html">Налоговый консультант</a></li><li><a href="hr-departament.html">HR-департамент по подписке</a></li><li><a href="hr-konsalting.html">HR-консалтинг</a></li><li><a href="upravlencheskij-konsalting.html">Управленческий консалтинг</a></li><li><a href="registraciya-biznesa.html">Регистрация и доп. услуги</a></li><li><a href="tseny.html">Цены</a></li></ul></div>
+      <div><h4>Компания</h4><ul><li><a href="resheniya-startapam.html">Для стартапов</a></li><li><a href="resheniya-malyj-srednij.html">Для малого и среднего бизнеса</a></li><li><a href="resheniya-krupnyj-biznes.html">Для крупного бизнеса</a></li><li><a href="partners.html">Партнёры</a></li><li><a href="blog.html">Блог</a></li><li><a href="chek-list.html">Чек-лист по ТК РФ</a></li><li><a href="vakansii.html">Вакансии</a></li></ul></div>
+      <div><h4>Контакты</h4><ul><li><a href="tel:+74999191204">+7 (499) 919-12-04</a></li><li><a href="mailto:hello@operatsionka-ok.ru">hello@operatsionka-ok.ru</a></li><li><a href="https://t.me/operatsionkaok" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://max.ru/u/f9LHodD0cOKtBWkTdAfo6p4baPY3947SEKWJslnRunsksf0vlvYDBpYwcbQ" target="_blank" rel="noopener">Max</a></li><li><a href="kontakty.html">Телефоны отделов</a></li></ul></div>
+      <div><h4>Документы</h4><ul><li><a href="privacy-policy.html">Политика обработки персональных данных</a></li><li><a href="cookies.html">Политика использования cookies</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li><li><a href="soglasie_na_marketing.html">Согласие на рассылку</a></li><li><a href="https://operatsionka-ok.ru/documents/operatsionka-ok_public_oferta.pdf" target="_blank" rel="noopener">Публичная оферта, PDF</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© <span id="yr">2026</span> ООО «ОПЕРАЦИОНКА-ОК». Все права защищены.</span><span>Сайт не является публичной офертой</span></div>
   </div>
 </footer>
 
-<script src="js/prices.js"></script>
-<script src="js/blog.js" defer></script>
-<script src="js/site.js" defer></script>
+<script src="js/prices.js?v=b3651173"></script>
+<script src="js/blog.js?v=3a175635" defer></script>
+<script src="js/site.js?v=b964c819" defer></script>
 <script>
 {
   const $ = (s, r = document) => r.querySelector(s);
@@ -1939,12 +1887,12 @@
       const ev = [];
       const add = (m, day, name, per, r) => ev.push({ d: work(y, m, day), name, per, r });
       // персонифицированные сведения: за месяцы, которые не закрывают квартал
-      [0, 1, 3, 4, 6, 7, 9, 10].forEach(m => add(m + 1, 25, 'Персонифицированные сведения', 'за ' + MN[m], 'all'));
+      [0, 1, 3, 4, 6, 7, 9, 10].forEach(m => add(m + 1, 25, 'Персонифицированные сведения', 'за ' + MN[m], 'usn osno'));
       // по итогам 1 квартала, полугодия и 9 месяцев
       [0, 1, 2].forEach(q => {
         const m = q * 3 + 3;
-        add(m, 25, 'РСВ', 'за ' + PER[q], 'all');
-        add(m, 25, '6-НДФЛ', 'за ' + PER[q], 'all');
+        add(m, 25, 'РСВ', 'за ' + PER[q], 'usn osno');
+        add(m, 25, '6-НДФЛ', 'за ' + PER[q], 'usn osno');
         add(m, 25, 'НДС', 'за ' + (q + 1) + ' квартал', 'osno');
         add(m, 25, 'Налог на прибыль', 'за ' + PER[q], 'osno');
       });
@@ -1953,15 +1901,19 @@
       add(9, 25, 'Уведомление по авансу УСН', 'за 9 месяцев', 'usn');
       // годовые за прошлый год
       const py = (y - 1) + ' год';
-      add(0, 25, 'РСВ', 'за ' + py, 'all');
-      add(0, 25, 'ЕФС-1, стаж', 'за ' + py, 'all');
+      add(0, 25, 'РСВ', 'за ' + py, 'usn osno');
+      add(0, 25, 'ЕФС-1, стаж', 'за ' + py, 'usn osno');
+      add(0, 25, 'ЕФС-1, стаж', 'при особых условиях труда, за ' + py, 'ausn');
       add(0, 25, 'НДС', 'за 4 квартал ' + (y - 1), 'osno');
-      add(1, 25, '6-НДФЛ', 'за ' + py, 'all');
+      add(1, 25, '6-НДФЛ', 'за ' + py, 'usn osno');
       add(2, 25, 'Налог на прибыль', 'декларация за ' + py, 'osno');
       add(2, 25, 'Декларация по УСН', 'организации, за ' + py, 'usn');
-      add(2, 31, 'Бухгалтерская отчётность', 'за ' + py, 'all');
+      add(2, 31, 'Бухгалтерская отчётность', 'за ' + py, 'usn osno');
+      add(2, 31, 'Бухгалтерская отчётность', 'организации, за ' + py, 'ausn');
       add(3, 25, 'Декларация по УСН', 'ИП, за ' + py, 'usn');
       add(3, 30, '3-НДФЛ', 'ИП на ОСНО, за ' + py, 'osno');
+      // АУСН: налог платят каждый месяц до 25-го, декларацию и РСВ не сдают. Эксперимент действует до конца 2027 года
+      if (y <= 2027) for (let m = 0; m < 12; m++) add(m, 25, 'Налог по АУСН', 'за ' + MN[(m + 11) % 12], 'ausn');
       return ev;
     }
     const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -1972,7 +1924,7 @@
     const box = $('#dates');
     let reg = 'usn';
     function draw() {
-      const list = all.filter(e => e.r === 'all' || e.r === reg);
+      const list = all.filter(e => e.r.split(' ').includes(reg));
       const groups = [];
       list.forEach(e => { const g = groups.find(x => +x.d === +e.d); g ? g.items.push(e) : groups.push({ d: e.d, items: [e] }); });
       box.innerHTML = groups.slice(0, 5).map((g, i) => {
@@ -1989,7 +1941,12 @@
     const nextMonthly = day => { for (let k = 0; k < 3; k++) { const d = work(today.getFullYear(), today.getMonth() + k, day); if (d >= today) return d; } };
     const n25 = nextMonthly(25), n28 = nextMonthly(28);
     const f = d => d.getDate() + ' ' + MON[d.getMonth()];
-    $('#every').innerHTML = `<b class="ev-k">Каждый месяц</b> уведомление по НДФЛ и взносам до 25-го, уплата единого налогового платежа до 28-го. Ближайшие: <b>${f(n25)}</b> и <b>${f(n28)}</b>.`;
+    const EV = {};
+    EV.usn = EV.osno = `<b class="ev-k">Каждый месяц</b> уведомление по НДФЛ и взносам до 25-го, уплата единого налогового платежа до 28-го. Ближайшие: <b>${f(n25)}</b> и <b>${f(n28)}</b>.`;
+    EV.ausn = `<b class="ev-k">Каждый месяц</b> ФНС присылает сумму налога до 15-го, платим до 25-го. Декларацию и РСВ на АУСН не сдают. Ближайшая уплата: <b>${f(n25)}</b>.`;
+    const every = () => { $('#every').innerHTML = EV[reg]; };
+    $$('.regf button').forEach(b => b.addEventListener('click', every));
+    every();
   }
 
   // окно заявки на аудит

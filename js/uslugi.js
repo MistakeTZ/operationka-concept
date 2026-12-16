@@ -1,4 +1,4 @@
-/* Страница «Услуги и цены»: все цены рисуются из data/prices.json через OKPrices. */
+/* Страница «Цены» (tseny.html): все цены рисуются из data/prices.json через OKPrices. */
 (function () {
   const { load, rub, esc, dateRu, downloadPdf } = OKPrices;
   const $ = s => document.querySelector(s);

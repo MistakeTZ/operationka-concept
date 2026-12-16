@@ -41,3 +41,49 @@ form.sent>.done{margin-top:0;padding:26px 24px}
 @media (max-width:640px){
   .cookie{left:12px;right:12px;bottom:12px;width:auto;padding:18px}
 }
+
+/* ── правки 16.12.2026: меню услуг, отделы, подвал. Общее для всех страниц ── */
+body .top{overflow:visible;z-index:6}
+.dd-m.dd-m a[aria-current]{color:var(--blue)}
+.mega .dd-m{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;width:min(900px,76vw);padding:22px 18px 16px;font-size:14.6px}
+.mega .dd-m>div>b{display:flex;align-items:center;gap:8px;padding:0 12px 8px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.mega .dd-m>div>b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.mega .dd-m>.mg-hr>b::before{background:var(--green)}
+.mega .dd-m>.mg-mgmt>b::before{background:var(--ink)}
+.mega .dd-m a{padding:8px 12px;white-space:normal;line-height:1.3}
+.mega .dd-m a.sub{padding:4px 12px 4px 24px;font-size:13.8px;font-weight:400;color:var(--text)}
+.mega .dd-m a.sub:hover{color:var(--blue)}
+.mega .dd-m .mg-all{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:12px;padding:14px 12px 6px;border-top:1px solid var(--line);border-radius:0;color:var(--blue)}
+.mega .dd-m .mg-all:hover{background:none}
+.mega .mg-all svg{width:15px;height:15px}
+@media (max-width:1240px) and (min-width:1061px){ .menu.menu{gap:15px;margin-left:22px;font-size:14px} }
+
+.mnav nav details,.mnav nav details:first-child{border:0;border-bottom:1px solid var(--line)}
+.mnav nav summary{padding:9px 0;font:500 25px/1.2 var(--serif);align-items:center}
+.mnav nav details div{display:grid;padding:0 0 12px}
+.mnav nav details a{border:0;padding:8px 0;font:500 17px/1.3 var(--sans);color:var(--text)}
+.mnav .bottom{padding-top:20px}
+
+/* отделы: четыре одинаковых блока */
+.cts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ct{display:flex;flex-direction:column;padding:26px 24px 24px;border-radius:24px;background:var(--tint);color:var(--ink)}
+.ct h3{font:500 25px/1.15 var(--serif)}
+.ct p{margin-top:8px;font-size:15px;line-height:1.4;color:var(--text)}
+.ct-n{margin-top:auto;padding-top:30px;display:grid;gap:8px}
+.ct-n a{font-size:18px;font-weight:600;white-space:nowrap}
+.ct-n a span{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:20px;background:rgba(0,108,208,.12);color:var(--blue);font-size:14px}
+.ct-n a:hover{text-decoration:underline;text-underline-offset:3px}
+.ct-0{background:linear-gradient(160deg,#C9F3DE,#E6F9EF 75%)}
+.ct-0 .ct-n a span{background:rgba(0,120,70,.12);color:#07663F}
+.ct-1{background:var(--blue);color:#fff}
+.ct-3{background:var(--ink);color:#fff}
+.ct-1 p,.ct-3 p{color:rgba(255,255,255,.86)}
+.ct-1 .ct-n a span,.ct-3 .ct-n a span{background:rgba(255,255,255,.18);color:#fff}
+@media (max-width:1240px){ .cts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .cts{grid-template-columns:minmax(0,1fr);gap:10px} .ct{padding:22px 20px} .ct-n{padding-top:18px} }
+
+.foot .foot-grid{grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,1fr));gap:32px 36px}
+@media (max-width:1060px){ .foot .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .foot .foot-grid>div:first-child{grid-column:1/-1} }
+@media (max-width:640px){ .foot .foot-grid>div:nth-child(2){grid-column:auto} .foot .foot-grid>div:last-child{grid-column:1/-1} }
+
+.foot a[href^="mailto:"]{white-space:nowrap}

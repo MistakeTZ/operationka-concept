@@ -55,7 +55,7 @@
 
     c.push({ columns: [logo ? { image: logo, width: 150 } : { text: 'ОперационкаОК', style: 'brand' },
       { stack: [{ text: 'Прайс-лист', bold: true, fontSize: 11, color: INK }, { text: 'Цены от ' + dateRu(P.updated), style: 'meta' }, { text: 'Сформирован ' + dateRu(today), style: 'meta' }], alignment: 'right' }], margin: [0, 0, 0, 14] });
-    c.push({ text: 'Услуги и цены', style: 'title' });
+    c.push({ text: 'Цены', style: 'title' });
     p('Бухгалтерия, кадры и HR по подписке, разовые услуги. Цены в рублях. ' + P.source + '.', 'lead');
 
     // бухгалтерия
